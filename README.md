@@ -52,6 +52,7 @@ Import duties of 40 official customs tariffs, valid in more than 110 countries a
 | MU, Mauritius | [Integrated Tariff, Mauritius Revenue Authority](https://www.mra.mu/index.php/customs1/tariff-information) | Official act |
 | MG, Madagascar | [Tarif des Douanes, Malagasy Customs](https://www.douanes.gov.mg/) | Official act |
 | ZW, Zimbabwe | [Customs and Excise Tariff Notice, ZIMRA](https://www.zimra.co.zw/customs/classification-of-goods/tariff-handbook) | Official act |
+| GC, Gulf Cooperation Council (SA, AE, QA, KW, BH, OM) | [GCC Integrated Customs Tariff, Kuwait Customs](https://www.kgac.gov.kw/HSCode/HsCode) | Official public list, read once a week |
 | Averages | [World Development Indicators, World Bank](https://data.worldbank.org/) | CC BY 4.0 |
 
 ## How it runs

@@ -290,5 +290,24 @@
    "ZW"
   ],
   "note": "The rates come from the 2022 edition of the official tariff. Check later amendments with the customs authority."
+ },
+ {
+  "id": "GC",
+  "g": 4,
+  "name": "Gulf Cooperation Council",
+  "the": "the Gulf Cooperation Council",
+  "shared": "the common customs tariff of the Gulf Cooperation Council",
+  "slug": "saudi-arabia",
+  "source": "GCC Integrated Customs Tariff, Kuwait Customs, read weekly",
+  "url": "https://www.kgac.gov.kw/HSCode/HsCode",
+  "places": [
+   "SA",
+   "AE",
+   "QA",
+   "KW",
+   "BH",
+   "OM"
+  ],
+  "note": "The common tariff of the six Gulf states is shown. A state can keep a national list with higher duties, so check the national tariff before you ship."
  }
 ]

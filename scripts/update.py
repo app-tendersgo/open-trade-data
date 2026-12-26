@@ -37,6 +37,7 @@ Writes tariffs.json, duty-averages.json, changes.json and status.json. Run by .g
   MU  Integrated Tariff, Mauritius Revenue Authority
   MG  Tarif des Douanes, Malagasy Customs
   ZW  Customs and Excise Tariff Notice 2022, ZIMRA
+  GC  Integrated Customs Tariff of the Gulf states, public list of Kuwait Customs, read once a week
   Averages: World Bank, World Development Indicators, CC BY 4.0
 The links to new editions are found on the pages of the authorities, so nobody has to change an address by hand.
 A source that fails or shrinks keeps its last good data and is read again in the next run.
@@ -629,6 +630,16 @@ def lebanon():
         time.sleep(.3); return rows
     with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(one, [c for c in range(1, 98) if c != 77]) for x in l]
     return collect(rows), ''
+def gulf():
+    """The common tariff of the Gulf states from the public tariff list of Kuwait Customs, ten lines on each page."""
+    base = 'https://www.kgac.gov.kw/HSCode/'; row = re.compile(r'DataSearch=(\d{4}\.\d\d)[\d.]*".*?<td>\s*([^<]*?)\s*</td>', re.S)
+    first = page(base + 'HsCode'); last = max(map(int, re.findall(r'PageFilter\?page=(\d+)', first))); seen = {1: row.findall(first)}
+    def one(n): seen[n] = row.findall(page(f'{base}PageFilter?page={n}', tries=3, limit=60)); time.sleep(.2)
+    one(2)
+    if seen[2] == seen[1] or not seen[2]: raise RuntimeError('the pages of the list do not open')
+    with cf.ThreadPoolExecutor(3) as pool:
+        for job in [pool.submit(one, n) for n in range(3, last + 1)]: job.result()
+    return collect((c, plain(v) or RULE) for l in seen.values() for c, v in l), f'{last} pages'
 shared, lock = {}, threading.Lock()
 def central(k):
     """The five countries of Central America stand in one file, which is read once."""
@@ -643,7 +654,10 @@ FORMAT = 4
 MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil,
     'MX': mexico, 'MS': lambda: brazil(True), 'ZA': south_africa, 'EA': east_africa, 'RU': eurasia, 'KR': korea, 'MY': malaysia, 'PK': pakistan,
     'CN': china, 'WA': west_africa, **{k: central(k) for k in ('GT', 'SV', 'HN', 'NI', 'CR')}, 'RS': serbia, 'MK': north_macedonia, 'PH': philippines, 'MM': myanmar, 'LB': lebanon, 'PE': peru, 'EC': ecuador,
-    'BZ': belize, 'VC': st_vincent, 'LC': st_lucia, 'FJ': fiji, 'PG': papua_new_guinea, 'MU': mauritius, 'MG': madagascar, 'ZW': zimbabwe}
+    'BZ': belize, 'VC': st_vincent, 'LC': st_lucia, 'FJ': fiji, 'PG': papua_new_guinea, 'MU': mauritius, 'MG': madagascar, 'ZW': zimbabwe, 'GC': gulf}
+# A list of many small pages is read once a week, so that the server of the authority is not loaded every day.
+WEEKLY = {'GC'}
+def fresh(k, s): return s.get('read', '') >= (now.date() - datetime.timedelta(days=6 if k in WEEKLY else 0)).isoformat()
 def sound(rates):
     """A tariff with an impossible duty is damaged. It is refused, and the last good data of this market stays."""
     for c, r in rates.items():
@@ -664,7 +678,7 @@ def duties(status, only):
             except Exception as e: error = f'{type(e).__name__}: {e}'[:300]; time.sleep(30 * (2 - i))
         return error
     # One queue for each server, so that nobody gets more than one visitor at a time.
-    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'], ['CN'], ['WA', 'MG', 'ZW'], ['GT', 'SV', 'HN', 'NI', 'CR', 'PE', 'EC'], ['RS', 'MK', 'MU'], ['PH'], ['MM', 'LB'], ['BZ'], ['VC', 'LC', 'FJ', 'PG'])]
+    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'], ['CN'], ['WA', 'MG', 'ZW'], ['GT', 'SV', 'HN', 'NI', 'CR', 'PE', 'EC'], ['RS', 'MK', 'MU'], ['PH'], ['MM', 'LB'], ['BZ'], ['VC', 'LC', 'FJ', 'PG'], ['GC'])]
     done = {}
     def line(queue):
         for k in queue: done[k] = work(k); print(time.strftime('%H:%M:%S'), k, done[k] if isinstance(done[k], str) else 'read', flush=True)
@@ -705,11 +719,11 @@ def averages(status):
 
 if __name__ == '__main__':
     # The first run of the day reads everything. Later runs repeat only what failed. Names of markets as arguments limit the work.
-    status = load('status.json', {'s': {}})['s']; todo = sys.argv[1:] or [k for k in [*MARKETS, 'averages'] if status.get(k, {}).get('read') != today or k in MARKETS and load('tariffs.json', {'m': {}})['m'].get(k, {}).get('f') != FORMAT]
+    status = load('status.json', {'s': {}})['s']; todo = sys.argv[1:] or [k for k in [*MARKETS, 'averages'] if not fresh(k, status.get(k, {})) or k in MARKETS and load('tariffs.json', {'m': {}})['m'].get(k, {}).get('f') != FORMAT]
     if any(k in MARKETS for k in todo): duties(status, todo)
     if 'averages' in todo: averages(status)
     # Sources without a good answer for more than five days are named here. The workflow opens an issue about them.
-    limit = (now.date() - datetime.timedelta(days=5)).isoformat(); late = sorted(k for k in [*MARKETS, 'averages'] if status.get(k, {}).get('read', status.get(k, {}).get('first', today)) < limit)
+    limit = lambda k: (now.date() - datetime.timedelta(days=12 if k in WEEKLY else 5)).isoformat(); late = sorted(k for k in [*MARKETS, 'averages'] if status.get(k, {}).get('read', status.get(k, {}).get('first', today)) < limit(k))
     for k in MARKETS: status.setdefault(k, {}).setdefault('first', today)
     save('status.json', {'run': now.isoformat(timespec='seconds'), 'late': late, 's': status})
     with open('late.txt', 'w') as f: f.write('\n'.join(f'{k}: last good data {status[k].get("read", "none")}. {status[k].get("error", "")}' for k in late))
