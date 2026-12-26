@@ -1,6 +1,6 @@
 # Open trade data
 
-Import duties of eighteen customs tariffs, valid in more than 60 countries, by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
+Import duties of 40 official customs tariffs, valid in more than 110 countries and territories, by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
 
 | File | Content |
 | --- | --- |
@@ -8,6 +8,7 @@ Import duties of eighteen customs tariffs, valid in more than 60 countries, by s
 | `changes.json` | Every duty that changed: date, market, code, old duty, new duty |
 | `duty-averages.json` | Average applied tariffs of all countries, World Bank |
 | `status.json` | Last good reading of every source |
+| `markets.json` | Name, countries and source of the markets that were added later. The website reads this list, so a new market appears there without a release |
 
 | Market | Source | Terms |
 | --- | --- | --- |
@@ -29,6 +30,28 @@ Import duties of eighteen customs tariffs, valid in more than 60 countries, by s
 | KR, South Korea | [Tariff rates by item, Korea Customs Service](https://www.data.go.kr/data/15051179/fileData.do) | Open data, free use with source |
 | MY, Malaysia | [Customs Duties Order 2025, Royal Malaysian Customs](https://ezhs.customs.gov.my/) | Official act |
 | PK, Pakistan | [Customs Tariff, Federal Board of Revenue](https://www.fbr.gov.pk/categ/customs-tariff/51149/70853/131188) | Official act |
+| CN, China | [Import and Export Tariff, State Council Tariff Commission](https://gss.mof.gov.cn/gzdt/zhengcefabu/) | Official act |
+| PH, Philippines | [AHTN 2022 Tariff Book, Tariff Commission](https://www.tariffcommission.gov.ph/tariff-book-2022) | Official act |
+| MM, Myanmar | [Customs Tariff of Myanmar 2022, Customs Department](https://customs.gov.mm/) | Official act |
+| LB, Lebanon | [Integrated tariff, Lebanese Customs](http://www.customs.gov.lb/Tariff/Tariff.aspx) | Official act |
+| RS, Serbia | [Customs Tariff, Customs Administration](https://www.carina.rs/en/business-community/CustomsTariff.html) | Official act |
+| MK, North Macedonia | [Customs Tariff, Customs Administration](https://customs.gov.mk/en-GB/carinska-tarifa.nspx) | Official act |
+| PE, Peru | [Arancel de Aduanas, SUNAT](https://www.sunat.gob.pe/orientacionaduanera/aranceles/2022/arancel-ad-2022.pdf) | Official act |
+| EC, Ecuador | [Arancel del Ecuador, Foreign Trade Committee](https://www.produccion.gob.ec/resoluciones-pleno-comex-2023/) | Official act |
+| GT, Guatemala | [Central American import tariff, SIECA](https://www.sieca.int/recursos/arancel-centroamericano-importacion/) | Official act |
+| SV, El Salvador | [Central American import tariff, SIECA](https://www.sieca.int/recursos/arancel-centroamericano-importacion/) | Official act |
+| HN, Honduras | [Central American import tariff, SIECA](https://www.sieca.int/recursos/arancel-centroamericano-importacion/) | Official act |
+| NI, Nicaragua | [Central American import tariff, SIECA](https://www.sieca.int/recursos/arancel-centroamericano-importacion/) | Official act |
+| CR, Costa Rica | [Central American import tariff, SIECA](https://www.sieca.int/recursos/arancel-centroamericano-importacion/) | Official act |
+| BZ, Belize | [Customs tariff, Belize Customs and Excise Department](https://www.customs.gov.bz/ttpg.html) | Official act |
+| VC, Saint Vincent and the Grenadines | [Common External Tariff Order 2022, Customs and Excise Department](https://customs.gov.vc/) | Official act |
+| LC, Saint Lucia | [Customs Tariff, Customs and Excise Department](https://www.customs.gov.lc/) | Official act |
+| FJ, Fiji | [Customs Tariff, Fiji Revenue and Customs Service](https://frcs.org.fj/our-services/customs/trade-business/customs-tariff/) | Official act |
+| PG, Papua New Guinea | [Customs Tariff Act, PNG Customs Service](https://customs.gov.pg/) | Official act |
+| WA, West Africa, common external tariff (CI, SN, BJ, TG, BF, ML, NE, GW, GN, GH, NG, GM, SL) | [Common external tariff, Customs of Côte d’Ivoire](https://www.douanes.ci/info/tec) | Official act |
+| MU, Mauritius | [Integrated Tariff, Mauritius Revenue Authority](https://www.mra.mu/index.php/customs1/tariff-information) | Official act |
+| MG, Madagascar | [Tarif des Douanes, Malagasy Customs](https://www.douanes.gov.mg/) | Official act |
+| ZW, Zimbabwe | [Customs and Excise Tariff Notice, ZIMRA](https://www.zimra.co.zw/customs/classification-of-goods/tariff-handbook) | Official act |
 | Averages | [World Development Indicators, World Bank](https://data.worldbank.org/) | CC BY 4.0 |
 
 ## How it runs

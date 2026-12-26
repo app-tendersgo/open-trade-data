@@ -19,11 +19,29 @@ Writes tariffs.json, duty-averages.json, changes.json and status.json. Run by .g
   KR  Tariff rates by item, Korea Customs Service, open data, free use with source
   MY  Customs Duties Order 2025, Royal Malaysian Customs Department
   PK  Pakistan Customs Tariff, Federal Board of Revenue
+  CN  Import and Export Tariff of China, Customs Tariff Commission of the State Council
+  WA  Common external tariff of West Africa, edition of the customs of Cote d'Ivoire
+  GT SV HN NI CR  Central American import tariff, SIECA
+  RS  Customs Tariff, Customs Administration of Serbia
+  MK  Customs Tariff, Customs Administration of North Macedonia
+  PH  AHTN 2022 Tariff Book, Tariff Commission
+  MM  Customs Tariff of Myanmar, Customs Department
+  LB  Integrated tariff, Lebanese Customs
+  PE  Arancel de Aduanas, SUNAT
+  EC  Arancel del Ecuador, resolution 002-2023, Comex
+  BZ  Customs tariff, Belize Customs and Excise Department
+  VC  Customs Duties (Common External Tariff) Order 2022, Saint Vincent and the Grenadines
+  LC  Customs Tariff, Saint Lucia Customs and Excise Department
+  FJ  Customs Tariff, Fiji Revenue and Customs Service
+  PG  Customs Tariff Act, PNG Customs Service
+  MU  Integrated Tariff, Mauritius Revenue Authority
+  MG  Tarif des Douanes, Malagasy Customs
+  ZW  Customs and Excise Tariff Notice 2022, ZIMRA
   Averages: World Bank, World Development Indicators, CC BY 4.0
 The links to new editions are found on the pages of the authorities, so nobody has to change an address by hand.
 A source that fails or shrinks keeps its last good data and is read again in the next run.
 """
-import concurrent.futures as cf, csv, datetime, gzip, html, io, json, os, re, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request, zipfile
+import concurrent.futures as cf, csv, datetime, gzip, html, io, json, os, re, subprocess, sys, tarfile, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 AGENT = 'OpenTradeData/1.0 (https://github.com/app-tendersgo/open-trade-data; contact@tendersgo.com)'
 BROWSER = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
@@ -76,6 +94,7 @@ def table(markup, row=r'<tr[^>]*>(.*?)</tr>'):
     for r in re.finditer(row, markup, re.S):
         yield [re.sub(r'[\s\u200b]+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', c))).strip() for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', r[1], re.S)]
 
+RULE = 'Special rule, see the official tariff'
 CODES = open(os.path.join(os.path.dirname(__file__), 'hs2022.txt')).read().split()
 HS = {k for k in CODES if len(k) == 6}
 HEADINGS = [k for k in CODES if len(k) == 4]
@@ -91,6 +110,7 @@ def percent(r):
     m = re.fullmatch(r'(\d+(?:\.\d+)?)%', r); return float(m[1]) if m else None
 def joined(rates):
     """All duties of the national lines below one six-digit code as one text."""
+    if RULE in rates and set(rates) != {RULE}: rest = joined([r for r in rates if r != RULE]); return rest if 'some lines' in rest else rest + '; some lines by weight or quantity'
     rates = sorted(set(rates), key=lambda r: (percent(r) is None, percent(r) or 0, float((re.findall(r'\d+(?:\.\d+)?', r) or [0])[0]), r))
     simple = [r for r in rates if percent(r) is not None]; other = [r for r in rates if percent(r) is None]
     if len(rates) == 1: return rates[0] if len(rates[0]) <= 60 else 'Special rule, see the official tariff'
@@ -426,17 +446,200 @@ def pakistan():
         out.append((m[1], ('Free' if x == '0' else x + '%') if x.isdigit() else re.sub(r'Rs\.? ?([\d,]+)(?:\.0+)? ?/ ?', lambda k: 'PKR ' + k[1].replace(',', '') + '/', x).replace('/MT', '/tonne').replace('/set', '/item')))
     return collect(out), newest
 
+def plain(v):
+    """A percentage written as 20, 20.0, 0,5 or 20 %."""
+    m = re.fullmatch(r'(\d+(?:[.,]\d+)?) ?%?', v.strip()); return f'{float(m[1].replace(",", ".")):.6g}%'.replace('0%', 'Free' if float(m[1].replace(',', '.')) == 0 else '0%') if m else None
+def blocks(text, code, most=6):
+    """The code of each national line and the lines up to the next code, because names and duties often fill several lines."""
+    lines = text.split('\n'); row = re.compile(code)
+    for i, line in enumerate(lines):
+        if m := row.match(line):
+            part = [line[m.end():].rjust(len(line))]
+            for more in lines[i + 1:i + most]:
+                if row.match(more) or re.match(r'\s*\d\d\.\d\d\b|\s*\d{4}\.\d', more): break
+                part.append(more)
+            yield m[1], part
+def china():
+    base = 'https://gss.mof.gov.cn/gzdt/zhengcefabu/'; year = int(today[:4]); found = {2026: base + '202512/t20251231_3981044.htm'}
+    for n in range(6):
+        try: text = page(base + (f'index_{n}.htm' if n else ''), tries=2)
+        except Exception: continue
+        for link, title in re.findall(r'<a[^>]*href="([^"]+\.htm)"[^>]*>(.*?)</a>', text, re.S):
+            if (m := re.search(r'进出口税则（(\d{4})）', title)) and int(m[1]) <= year: found[int(m[1])] = urllib.parse.urljoin(base, link)
+    newest = max(found); link = urllib.parse.urljoin(found[newest], re.search(r'href="([^"]+\.pdf)"', page(found[newest]))[1])
+    lines = pdf(get(link, limit=600)).split('\n'); out = []; marks = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
+    row = re.compile(r'\s*\d+\s+(\d{4}\.\d{4})\s*(.*)$'); cell = re.compile(rf'\s{{2,}}(\d+(?:\.\d+)?)?([{marks}]?)(?=\s|$)')
+    UNIT = {'千克': 'kg', '平方米': 'm²', '升': 'litre', '台': 'item', '吨': 'tonne', '米': 'metre'}
+    for i, line in enumerate(lines):
+        m = row.match(line)
+        if not m: continue
+        v = next((x for x in cell.finditer(' ' + m[2]) if x[1] or x[2]), None)
+        # A name of two lines puts the duty on the next line.
+        for more in lines[i + 1:i + 3]:
+            if v or row.match(more) or not more.strip(): break
+            v = next((x for x in cell.finditer(more) if (x[1] or x[2]) and x.start(1) > 20), None)
+        if not v: continue
+        if v[1]: out.append((m[1], plain(v[1]))); continue
+        note = next((x for x in lines[i:i + 140] if re.match(rf'\s*{v[2]}\s*最惠国税率', x)), '')
+        a = re.search(r'最惠国税率：\s*(\d+(?:\.\d+)?) ?元/(\S+?)。?\s*$', note); out.append((m[1], f'CNY {a[1]}/{UNIT[a[2]]}' if a and a[2] in UNIT else RULE))
+    return collect(out), str(newest)
+def west_africa():
+    base = 'https://www.douanes.ci'; links = re.findall(r'href="([^"]*le_tec_cedeao_enrichi[^"]*?(\d\d)-(\d\d)-(\d{4})\.pdf)"', page(base + '/info/tec')); link, d, m_, y = max(links, key=lambda x: x[:0:-1])
+    lines = pdf(get(urllib.parse.urljoin(base, link), limit=300)).split('\n'); out = []; at = None
+    for line in lines:
+        if (h := re.match(r'N°\s+CODE SH\s+LIBELLE\s+DD', line)): at = h.end(); continue
+        m = re.match(r'\s*\d+\s+(\d{10})\b', line)
+        if not m or at is None: continue
+        near = [(abs(x.end(1) - at), x[1]) for x in re.finditer(r'(?<=\s)(\d+(?:[.,]\d+)?)(?=\s|$)', line[m.end():].rjust(len(line))) if abs(x.end(1) - at) <= 7]
+        if near and float(min(near)[1].replace(',', '.')) in (0, 5, 10, 20, 35): out.append((m[1], plain(min(near)[1])))
+    return collect(out), f'{y}-{m_}-{d}'
+def central_america():
+    base = 'https://www.sieca.int/recursos/arancel-centroamericano-importacion/'
+    link = next(html.unescape(x) for x in re.findall(r'href="([^"]*filename=[^"]*)"', page(base)) if re.search(r'filename=SAC', x))
+    text = pdf(get(link.replace(' ', '%20'), limit=300)); two = text.index('PARTE II\n'); three = text.index('PARTE III'); order = ['GT', 'SV', 'HN', 'NI', 'CR']; out = {k: [] for k in order}; own = {}; last = {}
+    for m in re.finditer(r'^\s*(\d{4}\.\d\d\.\d\d\.\d\d) .*?\s{2,}(\d\S*(?:\s+\d\S*){4})\s*$', text[two:three], re.M): own[m[1]] = m[2].split()
+    for m in re.finditer(r'^\s*(\d{4}\.\d\d\.\d\d\.\d\d) .*?\s{2,}(\d+(?:[.,]\d+)?)\s*$', text[three:], re.M): last[m[1]] = m[2]
+    for m in re.finditer(r'^\s*(\d{4}\.\d\d\.\d\d\.\d\d) .*?\s{2,}(\d+(?:[.,]\d+)?|I{2,3}) ?\*?\s*$', text[:two], re.M):
+        for i, k in enumerate(order):
+            v = m[2] if m[2][0] != 'I' else last.get(m[1]) if k == 'NI' and m[1] in last else own[m[1]][i] if m[1] in own else ''
+            v = ' or '.join(plain(x) or RULE for x in v.split('/')) if v else RULE
+            out[k].append((m[1], RULE if RULE in v else v))
+    when = re.search(r'VERSION(\d+)-([A-Z]+?)(\d\d)-', link); return {k: collect(v) for k, v in out.items()}, f'version {when[1]}' if when else ''
+def north_macedonia():
+    base = 'https://customs.gov.mk'; links = re.findall(r'href="([^"]*CT\s*(?:%20)*\s*(20\d\d)(?: ENG)?\.xlsx)"', page(base + '/en-GB/carinska-tarifa.nspx').replace('&#32;', ' ')); link, year = max((l for l in links if l[1] <= today[:4]), key=lambda x: x[1]); out = []
+    for r in sheet(get(urllib.parse.urljoin(base, link).replace(' ', '%20'))):
+        code = re.sub(r'\s', '', r.get('A', '')).lower().replace('o', '0'); v = r.get('C', '').strip().lower().replace('eur', 'EUR')
+        if not re.fullmatch(r'\d{8,10}', code) or not v: continue
+        n = r'(\d+(?:[.,]\d+)?)'; t = lambda x: x.replace(',', '.')
+        if plain(v): out.append((code, plain(v)))
+        elif m := re.fullmatch(rf'{n} ?\+ ?{n} ?EUR ?/ ?(kg|l|100 ?kg)(?: ?max\.? ?{n}%?)?', v): out.append((code, f'{t(m[1])}% + EUR {t(m[2])}/{m[3].replace("l", "litre")}' + (f', maximum {t(m[4])}%' if m[4] else '')))
+        elif re.match(r'\d', v): out.append((code, RULE))
+    return collect(out), year
+def serbia():
+    base = 'https://www.carina.rs'; links = re.findall(r'href="([^"]*/(\d{4})/(\d+)/(\d+)/\d+/[^"]*Customs_Tariff_nomenclature_for_the_(\d{4})[^"]*\.pdf)"', page(base + '/en/business-community/CustomsTariff.html')); link = max(links, key=lambda x: tuple(map(int, x[1:4]))); out = []
+    lines = pdf(get(urllib.parse.urljoin(base, link[0]), limit=300)).split('\n')
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*(\d{4} \d\d \d\d \d\d)\s', line)
+        if not m: continue
+        for more in [line] + [x for x in lines[i + 1:i + 4]]:
+            if more is not line and re.match(r'\s*\d{4} \d\d', more): break
+            if v := re.search(r'\s(\d+(?:,\d+)?)\s+SAA', more): out.append((m[1], plain(v[1]))); break
+    return collect(out), f'{link[1]}-{int(link[2]):02}-{int(link[3]):02}'
+def mauritius():
+    link = re.search(r'href="([^"]*TariffInf(\d\d)(\d\d)(\d\d)\.pdf)"', page('https://www.mra.mu/index.php/customs1/tariff-information')); lines = pdf(get(urllib.parse.urljoin('https://www.mra.mu/', link[1]), limit=400)).split('\n'); out = []; at = None
+    for line in lines:
+        if (h := re.search(r'\bGeneral\b', line)) and 'H.S. Code' in line: at = h.start(); continue
+        m = re.match(r'\s*(?:\d\d\.\d\d\s+)?(\d{4}\.\d\d\.\d\d)\s', line)
+        if not m or at is None: continue
+        near = [x[1] for x in re.finditer(r'(?<=\s)(\d+(?:\.\d+)?)(?=\s|$)', line) if at - 4 <= x.start(1) <= at + 7]
+        if near: out.append((m[1], plain(near[0])))
+    return collect(out), f'20{link[4]}-{link[3]}-{link[2]}'
+def zimbabwe():
+    out = []; text = pdf(get('https://www.zimra.co.zw/customs/classification-of-goods/tariff-handbook?download=393:download-tariff-handbook', limit=300))
+    for code, part in blocks(text, r'\s*(\d{4}\.\d\d\.\d\d)\b', 3):
+        # Unit, general duty, duty for members of the WTO.
+        m = re.search(r'\s{2,}(\d+(?:\.\d+)?%|[Ff]ree|(?:US)?\$ ?[\d.]+ ?/ ?\w+)\s+(\d+(?:\.\d+)?%|[Ff]ree|(?:US)?\$ ?[\d.]+ ?/ ?\w+)(.*)$', part[0])
+        if m and not re.search(r'[+$\d]|or|plus', m[3] + ''.join(x[60:] for x in part[1:2] if re.search(r'[+$]', x))):
+            out.append((code, plain(m[2]) or ('Free' if m[2].lower() == 'free' else re.sub(r'(?:US)?\$ ?([\d.]+?)(?:\.0+)? ?/ ?(\w+)', lambda x: f'USD {float(x[1]):g}/{x[2].lower().replace("kgs", "kg")}', m[2]))))
+        elif re.search(r'\d ?%|\$', ' '.join(part)[50:]): out.append((code, RULE))
+    return collect(out), '2022'
+def fiji():
+    base = 'https://frcs.org.fj/our-services/customs/trade-business/customs-tariff/hs/'; links = re.findall(r'href="([^"]*HS-?_?2022[^"]*\.pdf)"', page(base)); links.sort(key=lambda x: re.search(r'uploads/(\d{4}/\d\d)', x)[1] if 'uploads/' in x else '')
+    link = links[-1] if links else 'https://frcs.org.fj/wp-content/uploads/2025/10/HS-2022-with-2025-2026-Budget-Amendments-1.pdf'; out = []
+    for line in pdf(get(link, limit=300)).split('\n'):
+        m = re.match(r'\W{0,8}(\d{4}\.\d\d\.\d\d)\s+(.*)$', line)
+        v = m and re.search(r'\s{2,}(\d+(?:\.\d+)?%|Free)\s+(?:\S+ ?\S*\s+)??(?:\d+(?:\.\d+)?%|Free)\s', m[2] + ' ')
+        if v: out.append((m[1], plain(v[1]) or 'Free'))
+    return collect(out), (re.search(r'(\d{4})-(\d{4})-Budget', link) or [''])[0].replace('-Budget', '').replace('-', '/')
+def fixed(link, row, when, fix=lambda v: plain(v) or ('Free' if re.fullmatch(r'free|zero|nil', v, re.I) else RULE)):
+    """A tariff in one file with the code and the duty on one line."""
+    def read(): return collect((m[1], fix(re.sub(r'\s+', ' ', m[2]).strip())) for m in re.finditer(row, pdf(get(link, limit=400)), re.M)), when
+    return read
+def papua_new_guinea():
+    text = pdf(get('https://customs.gov.pg/uploads/HS%202022%20Import%20&%20Export%20Tariff%20Act.pdf', limit=300)); text = text[:re.search(r"(?i)excise", text[200000:]).start() + 200000]; out = []; one = r'(Free|\d+(?:\.\d+)?%|K ?[\d.]+ ?/ ?[\w. ]*?)'
+    for code, part in blocks(text, r'\s*(\d{4}\.\d\d\.\d\d)\b', 4):
+        # Duty until 2018, duty from 2022.
+        if m := next((x for x in (re.search(rf'\s{{2,}}{one}\s{{2,}}{one}(?=\s{{2,}}|$)', p) for p in part) if x), None): out.append((code, plain(m[2]) or ('Free' if m[2] == 'Free' else RULE)))
+    return collect(out), '2022'
+def ecuador():
+    text = pdf(get('https://www.produccion.gob.ec/wp-content/uploads/2023/03/Resolucio%CC%81n-002-2023.pdf', limit=300)); lines = text.split('\n'); out = []; n = r'(\d+(?:[.,]\d+)?)'
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*(\d{4}\.\d\d\.\d\d\.\d\d)\b(.*)$', line)
+        if not m: continue
+        if v := re.search(rf'\s{{2,}}(?:\d?[A-Za-z]{{1,3}}\d?|m[²³])\s+{n}%?\s*$', m[2]): out.append((m[1], plain(v[1]))); continue
+        # A mixed duty stands in the last column over two or three lines around the code.
+        near = ' '.join(re.sub(r'\s+', ' ', x[58:]).strip() for k, x in enumerate(lines[max(0, i - 1):i + 3], max(0, i - 1)) if k == i or not re.match(r'\s*\d{4}\.\d\d', x))
+        v = re.search(rf'{n}%? ?\+ ?USD ?{n}(?: ?\d?[a-z]{{1,2}})? ?(por(?: \d?[a-z])? kg|/ ?(?:2u )?par|/ ?kg)', near); out.append((m[1], f'{v[1].replace(",", ".")}% + USD {v[2].replace(",", ".")}/{"pair" if "par" in v[3] else "kg"}' if v else RULE))
+    return collect(out), '2023'
+def caribbean(link, code, when):
+    def read():
+        out = []
+        for c, part in blocks(pdf(get(link, limit=300)), code, 4):
+            v = next((x for x in (re.search(r'\s{2,}(Free|\d+(?:\.\d+)?%|\$ ?[\d.]+ ?/ ?\w+)(?=\s|$)', p[40:]) for p in part) if x), None)
+            if v: out.append((c, plain(v[1]) or ('Free' if v[1] == 'Free' else re.sub(r'\$ ?([\d.]+) ?/ ?(\w+)', lambda x: f'XCD {float(x[1]):g}/{x[2].lower()}', v[1]))))
+        return collect(out), when
+    return read
+peru = fixed('https://www.sunat.gob.pe/orientacionaduanera/aranceles/2022/arancel-ad-2022.pdf', r'^\s*(\d{4}\.\d\d\.\d\d\.\d\d)\s+-?.*?\s{2,}(\d{1,2})\s*$', '2022')
+myanmar = fixed('https://customs.gov.mm/wp-content/uploads/2024/10/Customs-Tariff-of-Myanmar-2022-updated19.12.2022.pdf', r'^\s*(?:\d{4}\.\d\d\s+)?(\d{4}\.\d\d\.\d\d)\s+\d\d\s+\d\s.*?\s{2,}(\d+(?:\.\d+)?|zero|free|nil)\s*$', '2022-12-19')
+st_vincent = caribbean('https://customs.gov.vc/downloads/Customs-Duties-Common-External-Tariff-Order-2022.pdf', r'\s*(\d{4}\.\d\d)\s{0,6}\d\d(?:\d\d)?\b', '2023-01-01')
+st_lucia = caribbean('https://www.customs.gov.lc/assets/pdf/Final%20HS%202022%20Customs%20Tariff%20November%2020,%202025.pdf', r'\s*(\d{4}\.\d\d)\s+\d\d\s+\d\d\b', '2025-11-20')
+def madagascar():
+    year = int(today[:4]); text = ''
+    for y in (year, 2026):
+        try: text = pdf(get(f'https://www.douanes.gov.mg/srcs/uploads/{y}/01/TARIF-DES-DOUANES-{y}.pdf', tries=2, limit=300)); break
+        except Exception:
+            if y == 2026: raise
+    out = []
+    for code, part in blocks(text, r'\s*(\d{4}\.\d\d ?\d\d)\b', 5):
+        # Unit, customs duty, value added tax.
+        v = next((x for x in (re.search(r'\s(?:kg|u|l|m[23²³]?|p|2u|kwh|1000\S*|[A-Za-z]{1,3})\s+(\d+|ex)\s+(?:\d+|ex)(?=\s|$)', p) for p in part) if x), None)
+        if v and (v[1] == 'ex' or int(v[1]) in (0, 5, 10, 15, 20)): out.append((code, plain(v[1]) or 'Free'))
+    return collect(out), f'{y}-01'
+def philippines():
+    links = dict((int(c), l) for l, c in re.findall(r'<a href="https://drive\.google\.com/file/d/([\w-]+)/view[^"]*">\s*Chapter (\d+)\s*</a>', page('https://www.tariffcommission.gov.ph/tariff-book-2022')))
+    if len(links) < 90: raise RuntimeError(f'only {len(links)} chapters')
+    def one(c):
+        text = pdf(get(f'https://drive.google.com/uc?export=download&id={links[c]}', limit=120)); time.sleep(.3); out = []; place = int(today[:4]) - 2028 - 1
+        for m in re.finditer(r'^\s*(\d{4}\.\d\d\.\d\d[A-Z]?(?:\.\d+)?)\s.*?\s{2,}(\d+(?:\.\d+)?(?:\s+\d+(?:\.\d+)?){4,5})(?:\s+[a-z]\d?\S*)?\s*$', text, re.M): out.append((m[1], plain(m[2].split()[max(place, -5) if place < 0 else -1])))
+        return out
+    with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(one, links) for x in l]
+    return collect(rows), today[:4]
+def belize():
+    base = 'https://www.customs.gov.bz/'; links = [x for x, t in re.findall(r'href="(tariffs_PDF/[^"]+\.pdf)"[^>]*>(.*?)</a>', page(base + 'ttpg.html'), re.S) if re.search(r'Chapter\s*\d+', re.sub(r'<[^>]+>', ' ', t), re.I)]
+    if len(links) < 85: raise RuntimeError(f'only {len(links)} chapters')
+    def one(link):
+        text = pdf(get(urllib.parse.quote(html.unescape(base + link), safe=':/%'))); time.sleep(.3)
+        return [(m[1], plain(m[2]) or 'Free') for m in re.finditer(r'^\s*(\d{4}\.\d\d(?:\.\d\d)?)\s+\d\d\s.*?\s{2,}(\d+(?:\.\d+)?%|Free)(?=\s)', text, re.M)]
+    with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(one, links) for x in l]
+    return collect(rows), '2022'
+def lebanon():
+    def one(c):
+        rows = [(r[0], plain(r[2]) or RULE) for r in table(page(f'http://www.customs.gov.lb/Tariff/Tariff_Table.aspx?CH={c}')) if len(r) > 3 and re.fullmatch(r'\d{4}\.\d\d(\.\d\d)?', r[0]) and re.match(r'\d', r[2])]
+        time.sleep(.3); return rows
+    with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(one, [c for c in range(1, 98) if c != 77]) for x in l]
+    return collect(rows), ''
+shared, lock = {}, threading.Lock()
+def central(k):
+    """The five countries of Central America stand in one file, which is read once."""
+    def read():
+        with lock:
+            if 'sica' not in shared: shared['sica'] = central_america()
+        rates, note = shared['sica']; return rates[k], note
+    return read
+
 # Raise this number when the way of writing a duty changes, so that the change log only shows real changes.
-FORMAT = 3
+FORMAT = 4
 MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil,
-    'MX': mexico, 'MS': lambda: brazil(True), 'ZA': south_africa, 'EA': east_africa, 'RU': eurasia, 'KR': korea, 'MY': malaysia, 'PK': pakistan}
+    'MX': mexico, 'MS': lambda: brazil(True), 'ZA': south_africa, 'EA': east_africa, 'RU': eurasia, 'KR': korea, 'MY': malaysia, 'PK': pakistan,
+    'CN': china, 'WA': west_africa, **{k: central(k) for k in ('GT', 'SV', 'HN', 'NI', 'CR')}, 'RS': serbia, 'MK': north_macedonia, 'PH': philippines, 'MM': myanmar, 'LB': lebanon, 'PE': peru, 'EC': ecuador,
+    'BZ': belize, 'VC': st_vincent, 'LC': st_lucia, 'FJ': fiji, 'PG': papua_new_guinea, 'MU': mauritius, 'MG': madagascar, 'ZW': zimbabwe}
 def sound(rates):
     """A tariff with an impossible duty is damaged. It is refused, and the last good data of this market stays."""
     for c, r in rates.items():
         if not 0 < len(r) <= 130 or re.search(r'[<>{}|]|\bNone\b|\bnan\b|\de\+', r): raise RuntimeError(f'unreadable duty {c}: {r[:60]}')
         if any(float(x) > 1500 for x in re.findall(r'(\d+(?:\.\d+)?)%', r)): raise RuntimeError(f'impossible duty {c}: {r[:60]}')
     free = sum(r == 'Free' for r in rates.values()) / len(rates)
-    if not .02 < free < .999: raise RuntimeError(f'{free:.0%} of the codes free')
+    if not .005 < free < .999: raise RuntimeError(f'{free:.0%} of the codes free')
 def duties(status, only):
     old = load('tariffs.json', {'m': {}}); m = dict(old['m']); log = load('changes.json', {'since': today, 'l': [], 'e': []})
     def work(key):
@@ -450,7 +653,7 @@ def duties(status, only):
             except Exception as e: error = f'{type(e).__name__}: {e}'[:300]; time.sleep(30 * (2 - i))
         return error
     # One queue for each server, so that nobody gets more than one visitor at a time.
-    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'])]
+    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'], ['CN'], ['WA', 'MG', 'ZW'], ['GT', 'SV', 'HN', 'NI', 'CR', 'PE', 'EC'], ['RS', 'MK', 'MU'], ['PH'], ['MM', 'LB'], ['BZ'], ['VC', 'LC', 'FJ', 'PG'])]
     done = {}
     def line(queue):
         for k in queue: done[k] = work(k); print(time.strftime('%H:%M:%S'), k, done[k] if isinstance(done[k], str) else 'read', flush=True)

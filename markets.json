@@ -1,0 +1,294 @@
+[
+ {
+  "id": "CN",
+  "g": 4,
+  "name": "China",
+  "the": "China",
+  "slug": "china",
+  "source": "Import and Export Tariff, State Council Tariff Commission",
+  "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/",
+  "places": [
+   "CN"
+  ],
+  "note": "The general rate for members of the World Trade Organization is shown. For quota goods it is the rate outside the quota. Lower provisional rates and additional duties are not included."
+ },
+ {
+  "id": "PH",
+  "g": 4,
+  "name": "Philippines",
+  "the": "the Philippines",
+  "slug": "philippines",
+  "source": "AHTN 2022 Tariff Book, Tariff Commission",
+  "url": "https://www.tariffcommission.gov.ph/tariff-book-2022",
+  "places": [
+   "PH"
+  ]
+ },
+ {
+  "id": "MM",
+  "g": 4,
+  "name": "Myanmar",
+  "the": "Myanmar",
+  "slug": "myanmar",
+  "source": "Customs Tariff of Myanmar 2022, Customs Department",
+  "url": "https://customs.gov.mm/",
+  "places": [
+   "MM"
+  ],
+  "note": "The rates come from the 2022 edition of the official tariff. Check later amendments with the customs authority."
+ },
+ {
+  "id": "LB",
+  "g": 4,
+  "name": "Lebanon",
+  "the": "Lebanon",
+  "slug": "lebanon",
+  "source": "Integrated tariff, Lebanese Customs",
+  "url": "http://www.customs.gov.lb/Tariff/Tariff.aspx",
+  "places": [
+   "LB"
+  ],
+  "note": "An excise duty and VAT come on top for some goods."
+ },
+ {
+  "id": "RS",
+  "g": 3,
+  "name": "Serbia",
+  "the": "Serbia",
+  "slug": "serbia",
+  "source": "Customs Tariff, Customs Administration",
+  "url": "https://www.carina.rs/en/business-community/CustomsTariff.html",
+  "places": [
+   "RS"
+  ]
+ },
+ {
+  "id": "MK",
+  "g": 3,
+  "name": "North Macedonia",
+  "the": "North Macedonia",
+  "slug": "north-macedonia",
+  "source": "Customs Tariff, Customs Administration",
+  "url": "https://customs.gov.mk/en-GB/carinska-tarifa.nspx",
+  "places": [
+   "MK"
+  ]
+ },
+ {
+  "id": "PE",
+  "g": 1,
+  "name": "Peru",
+  "the": "Peru",
+  "slug": "peru",
+  "source": "Arancel de Aduanas, SUNAT",
+  "url": "https://www.sunat.gob.pe/orientacionaduanera/aranceles/2022/arancel-ad-2022.pdf",
+  "places": [
+   "PE"
+  ],
+  "note": "The rates come from the 2022 edition of the official tariff. Check later amendments with the customs authority."
+ },
+ {
+  "id": "EC",
+  "g": 1,
+  "name": "Ecuador",
+  "the": "Ecuador",
+  "slug": "ecuador",
+  "source": "Arancel del Ecuador, Foreign Trade Committee",
+  "url": "https://www.produccion.gob.ec/resoluciones-pleno-comex-2023/",
+  "places": [
+   "EC"
+  ],
+  "note": "The rates come from the 2023 edition of the official tariff. Check later amendments with the customs authority."
+ },
+ {
+  "id": "GT",
+  "g": 2,
+  "name": "Guatemala",
+  "the": "Guatemala",
+  "slug": "guatemala",
+  "source": "Central American import tariff, SIECA",
+  "url": "https://www.sieca.int/recursos/arancel-centroamericano-importacion/",
+  "places": [
+   "GT"
+  ],
+  "note": "Guatemala is a member of the Central American customs system. Most duties are common, and a list of goods has national rates. Both are included here."
+ },
+ {
+  "id": "SV",
+  "g": 2,
+  "name": "El Salvador",
+  "the": "El Salvador",
+  "slug": "el-salvador",
+  "source": "Central American import tariff, SIECA",
+  "url": "https://www.sieca.int/recursos/arancel-centroamericano-importacion/",
+  "places": [
+   "SV"
+  ],
+  "note": "El Salvador is a member of the Central American customs system. Most duties are common, and a list of goods has national rates. Both are included here."
+ },
+ {
+  "id": "HN",
+  "g": 2,
+  "name": "Honduras",
+  "the": "Honduras",
+  "slug": "honduras",
+  "source": "Central American import tariff, SIECA",
+  "url": "https://www.sieca.int/recursos/arancel-centroamericano-importacion/",
+  "places": [
+   "HN"
+  ],
+  "note": "Honduras is a member of the Central American customs system. Most duties are common, and a list of goods has national rates. Both are included here."
+ },
+ {
+  "id": "NI",
+  "g": 2,
+  "name": "Nicaragua",
+  "the": "Nicaragua",
+  "slug": "nicaragua",
+  "source": "Central American import tariff, SIECA",
+  "url": "https://www.sieca.int/recursos/arancel-centroamericano-importacion/",
+  "places": [
+   "NI"
+  ],
+  "note": "Nicaragua is a member of the Central American customs system. Most duties are common, and a list of goods has national rates. Both are included here."
+ },
+ {
+  "id": "CR",
+  "g": 2,
+  "name": "Costa Rica",
+  "the": "Costa Rica",
+  "slug": "costa-rica",
+  "source": "Central American import tariff, SIECA",
+  "url": "https://www.sieca.int/recursos/arancel-centroamericano-importacion/",
+  "places": [
+   "CR"
+  ],
+  "note": "Costa Rica is a member of the Central American customs system. Most duties are common, and a list of goods has national rates. Both are included here."
+ },
+ {
+  "id": "BZ",
+  "g": 2,
+  "name": "Belize",
+  "the": "Belize",
+  "slug": "belize",
+  "source": "Customs tariff, Belize Customs and Excise Department",
+  "url": "https://www.customs.gov.bz/ttpg.html",
+  "places": [
+   "BZ"
+  ],
+  "note": "The rates come from the 2022 edition of the official tariff. Check later amendments with the customs authority."
+ },
+ {
+  "id": "VC",
+  "g": 2,
+  "name": "Saint Vincent and the Grenadines",
+  "the": "Saint Vincent and the Grenadines",
+  "slug": "saint-vincent-and-the-grenadines",
+  "source": "Common External Tariff Order 2022, Customs and Excise Department",
+  "url": "https://customs.gov.vc/",
+  "places": [
+   "VC"
+  ],
+  "note": "The rates come from the 2022 edition of the official tariff. Check later amendments with the customs authority."
+ },
+ {
+  "id": "LC",
+  "g": 2,
+  "name": "Saint Lucia",
+  "the": "Saint Lucia",
+  "slug": "saint-lucia",
+  "source": "Customs Tariff, Customs and Excise Department",
+  "url": "https://www.customs.gov.lc/",
+  "places": [
+   "LC"
+  ]
+ },
+ {
+  "id": "FJ",
+  "g": 5,
+  "name": "Fiji",
+  "the": "Fiji",
+  "slug": "fiji",
+  "source": "Customs Tariff, Fiji Revenue and Customs Service",
+  "url": "https://frcs.org.fj/our-services/customs/trade-business/customs-tariff/",
+  "places": [
+   "FJ"
+  ],
+  "note": "The fiscal duty is shown. Import excise and VAT come on top."
+ },
+ {
+  "id": "PG",
+  "g": 5,
+  "name": "Papua New Guinea",
+  "the": "Papua New Guinea",
+  "slug": "papua-new-guinea",
+  "source": "Customs Tariff Act, PNG Customs Service",
+  "url": "https://customs.gov.pg/",
+  "places": [
+   "PG"
+  ],
+  "note": "The rates come from the 2022 edition of the official tariff. Check later amendments with the customs authority."
+ },
+ {
+  "id": "WA",
+  "g": 6,
+  "name": "West Africa, common external tariff",
+  "the": "the West African common external tariff",
+  "shared": "the common external tariff of West Africa, with some national exceptions and extra levies",
+  "slug": "nigeria",
+  "source": "Common external tariff, Customs of Côte d’Ivoire",
+  "url": "https://www.douanes.ci/info/tec",
+  "places": [
+   "CI",
+   "SN",
+   "BJ",
+   "TG",
+   "BF",
+   "ML",
+   "NE",
+   "GW",
+   "GN",
+   "GH",
+   "NG",
+   "GM",
+   "SL"
+  ]
+ },
+ {
+  "id": "MU",
+  "g": 6,
+  "name": "Mauritius",
+  "the": "Mauritius",
+  "slug": "mauritius",
+  "source": "Integrated Tariff, Mauritius Revenue Authority",
+  "url": "https://www.mra.mu/index.php/customs1/tariff-information",
+  "places": [
+   "MU"
+  ]
+ },
+ {
+  "id": "MG",
+  "g": 6,
+  "name": "Madagascar",
+  "the": "Madagascar",
+  "slug": "madagascar",
+  "source": "Tarif des Douanes, Malagasy Customs",
+  "url": "https://www.douanes.gov.mg/",
+  "places": [
+   "MG"
+  ]
+ },
+ {
+  "id": "ZW",
+  "g": 6,
+  "name": "Zimbabwe",
+  "the": "Zimbabwe",
+  "slug": "zimbabwe",
+  "source": "Customs and Excise Tariff Notice, ZIMRA",
+  "url": "https://www.zimra.co.zw/customs/classification-of-goods/tariff-handbook",
+  "places": [
+   "ZW"
+  ],
+  "note": "The rates come from the 2022 edition of the official tariff. Check later amendments with the customs authority."
+ }
+]

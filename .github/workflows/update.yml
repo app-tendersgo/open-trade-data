@@ -7,7 +7,7 @@ on:
     - cron: '23 18 * * *'
   workflow_dispatch:
     inputs:
-      parts: {description: 'US EU GB CA JP AU NZ CH NO BR MX MS ZA EA RU KR MY PK averages. Empty means everything not read today', required: false, default: ''}
+      parts: {description: 'US EU GB CA JP AU NZ CH NO BR MX MS ZA EA RU KR MY PK CN WA GT SV HN NI CR RS MK PH MM LB PE EC BZ VC LC FJ PG MU MG ZW averages. Empty means everything not read today', required: false, default: ''}
   push: {branches: [main], paths: [scripts/update.py]}
 permissions: {contents: write, issues: write}
 concurrency: update
@@ -16,7 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # A run that waited in the queue must start from the newest data and not from the version that started it.
       - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
@@ -32,7 +34,7 @@ jobs:
           git add tariffs.json duty-averages.json changes.json status.json
           git diff --cached --quiet && exit 0
           git commit -m "Tariffs of $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1
       - name: Open or close the issue about late sources
         env:
           GH_TOKEN: ${{ github.token }}
