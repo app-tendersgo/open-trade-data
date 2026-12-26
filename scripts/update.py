@@ -172,8 +172,8 @@ def norway():
             if a['landgruppe'] != 'TALL': continue
             for s in a['sats']:
                 if s.get('tomdato') and s['tomdato'] < today or (s.get('fomdato') or '') > today: continue
-                n = float(s['satsVerdi'].replace('\xa0', '').replace(' ', '').replace(',', '.')); unit = (s.get('satsEnhetBeskrivelse') or 'unit').lower().replace('per ', '')
-                out.append((v['id'], 'Free' if n == 0 else f'{n:g}%' if s['satsEnhet'] == 'P' else f'NOK {n:g}/{unit}'))
+                n = float(s['satsVerdi'].replace('\xa0', '').replace(' ', '').replace(',', '.')); unit = (s.get('satsEnhetBeskrivelse') or 'unit').lower().replace('per ', '').strip('. ').replace('stk', 'item').replace('stykk', 'item')
+                out.append((v['id'], 'Free' if n == 0 else f'{n:.10g}%' if s['satsEnhet'] == 'P' else f'NOK {n:.10g}/{unit}'))
     return collect(out), ''
 
 def japan():
@@ -182,7 +182,10 @@ def japan():
     edition = max(d for d in re.findall(r'(\d{4}_\d\d_\d\d)/index', page(site)) if d.replace('_', '-') <= (now + datetime.timedelta(hours=9)).date().isoformat())
     chapters = sorted(set(re.findall(r'data/(e_\d\d)\.htm', page(f'{site}{edition}/index.htm'))))
     closed = lambda v: bool(re.match(r'[(（]', v))
-    bare = lambda v: re.sub(r'\s*[～〜~]\s*', ' to ', re.sub(r'[()（）]', '', v)).strip()
+    def bare(v):
+        v = re.sub(r'\s*[～〜~]\s*', ' to ', re.sub(r'[()（）#*＊●※]', '', v)).strip(); v = re.sub(r'^Exemption$', 'Free', re.sub(r'(\d) ?yen ?/ ?', r'\1 yen/', v))
+        # Some cells name parts of a product before each rate. Only the rates are kept.
+        return v if re.match(r'\d|Free', v) else ' or '.join(dict.fromkeys(re.findall(r'\d+(?:\.\d+)?%', v)))
     out = []
     for name in chapters:
         code = ''; group = []; general = temporary = ''
@@ -212,10 +215,11 @@ def australia():
     if len(chapters) < 95: raise RuntimeError(f'only {len(chapters)} chapters')
     def rate(v):
         # The general rate comes first, then rates of groups such as DCS:4%. Steps with a date that has passed replace the first rate.
-        steps = re.split(r'From\s*(\d{1,2} [A-Z][a-z]+ \d{4})\s*:', v); best = steps[0]
+        steps = re.split(r'From\s*(\d{1,2} [A-Z][a-z]+ \d{4})\s*:?', v); best = steps[0]
         for when, text in zip(steps[1::2], steps[2::2]):
             if datetime.datetime.strptime(when, '%d %B %Y').date() <= now.date(): best = text
-        return re.split(r'\s*\b[A-Z][A-Z&, ]{1,30}\s*:', best)[0].strip(' ;,')
+        best = re.split(r'\s*\b[A-Z][A-Z&, ]{1,30}\s*:|\s+[A-Z]{2} ?/', best)[0].strip(' ;,')
+        return re.sub(r'\$([\d,]+(?:\.\d+)?) ?/', lambda m: 'A$' + format(float(m[1].replace(',', '')), 'g') + '/', best) if re.match(r'Free|[\d$]', best) else ''
     def one(path):
         out = []; code = ''
         for c in table(page(base + path)):
@@ -282,6 +286,8 @@ def brazil():
             elif v('nº ex') in ('', '-') and v('quota') in ('', '-') and (day(v('início')) or '0') <= today <= (day(v('término')) or '9') and number(v('alíquota')): exceptions[code] = number(v('alíquota'))
     return collect({**rate, **exceptions}.items()), re.sub(r'^(\d\d)-(\d\d)-(\d{4}).*', r'\3-\2-\1', links[0].split('/')[-1])[:10]
 
+# Raise this number when the way of writing a duty changes, so that the change log only shows real changes.
+FORMAT = 2
 MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil}
 def duties(status, only):
     old = load('tariffs.json', {'m': {}}); m = dict(old['m']); log = load('changes.json', {'since': today, 'l': [], 'e': []})
@@ -304,13 +310,13 @@ def duties(status, only):
         rates, note, took = r; s.pop('error', None); s.update(read=today, codes=len(rates), note=note, seconds=took); before = m.get(key)
         names = sorted(set(rates.values())); at = {n: i for i, n in enumerate(names)}; new = {k: at[v] for k, v in rates.items()}
         was = {k: before['n'][i] for k, i in before['r'].items()} if before else {}
-        moved = [[today, key, k, was[k], rates[k]] for k in rates if k in was and was[k] != rates[k]]
+        moved = [] if old.get('format') != FORMAT else [[today, key, k, was[k], rates[k]] for k in rates if k in was and was[k] != rates[k]]
         # Thousands of changes at once are a new edition of the tariff or another way of writing, and not news about single products.
         if len(moved) > 1200: log['e'].insert(0, [today, key, len(moved)])
         else: log['l'] = moved + log['l']
         m[key] = {'at': today if moved or not before or was.keys() != rates.keys() else before['at'], 'read': today, 'note': note, 'n': names, 'r': new}
         print(key, len(rates), 'codes,', len(names), 'different duties,', len(moved), 'changed,', note, f'{took} s;', *(f'{c}: {rates.get(c)} |' for c in ('854143', '870323', '020130', '610910', '220421', '100630')))
-    save('tariffs.json', {'at': today, 'm': m}); log['l'] = log['l'][:3000]; log['e'] = log['e'][:100]; save('changes.json', {'at': today, **{k: log[k] for k in ('since', 'l', 'e')}})
+    save('tariffs.json', {'at': today, 'format': FORMAT, 'm': m}); log['l'] = log['l'][:3000]; log['e'] = log['e'][:100]; save('changes.json', {'at': today, **{k: log[k] for k in ('since', 'l', 'e')}})
 
 AVERAGES = {'all': 'TM.TAX.MRCH.SM.AR.ZS', 'weighted': 'TM.TAX.MRCH.WM.AR.ZS', 'mfn': 'TM.TAX.MRCH.SM.FN.ZS', 'industry': 'TM.TAX.MANF.SM.AR.ZS', 'primary': 'TM.TAX.TCOM.SM.AR.ZS'}
 def averages(status):
@@ -330,7 +336,7 @@ def averages(status):
 
 if __name__ == '__main__':
     # The first run of the day reads everything. Later runs repeat only what failed. Names of markets as arguments limit the work.
-    status = load('status.json', {'s': {}})['s']; todo = sys.argv[1:] or [k for k in [*MARKETS, 'averages'] if status.get(k, {}).get('read') != today]
+    status = load('status.json', {'s': {}})['s']; todo = sys.argv[1:] or [k for k in [*MARKETS, 'averages'] if status.get(k, {}).get('read') != today or k in MARKETS and load('tariffs.json', {}).get('format') != FORMAT]
     if any(k in MARKETS for k in todo): duties(status, todo)
     if 'averages' in todo: averages(status)
     # Sources without a good answer for more than five days are named here. The workflow opens an issue about them.
