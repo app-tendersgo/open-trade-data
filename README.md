@@ -1,6 +1,6 @@
 # Open trade data
 
-Import duties of ten customs territories by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
+Import duties of eighteen customs tariffs, valid in more than 60 countries, by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
 
 | File | Content |
 | --- | --- |
@@ -21,6 +21,14 @@ Import duties of ten customs territories by six-digit HS 2022 code, read every d
 | CH, Switzerland and Liechtenstein | [Tares data delivery, Federal Office for Customs and Border Security](https://www.bazg.admin.ch/en/tares-free-data-delivery-on-customers-request) | Free data delivery, not binding |
 | NO, Norway | [Norwegian Customs](https://data.toll.no/) | CC BY 4.0 |
 | BR, Brazil | [Current tariffs, MDIC and Camex](https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes) | Official act |
+| MS, Argentina, Paraguay and Uruguay | Mercosur common external tariff, annex I of the same act | Official act. Each country keeps its own exceptions |
+| MX, Mexico | [Tariff of the General Import and Export Tax Law, SNICE](https://www.snice.gob.mx/cs/avi/snice/ligie.info22.html) | Official act |
+| ZA, South Africa, Namibia, Botswana, Lesotho and Eswatini | [Schedule 1 Part 1, SARS](https://www.sars.gov.za/legal-counsel/primary-legislation/schedules-to-the-customs-and-excise-act-1964/) | Official act |
+| EA, Kenya, Tanzania, Uganda, Rwanda, Burundi, South Sudan and DR Congo | [EAC Common External Tariff](https://www.eac.int/documents/category/eac-common-external-tariff) | Official act. Yearly national exceptions exist |
+| RU, Russia, Belarus, Kazakhstan, Armenia and Kyrgyzstan | [Unified Customs Tariff, Eurasian Economic Commission](https://eec.eaeunion.org/comission/department/catr/ett/) | Official act. Some members keep exceptions |
+| KR, South Korea | [Tariff rates by item, Korea Customs Service](https://www.data.go.kr/data/15051179/fileData.do) | Open data, free use with source |
+| MY, Malaysia | [Customs Duties Order 2025, Royal Malaysian Customs](https://ezhs.customs.gov.my/) | Official act |
+| PK, Pakistan | [Customs Tariff, Federal Board of Revenue](https://www.fbr.gov.pk/categ/customs-tariff/51149/70853/131188) | Official act |
 | Averages | [World Development Indicators, World Bank](https://data.worldbank.org/) | CC BY 4.0 |
 
 ## How it runs

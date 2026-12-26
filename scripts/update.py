@@ -11,11 +11,19 @@ Writes tariffs.json, duty-averages.json, changes.json and status.json. Run by .g
   CH  Duty rates, Federal Office for Customs and Border Security, free data delivery
   NO  Norwegian Customs, CC BY 4.0
   BR  Tarifa Externa Comum and Brazilian exceptions, Gecex resolution 272/2021, official act
+  MS  Mercosur common external tariff, annex I of the same act, for Argentina, Paraguay and Uruguay
+  MX  Tariff of the General Import and Export Tax Law, SNICE, Secretariat of Economy
+  ZA  Schedule 1 Part 1 of the Customs and Excise Act, SARS, common tariff of the Southern African Customs Union
+  EA  Common External Tariff of the East African Community, EAC
+  RU  Unified Customs Tariff of the Eurasian Economic Union, Eurasian Economic Commission
+  KR  Tariff rates by item, Korea Customs Service, open data, free use with source
+  MY  Customs Duties Order 2025, Royal Malaysian Customs Department
+  PK  Pakistan Customs Tariff, Federal Board of Revenue
   Averages: World Bank, World Development Indicators, CC BY 4.0
 The links to new editions are found on the pages of the authorities, so nobody has to change an address by hand.
 A source that fails or shrinks keeps its last good data and is read again in the next run.
 """
-import concurrent.futures as cf, csv, datetime, gzip, html, io, json, os, re, sys, tarfile, time, urllib.error, urllib.request, zipfile
+import concurrent.futures as cf, csv, datetime, gzip, html, io, json, os, re, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 AGENT = 'OpenTradeData/1.0 (https://github.com/app-tendersgo/open-trade-data; contact@tendersgo.com)'
 BROWSER = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
@@ -264,15 +272,19 @@ def switzerland():
     for code, l in lines.items():
         valid = [x for x in l if x[0] <= today <= x[1]] or sorted(l)[:1]; out += [(code, x[2]) for x in valid]
     return collect(out), edition
-def brazil():
+brazil_file = threading.Lock()
+CACHE = {}
+def brazil(common=False):
     links = re.findall(r'https?://[^"\s]+?/[^"\s/]*anexos?-i-a-x[^"\s/]*\.xlsx', page('https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes'))
     if not links: raise RuntimeError('no Excel file on the page of the current tariffs')
     rate = {}; exceptions = {}
     def number(v):
         m = re.match(r'\s*(\d+(?:[.,]\d+)?)', v or ''); return f'{float(m[1].replace(",", ".")):g}%' if m else ''
-    for name, rows in book(get(links[0], limit=300)):
+    with brazil_file:
+        if links[0] not in CACHE: CACHE[links[0]] = get(links[0], limit=300)
+    for name, rows in book(CACHE[links[0]]):
         part = re.match(r'Anexo ([IVX]+)', name); part = part[1] if part else ''; col = {}
-        if part not in ('I', 'II', 'V', 'VI', 'IX', 'XI'): continue
+        if part not in (('I',) if common else ('I', 'II', 'V', 'VI', 'IX', 'XI')): continue
         for r in rows:
             if not col:
                 if 'NCM' in [v.strip() for v in r.values()]: col = {re.sub(r'\s+', ' ', v).strip().lower(): k for k, v in r.items()}
@@ -286,9 +298,138 @@ def brazil():
             elif v('nº ex') in ('', '-') and v('quota') in ('', '-') and (day(v('início')) or '0') <= today <= (day(v('término')) or '9') and number(v('alíquota')): exceptions[code] = number(v('alíquota'))
     return collect({**rate, **exceptions}.items()), re.sub(r'^(\d\d)-(\d\d)-(\d{4}).*', r'\3-\2-\1', links[0].split('/')[-1])[:10]
 
+def pdf(raw):
+    """Text of a PDF file with the columns in place."""
+    out = subprocess.run(['pdftotext', '-layout', '-', '-'], input=raw, capture_output=True, timeout=300)
+    if out.returncode or len(out.stdout) < 500: raise RuntimeError('unreadable PDF file')
+    return out.stdout.decode('utf-8', 'ignore')
+def mexico():
+    base = 'https://www.snice.gob.mx'; links = re.findall(r'/~oracle/SNICE_DOCS/FRACCIONESARANCELARIAS-LIGIE_(\d{8})-\d{8}\.xlsx', page(base + '/cs/avi/snice/ligie.info22.html'), re.I)
+    day_ = max(links); out = []
+    for r in sheet(get(f'{base}/~oracle/SNICE_DOCS/FRACCIONESARANCELARIAS-LIGIE_{day_}-{day_}.xlsx')):
+        v = list(r.values()); i = next((i for i, x in enumerate(v) if re.fullmatch(r'\d{4}\.\d\d\.\d\d', x.strip())), None)
+        col = sorted(r, key=lambda c: (len(c), c)); k = next((c for c in col if re.fullmatch(r'\d{4}\.\d\d\.\d\d', r[c].strip())), None)
+        if i is None or not k: continue
+        rate = r.get(chr(ord(k) + 3), '').strip()
+        if re.match(r'Ex', rate): out.append((r[k], 'Free'))
+        elif re.fullmatch(r'\d+(\.\d+)?', rate): out.append((r[k], f'{float(rate):.4g}%'))
+        elif rate: out.append((r[k], 'Special rule, see the official tariff'))
+    return collect(out), f'{day_[:4]}-{day_[4:6]}-{day_[6:]}'
+def south_africa():
+    text = pdf(get('https://www.sars.gov.za/legal-lprim-ce-sch1p1chpt1-to-99-schedule-no-1-part-1-chapters-1-to-99', limit=300)); lines = text.split('\n'); out = []
+    good = re.compile(r'(free|\d+(?:[.,]\d+)?(?:%|c/))', re.I)
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*(\d{4}\.\d\d(?:\.\d\d)?)\s+\d\s+\S', line)
+        if not m: continue
+        cells = [(x.start(), x[0]) for x in re.finditer(r'\S+(?: \S+)*', line)]
+        if len(cells) < 9 and not (len(cells) >= 8 and all(good.match(c[1]) for c in cells[-6:])): continue
+        at, rate = cells[-6]; nxt = cells[-5][0]
+        if not good.match(rate): continue
+        # "40% or" goes on in the same column of the next lines.
+        for more in lines[i + 1:i + 3]:
+            if not re.search(r'(or|plus|less|with a maximum of|/)$', rate): break
+            rate += ' ' + more[max(0, at - 3):nxt - 1].strip()
+        rate = re.sub(r'(\d+(?:[.,]\d+)?)c/ ?', lambda x: f'ZAR {float(x[1].replace(",", ".")) / 100:.10g}/', rate)
+        rate = re.sub(r'\bfree\b', 'Free', rate.replace(',', '.')).strip()
+        if re.search(r'(or|plus|less|of)$', rate): rate = 'Special rule, see the official tariff'
+        out.append((m[1], rate.replace('/li', '/litre').replace('/u', '/item')))
+    return collect(out), (re.search(r'Date: (\d{4}-\d\d-\d\d)', text) or ['', ''])[1]
+def east_africa():
+    base = 'https://www.eac.int'; links = re.findall(r'href="([^"]*task=download\.file[^"]*CET[^"]*\.pdf[^"]*)"', html.unescape(page(base + '/documents/category/eac-common-external-tariff')))
+    if not links: raise RuntimeError('no file of the tariff on the page')
+    link = links[0] if links[0].startswith('http') else base + '/' + links[0].lstrip('/')
+    text = pdf(get(link.replace(' ', '%20'), limit=300)); cut = max(m.start() for m in re.finditer(r'SCHEDULE 2', text)); out = {}; own = {}
+    row = re.compile(r'^\s*(?:\d\d\.\d\d\s+)?(\d{4}\.\d\d\.\d\d)\s+.*?\s{2,}(\d+(?:\.\d+)?%(?: or .*)?|SI)\s*$', re.M)
+    for code, rate in row.findall(text[:cut]): out[code] = rate
+    for code, rate in row.findall(text[cut:]): own[code] = re.sub(r'(\d+%) or \$ ?([\d.,]+)/ ?(\w+)', lambda m: f'{m[1]} or USD {m[2]}/{ {"MT": "tonne", "Kg": "kg", "KG": "kg"}.get(m[3], m[3])}, the higher', rate)
+    # SI marks sensitive items with their own rate in schedule 2.
+    return collect((c, own.get(c, 'Special rule, see the official tariff') if v == 'SI' else v) for c, v in out.items()), (re.search(r'updated[ %20]*(\w+)[ %20]*(\d{4})', link) or [''])[0].replace('%20', ' ')
+def eurasia():
+    base = 'https://eec.eaeunion.org'; links = dict(re.findall(r'href="([^"]*/ett/[^"]*?ru\.(\d\d)_2022[^"]*\.pdf)"', page(base + '/comission/department/catr/ett/')))
+    if len(links) < 94: raise RuntimeError(f'only {len(links)} chapters')
+    UNIT = {'кг': 'kg', 'шт': 'item', 'л': 'litre', 'пару': 'pair', 'пара': 'pair', 'см3': 'cm³', 'см3дв': 'cm³ of engine', 'м2': 'm²', 'м': 'metre', 'т': 'tonne'}
+    def rate(v):
+        v = re.sub(r'\s+', ' ', v).strip().replace(',', '.').replace('. ', ', '); n = r'(\d+(?:\.\d+)?)'; e = n + r' (евро|доллар\w* США) за (1000 |1 )?(\w+)'
+        money = lambda m, i: f"{'EUR' if m[i + 1] == 'евро' else 'USD'} {m[i]}/{'1000 ' if (m[i + 2] or '').startswith('1000') else ''}{UNIT.get(m[i + 3], 'unit')}".replace('/1000 kg', '/tonne')
+        # Numbers of footnotes stand directly behind a rate: 563С) is 5% with note 63. When two readings are possible, no rate is shown.
+        v = re.sub(r'(?<=[а-я])\d+С\)| объема двигателя| а$', lambda x: ' of engine' if 'двиг' in x[0] else '', v).strip()
+        if m := re.fullmatch(r'(\d+)С\)', v):
+            known = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '17', '18', '20', '25', '30', '40', '50', '65', '80'}
+            fits = [m[1][:i] for i in (1, 2) if m[1][:i] in known and m[1][i:i + 1] not in ('', '0')]; v = fits[0] if len(fits) == 1 else '0' if m[1][0] == '0' else m[1] + '?'
+        engine = v.endswith(' of engine'); v = v.replace(' of engine', '').replace('см3', 'см3дв') if engine else v
+        if m := re.fullmatch(n + r'(?:\d\))?', v): return 'Free' if float(m[1]) == 0 else m[1] + '%'
+        if m := re.fullmatch(e, v): return money(m, 1)
+        if m := re.fullmatch(n + r',? но не менее ' + e, v): return f'{m[1]}%, minimum {money(m, 2)}'
+        if m := re.fullmatch(n + r'(?:,)? плюс ' + e, v): return f'{m[1]}% + {money(m, 2)}'
+        return 'Special rule, see the official tariff' if re.match(r'\d', v) else ''
+    def one(link):
+        out = []; col = 60; code = ''; text = ''
+        def close():
+            if code and (x := rate(text)): out.append((code, x))
+        for line in pdf(get(base + link)).split('\n'):
+            if (i := line.find('Доп.')) > 20 and not line[:i].strip(): col = i; close(); code = ''; continue
+            m = re.match(r'(\d{4} \d\d \d{3} \d)(\s{1,}.*)$', line)
+            if m or re.match(r'\d{4}\b|\s*[–-] |\s*Ставка', line): close(); code = ''; text = ''
+            tail = line[col:] if len(line) > col else ''
+            if m: code = m[1].replace(' ', ''); u = re.match(r'\s*(?:\S+ ?\S*)?\s{2,}(\d.*)$', tail) or re.match(r'\s*(?:–|[^\d\s]\S*(?: \S+)?)\s+(\d.*)$', tail); text = u[1] if u else ''
+            elif code and text: text += ' ' + line[col + 5:].strip()
+        close(); time.sleep(.3); return out
+    with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(one, links) for x in l]
+    dates = [f'{y}-{m}-{d}' for d, m, y in re.findall(r'_(\d\d)\.(\d\d)\.(\d{4})\.pdf', ' '.join(links))]
+    return collect(rows), max((d for d in dates if d <= today), default='')
+def korea():
+    ref = 'https://www.data.go.kr/data/15051179/fileData.do'; key = re.search(r"fn_fileDataDown\('15051179', '([^']+)'", page(ref))[1]
+    meta = json.loads(get(f'https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15051179&publicDataDetailPk={key}&fileDetailSn=1'))
+    found = json.dumps(meta, ensure_ascii=False); file = meta.get('atchFileId') or re.search(r'"atchFileId": "(FILE_\d+)"', found)[1]
+    raw = get(f'https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId={file}&fileDetailSn={meta.get("fileDetailSn", 1)}&insertDataPrcus=N', limit=300)
+    now_ = today.replace('-', ''); by = {}
+    *_, (name, rows) = ((n, list(r)) for n, r in book(raw))
+    for r in rows:
+        code, kind = r.get('A', ''), r.get('B', '')
+        if kind not in ('A', 'C', 'W1', 'W2') or not r.get('H', '') <= now_ <= r.get('I', '9'): continue
+        by.setdefault(code.zfill(10), {})[kind] = float(r['C']) if r.get('C') else None
+    out = []
+    for code, k in by.items():
+        # The WTO rate applies when it is lower than the basic rate. For farm goods with market access quotas the WTO rate goes first.
+        v = [k.get('W2')] if k.get('W2') is not None else [min(x for x in (k.get('A'), k.get('C')) if x is not None)] if any(k.get(x) is not None for x in 'AC') else []
+        out += [(code, 'Free' if x == 0 else f'{x:.6g}%') for x in v]
+    return collect(out), (re.search(r'관세율표_(\d{8})', found) or ['', ''])[1]
+def malaysia():
+    base = 'https://ezhs.customs.gov.my/'; link = re.search(r'public-tariff\?tariff=[^"\']+(?="[^>]*>[^<]*PDK 20\d\d)|public-tariff\?tariff=[^"\']+', page(base))[0]; out = []
+    # The cell with the description is not closed on this page, so the rows are cut at the beginning of each cell.
+    for row in re.findall(r'<tr[^>]*>(.*?)</tr>', page(base + link, limit=300), re.S):
+        c = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() for x in re.split(r'<td[^>]*>', row)[1:]]
+        i = next((i for i, x in enumerate(c) if re.fullmatch(r'\d{4}', x)), None)
+        if i is None or len(c) < i + 6: continue
+        # Heading, subheading, item, unit, description, import rate.
+        code = ''.join(c[i:i + 3]); v = c[i + 5]
+        if not re.fullmatch(r'\d{10}', code) or not re.match(r'\d+(\.\d+)?%|Nil|RM|In:|Free', v): continue
+        m = re.match(r'In: ?(\S+) Out: ?(\S.*)$', v); v = (m[2] if m else v).replace('"', '').strip(); unit = {'u': 'item', 'kg': 'kg', 'l': 'litre', 'lit': 'litre'}.get(c[i + 3].lower(), 'unit')
+        v = re.sub(r'(\d+(?:\.\d+)?%) and ', r'\1 + ', v).replace('Nil', 'Free')
+        v = re.sub(r'RM ?(\d+(?:\.\d+)?)( per .*)?$', lambda x: f'MYR {float(x[1]):g}/' + ('litre of alcohol' if 'vol' in (x[2] or '') else 'item' if 'stk' in (x[2] or '') else unit), v)
+        out.append((code, v))
+    return collect(out), ''
+def pakistan():
+    links = re.findall(r'https://download1\.fbr\.gov\.pk/Docs/\d+[A-Za-z]*Tariff-(20\d\d-\d\d)\.pdf', page('https://www.fbr.gov.pk/categ/customs-tariff/51149/70853/131188')); newest = max(links)
+    link = re.search(r'https://download1\.fbr\.gov\.pk/Docs/\d+[A-Za-z]*Tariff-' + newest + r'\.pdf', page('https://www.fbr.gov.pk/categ/customs-tariff/51149/70853/131188'))[0]
+    lines = pdf(get(link, limit=300)).split('\n'); out = []; seen = set()
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*(\d{4}\.\d{4})\s+(\S.*)$', line)
+        if not m or m[1] in seen: continue
+        v = re.search(r'\s{2,}(\d+|Rs\.? ?[\d,.]+ ?/ ?\w+)\s*$', m[2])
+        if not v:
+            for more in lines[i + 1:i + 4]:
+                if re.match(r'\s*\d{4}\.\d{4}|\s*\d\d\.\d\d\b', more): break
+                if v := re.search(r'\s{4,}(Rs\.? ?[\d,.]+ ?/ ?\w+)\s*$', more): break
+        if not v: continue
+        seen.add(m[1]); x = v[1]
+        out.append((m[1], ('Free' if x == '0' else x + '%') if x.isdigit() else re.sub(r'Rs\.? ?([\d,]+)(?:\.0+)? ?/ ?', lambda k: 'PKR ' + k[1].replace(',', '') + '/', x).replace('/MT', '/tonne').replace('/set', '/item')))
+    return collect(out), newest
+
 # Raise this number when the way of writing a duty changes, so that the change log only shows real changes.
 FORMAT = 2
-MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil}
+MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil,
+    'MX': mexico, 'MS': lambda: brazil(True), 'ZA': south_africa, 'EA': east_africa, 'RU': eurasia, 'KR': korea, 'MY': malaysia, 'PK': pakistan}
 def sound(rates):
     """A tariff with an impossible duty is damaged. It is refused, and the last good data of this market stays."""
     for c, r in rates.items():
@@ -309,7 +450,7 @@ def duties(status, only):
             except Exception as e: error = f'{type(e).__name__}: {e}'[:300]; time.sleep(30 * (2 - i))
         return error
     # One queue for each server, so that nobody gets more than one visitor at a time.
-    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO'], ['JP', 'BR'], ['AU'], ['NZ', 'CH'])]
+    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'])]
     with cf.ThreadPoolExecutor(len(queues)) as pool: done = {k: r for part in pool.map(lambda q: [(k, work(k)) for k in q], queues) for k, r in part}
     for key, r in done.items():
         s = status.setdefault(key, {})
