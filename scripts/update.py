@@ -99,7 +99,7 @@ def collect(pairs):
     by = {}
     for code, rate in pairs:
         code = re.sub(r'\D', '', code)[:6]
-        if len(code) == 6 and code in HS and rate: by.setdefault(code, []).append(tidy(rate))
+        if len(code) == 6 and code in HS and rate and rate.strip() != 'N/A': by.setdefault(code, []).append(tidy(rate))
     return {k: joined(v) for k, v in sorted(by.items())}
 
 def usa():
@@ -173,7 +173,7 @@ def norway():
             for s in a['sats']:
                 if s.get('tomdato') and s['tomdato'] < today or (s.get('fomdato') or '') > today: continue
                 n = float(s['satsVerdi'].replace('\xa0', '').replace(' ', '').replace(',', '.')); unit = (s.get('satsEnhetBeskrivelse') or 'unit').lower().replace('per ', '').strip('. ').replace('stk', 'item').replace('stykk', 'item')
-                out.append((v['id'], 'Free' if n == 0 else f'{n:.10g}%' if s['satsEnhet'] == 'P' else f'NOK {n:.10g}/{unit}'))
+                out.append((v['id'], 'Free' if n == 0 else 'Special rule, see the official tariff' if s['satsEnhet'] == 'P' and n > 1500 else f'{n:.10g}%' if s['satsEnhet'] == 'P' else f'NOK {n:.10g}/{unit}'))
     return collect(out), ''
 
 def japan():
@@ -289,6 +289,13 @@ def brazil():
 # Raise this number when the way of writing a duty changes, so that the change log only shows real changes.
 FORMAT = 2
 MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil}
+def sound(rates):
+    """A tariff with an impossible duty is damaged. It is refused, and the last good data of this market stays."""
+    for c, r in rates.items():
+        if not 0 < len(r) <= 130 or re.search(r'[<>{}|]|\bNone\b|\bnan\b|\de\+', r): raise RuntimeError(f'unreadable duty {c}: {r[:60]}')
+        if any(float(x) > 1500 for x in re.findall(r'(\d+(?:\.\d+)?)%', r)): raise RuntimeError(f'impossible duty {c}: {r[:60]}')
+    free = sum(r == 'Free' for r in rates.values()) / len(rates)
+    if not .02 < free < .999: raise RuntimeError(f'{free:.0%} of the codes free')
 def duties(status, only):
     old = load('tariffs.json', {'m': {}}); m = dict(old['m']); log = load('changes.json', {'since': today, 'l': [], 'e': []})
     def work(key):
@@ -298,7 +305,7 @@ def duties(status, only):
                 rates, note = MARKETS[key](); before = old['m'].get(key)
                 # The six-digit codes of a country are complete in all good files, so a smaller answer is a broken one.
                 if len(rates) < 4300 or before and len(rates) < len(before['r']) * .95: raise RuntimeError(f'only {len(rates)} codes')
-                return rates, note, round(time.time() - start)
+                sound(rates); return rates, note, round(time.time() - start)
             except Exception as e: error = f'{type(e).__name__}: {e}'[:300]; time.sleep(30 * (2 - i))
         return error
     # One queue for each server, so that nobody gets more than one visitor at a time.
