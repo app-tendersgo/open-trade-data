@@ -1,0 +1,42 @@
+name: Update
+# Reads all official tariffs every morning. The later runs of the day repeat only sources that failed before.
+on:
+  schedule:
+    - cron: '17 2 * * *'
+    - cron: '47 9 * * *'
+    - cron: '23 18 * * *'
+  workflow_dispatch:
+    inputs:
+      parts: {description: 'US EU GB CA JP AU NZ CH NO BR averages. Empty means everything not read today', required: false, default: ''}
+  push: {branches: [main], paths: [scripts/update.py]}
+permissions: {contents: write, issues: write}
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - env:
+          PARTS: ${{ inputs.parts }}
+        run: python -u scripts/update.py $PARTS
+      - name: Check the files before they are published
+        run: python scripts/check.py
+      - name: Save
+        run: |
+          git config user.name "TendersGo data"
+          git config user.email "contact@tendersgo.com"
+          git add tariffs.json duty-averages.json changes.json status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Tariffs of $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1
+      - name: Open or close the issue about late sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search "in:title Late sources" --json number --jq '.[0].number // empty')
+          if [ -s late.txt ]; then
+            if [ -z "$n" ]; then gh issue create --title "Late sources" --body-file late.txt; else gh issue edit "$n" --body-file late.txt; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "All sources answer again."; fi
