@@ -1,0 +1,20 @@
+name: Source test
+# Saves small samples of the official sources on the branch "probe" so that the reader can be written and tested against real files.
+on: {workflow_dispatch: {}, push: {branches: [main], paths: [scripts/probe.py]}}
+permissions: {contents: write}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: python -u scripts/probe.py
+      - run: |
+          git config user.name "TendersGo data"
+          git config user.email "contact@tendersgo.com"
+          git checkout -B probe
+          git add samples
+          git commit -m "Samples"
+          git push -f origin probe
