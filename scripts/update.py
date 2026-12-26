@@ -595,23 +595,34 @@ def madagascar():
         v = next((x for x in (re.search(r'\s(?:kg|u|l|m[23²³]?|p|2u|kwh|1000\S*|[A-Za-z]{1,3})\s+(\d+|ex)\s+(?:\d+|ex)(?=\s|$)', p) for p in part) if x), None)
         if v and (v[1] == 'ex' or int(v[1]) in (0, 5, 10, 15, 20)): out.append((code, plain(v[1]) or 'Free'))
     return collect(out), f'{y}-01'
+def chapters(one, keys, most):
+    """Reads the files of all chapters. A few damaged files do not stop the others. Their codes stay empty."""
+    bad = []
+    def read(k):
+        try: return one(k)
+        except Exception as e: bad.append(f'{k}: {type(e).__name__} {e}'[:120]); return []
+    with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(read, keys) for x in l]
+    if bad: print('chapters without data:', *bad, sep='\n  ', flush=True)
+    if len(bad) > most: raise RuntimeError(f'{len(bad)} chapters failed, {bad[0]}')
+    return rows
 def philippines():
     links = dict((int(c), l) for l, c in re.findall(r'<a href="https://drive\.google\.com/file/d/([\w-]+)/view[^"]*">\s*Chapter (\d+)\s*</a>', page('https://www.tariffcommission.gov.ph/tariff-book-2022')))
     if len(links) < 90: raise RuntimeError(f'only {len(links)} chapters')
     def one(c):
-        text = pdf(get(f'https://drive.google.com/uc?export=download&id={links[c]}', limit=120)); time.sleep(.3); out = []; place = int(today[:4]) - 2028 - 1
+        raw = get(f'https://drive.google.com/uc?export=download&id={links[c]}', limit=120)
+        # Google shows a page in between for larger files.
+        if raw[:5] != b'%PDF-': raw = get(f'https://drive.usercontent.google.com/download?id={links[c]}&export=download&confirm=t', limit=120)
+        text = pdf(raw); time.sleep(.3); out = []; place = int(today[:4]) - 2028 - 1
         for m in re.finditer(r'^\s*(\d{4}\.\d\d\.\d\d[A-Z]?(?:\.\d+)?)\s.*?\s{2,}(\d+(?:\.\d+)?(?:\s+\d+(?:\.\d+)?){4,5})(?:\s+[a-z]\d?\S*)?\s*$', text, re.M): out.append((m[1], plain(m[2].split()[max(place, -5) if place < 0 else -1])))
         return out
-    with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(one, links) for x in l]
-    return collect(rows), today[:4]
+    return collect(chapters(one, links, 5)), today[:4]
 def belize():
     base = 'https://www.customs.gov.bz/'; links = [x for x, t in re.findall(r'href="(tariffs_PDF/[^"]+\.pdf)"[^>]*>(.*?)</a>', page(base + 'ttpg.html'), re.S) if re.search(r'Chapter\s*\d+', re.sub(r'<[^>]+>', ' ', t), re.I)]
     if len(links) < 85: raise RuntimeError(f'only {len(links)} chapters')
     def one(link):
         text = pdf(get(urllib.parse.quote(html.unescape(base + link), safe=':/%'))); time.sleep(.3)
         return [(m[1], plain(m[2]) or 'Free') for m in re.finditer(r'^\s*(\d{4}\.\d\d(?:\.\d\d)?)\s+\d\d\s.*?\s{2,}(\d+(?:\.\d+)?%|Free)(?=\s)', text, re.M)]
-    with cf.ThreadPoolExecutor(3) as pool: rows = [x for l in pool.map(one, links) for x in l]
-    return collect(rows), '2022'
+    return collect(chapters(one, links, 8)), '2022'
 def lebanon():
     def one(c):
         rows = [(r[0], plain(r[2]) or RULE) for r in table(page(f'http://www.customs.gov.lb/Tariff/Tariff_Table.aspx?CH={c}')) if len(r) > 3 and re.fullmatch(r'\d{4}\.\d\d(\.\d\d)?', r[0]) and re.match(r'\d', r[2])]
