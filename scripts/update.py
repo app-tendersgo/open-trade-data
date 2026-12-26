@@ -368,8 +368,8 @@ def eurasia():
             if code and (x := rate(text)): out.append((code, x))
         for line in pdf(get(base + link)).split('\n'):
             if (i := line.find('Доп.')) > 20 and not line[:i].strip(): col = i; close(); code = ''; continue
-            m = re.match(r'(\d{4} \d\d \d{3} \d)(\s{1,}.*)$', line)
-            if m or re.match(r'\d{4}\b|\s*[–-] |\s*Ставка', line): close(); code = ''; text = ''
+            m = re.match(r'\s{0,14}(\d{4} \d\d \d{3} \d)(\s{1,}.*)$', line)
+            if m or re.match(r'\s{0,14}\d{4}\b|\s*[–-] |\s*Ставка', line): close(); code = ''; text = ''
             tail = line[col:] if len(line) > col else ''
             if m: code = m[1].replace(' ', ''); u = re.match(r'\s*(?:\S+ ?\S*)?\s{2,}(\d.*)$', tail) or re.match(r'\s*(?:–|[^\d\s]\S*(?: \S+)?)\s+(\d.*)$', tail); text = u[1] if u else ''
             elif code and text: text += ' ' + line[col + 5:].strip()
@@ -427,7 +427,7 @@ def pakistan():
     return collect(out), newest
 
 # Raise this number when the way of writing a duty changes, so that the change log only shows real changes.
-FORMAT = 2
+FORMAT = 3
 MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil,
     'MX': mexico, 'MS': lambda: brazil(True), 'ZA': south_africa, 'EA': east_africa, 'RU': eurasia, 'KR': korea, 'MY': malaysia, 'PK': pakistan}
 def sound(rates):
