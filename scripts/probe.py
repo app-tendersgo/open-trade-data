@@ -4,40 +4,31 @@ os.makedirs('samples', exist_ok=True); log = {}
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(u, safe=':/?&=%#()+,;@!~*'), headers={'User-Agent': A, 'Accept': '*/*', 'Accept-Language': 'en'}), timeout=60) as r: return r.read(), dict(r.headers), r.geturl()
 PAGES = {
- 'za': 'https://www.sars.gov.za/legal-lprim-ce-sch1p1chpt1-to-99-schedule-no-1-part-1-chapters-1-to-99',
- 'za-index': 'https://www.sars.gov.za/legal-counsel/primary-legislation/schedules-to-the-customs-and-excise-act-1964/',
- 'eac-kra': 'https://www.kra.go.ke/images/publications/CET-2022-version-June-2023.pdf',
- 'eac-browse': 'https://www.eac.int/online-tariff-browse',
- 'eac-docs': 'https://www.eac.int/documents/category/eac-common-external-tariff',
- 'caricom': 'https://caricom.org/wp-content/uploads/CET-based-on-HS2022-Final.pdf',
- 'caricom2': 'https://caricom.org/wp-content/uploads/CETbased-on-HS2022-Final.pdf',
- 'mercosur': 'https://www.mercosur.int/politica-comercial/ncm/',
+ 'eac': 'https://www.eac.int/documents/category/eac-common-external-tariff',
  'eaeu': 'https://eec.eaeunion.org/comission/department/catr/ett/',
- 'gcc-zatca': 'https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx',
- 'gcc-dubai': 'https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Pages/IntegratedCustomsTariff.aspx',
- 'gcc-qatar': 'https://www.customs.gov.qa/',
- 'gcc-stat': 'https://www.gccsg.org/en/',
- 'ecowas': 'https://ecotis.ecowas.int/?p=24111',
- 'ng': 'https://customs.gov.ng/?page_id=3133',
- 'sg': 'https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/',
- 'in': 'https://www.cbic.gov.in/entities/cbic-content-mst/MTEyMQ%3D%3D',
- 'in2': 'https://www.indiantradeportal.in/',
+ 'mx': 'https://www.snice.gob.mx/~oracle/SNICE_DOCS/FRACCIONESARANCELARIAS-LIGIE_20261014-20261014.xlsx',
+ 'pk': 'https://download1.fbr.gov.pk/Docs/20268251181330180Tariff-2026-27.pdf',
+ 'ph': 'https://finder.tariffcommission.gov.ph/mfn',
  'kr': 'https://www.data.go.kr/data/15051179/fileData.do',
- 'kr2': 'https://www.customs.go.kr/english/main.do',
- 'cn': 'http://gss.mof.gov.cn/gzdt/zhengcefabu/',
- 'mx': 'https://www.snice.gob.mx/cs/avi/snice/ligie.info22.html',
- 'cl': 'https://www.aduana.cl/arancel-aduanero-vigente/aduana/2021-12-28/123410.html',
- 'pe': 'https://www.sunat.gob.pe/orientacionaduanera/aranceles/index.html',
- 'co': 'https://www.dian.gov.co/aduanas/aranceles/Paginas/default.aspx',
- 'id': 'https://www.insw.go.id/intr',
- 'my': 'https://ezhs.customs.gov.my/', 'th': 'https://www.customs.go.th/tariff.php?lang=en',
- 'ph': 'https://finder.tariffcommission.gov.ph/', 'vn': 'https://www.customs.gov.vn/',
- 'is': 'https://www.skatturinn.is/english/companies/customs-matters/customs-tariff/', 'is2': 'https://www.tollur.is/english/companies/customs-matters/customs-tariff/',
- 'il': 'https://data.gov.il/dataset?q=customs', 'ua': 'https://data.gov.ua/dataset?q=%D0%BC%D0%B8%D1%82%D0%BD%D0%B8%D0%B9+%D1%82%D0%B0%D1%80%D0%B8%D1%84',
- 'pk': 'https://www.fbr.gov.pk/categ/customs-tariff/51149/70853/131188', 'bd': 'https://customs.gov.bd/', 'lk': 'https://www.customs.gov.lk/customs-tariff/import-tariff/',
- 'eg': 'https://customs.gov.eg/', 'ma': 'https://www.douane.gov.ma/', 'tn': 'https://www.douane.gov.tn/', 'mu': 'https://www.mra.mu/index.php/customs1/tariff',
- 'rs': 'https://www.carina.rs/', 'ge': 'https://www.rs.ge/', 'md': 'https://trade.gov.md/', 'fj': 'https://www.frcs.org.fj/our-services/customs/', 'cemac': 'https://www.cemac.int/',
- 'cr': 'https://www.hacienda.go.cr/', 'sieca': 'https://www.sieca.int/', 'do': 'https://www.aduanas.gob.do/', 'pa': 'https://www.ana.gob.pa/', 'ec': 'https://www.aduana.gob.ec/', 'bo': 'https://www.aduana.gob.bo/', 'py': 'https://www.aduana.gov.py/', 'ar': 'https://www.argentina.gob.ar/', 'uy': 'https://www.aduanas.gub.uy/'}
+ 'my': 'https://ezhs.customs.gov.my/',
+ 'lk': 'https://www.customs.gov.lk/wp-content/uploads/2026/11/Tariff-Guide-Updated-03.11.2026.zip',
+ 'fj': 'https://frcs.org.fj/our-services/customs/trade-business/customs-tariff/hs/',
+ 'bo': 'https://www.aduana.gob.bo/arancel_importaciones', 'pa': 'https://www.ana.gob.pa/index.php/arancel-oficial/',
+ 'ec': 'https://mesadeservicios.aduana.gob.ec/arancel/', 'do': 'https://www.aduanas.gob.do/consultas/arancel-de-aduanas-7ma-enmienda-2022/',
+ 'bd': 'https://customs.gov.bd/portal/services/tariff', 'rs': 'https://www.carina.rs/privreda/tarifski-poslovi/carinska-tarifa.html',
+ 'eg': 'https://customs.gov.eg/Services/Tarif', 'sg': 'https://www.customs.gov.sg/', 'hk': 'https://www.customs.gov.hk/en/home/index.html',
+ 'co': 'https://www.dian.gov.co/', 'tw': 'https://web.customs.gov.tw/en/', 'jo': 'https://www.customs.gov.jo/en', 'mk': 'https://customs.gov.mk/', 'zw': 'https://www.zimra.co.zw/'}
+def follow(k, x):
+    """The files behind a page: the first ten that look like a tariff."""
+    n = 0
+    for u, name in x.get('links', []):
+        if n >= 10 or not re.search(r'\.(xlsx?|csv|zip|docx?)(\?|$)|download\.file|\.pdf', u, re.I): continue
+        n += 1
+        try:
+            b, h, f = get(u)
+            if 20000 < len(b) < 45e6: open(f'samples/{k}-{n}.' + ('pdf' if b[:4] == b'%PDF' else 'zip' if b[:2] == b'PK' else 'bin'), 'wb').write(b)
+            x.setdefault('files', []).append([n, name, u, len(b)])
+        except Exception as e: x.setdefault('files', []).append([n, name, u, str(e)[:80]])
 def one(item):
     k, u = item
     try:
@@ -48,6 +39,7 @@ def one(item):
             s = b.decode('utf-8', 'ignore'); x['title'] = (re.findall(r'<title[^>]*>(.*?)</title>', s, re.S) or [''])[0].strip()[:90]
             l = [(urllib.parse.urljoin(final, html.unescape(a)), re.sub(r'<[^>]+>|\s+', ' ', n).strip()[:80]) for a, n in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', s, re.S)]
             x['links'] = [m for m in dict.fromkeys(l) if re.search(r'\.(xlsx?|csv|zip|pdf|docx?|xml)(\?|$)|tarif|arancel|tariff|douan|HS.?20|nomencl|cet\b|ncm|关税|税则|관세', ' '.join(m), re.I)][:60]
+            open(f'samples/{k}.html', 'w').write(s[:3000000]); follow(k, x)
     except Exception as e: x = {'url': u, 'error': f'{type(e).__name__} {e}'[:160]}
     log[k] = x; print(k, x.get('size'), x.get('type'), x.get('error', ''), len(x.get('links', [])))
 with cf.ThreadPoolExecutor(12) as p: list(p.map(one, PAGES.items()))
