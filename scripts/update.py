@@ -451,18 +451,25 @@ def duties(status, only):
         return error
     # One queue for each server, so that nobody gets more than one visitor at a time.
     queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'])]
-    with cf.ThreadPoolExecutor(len(queues)) as pool: done = {k: r for part in pool.map(lambda q: [(k, work(k)) for k in q], queues) for k, r in part}
+    done = {}
+    def line(queue):
+        for k in queue: done[k] = work(k); print(time.strftime('%H:%M:%S'), k, done[k] if isinstance(done[k], str) else 'read', flush=True)
+    pool = cf.ThreadPoolExecutor(len(queues)); cf.wait([pool.submit(line, q) for q in queues if q], timeout=25 * 60)
+    # A server that does not answer in time holds up nobody. Its last good data stays, and the next run asks again.
+    for k in only:
+        if k in MARKETS and k not in done: done[k] = 'TimeoutError: no complete answer within 25 minutes'
+    done = dict(done)
     for key, r in done.items():
         s = status.setdefault(key, {})
         if isinstance(r, str): problems.append(f'{key}: {r}'); s['error'] = r; continue
         rates, note, took = r; s.pop('error', None); s.update(read=today, codes=len(rates), note=note, seconds=took); before = m.get(key)
         names = sorted(set(rates.values())); at = {n: i for i, n in enumerate(names)}; new = {k: at[v] for k, v in rates.items()}
         was = {k: before['n'][i] for k, i in before['r'].items()} if before else {}
-        moved = [] if old.get('format') != FORMAT else [[today, key, k, was[k], rates[k]] for k in rates if k in was and was[k] != rates[k]]
+        moved = [] if (before or {}).get('f') != FORMAT else [[today, key, k, was[k], rates[k]] for k in rates if k in was and was[k] != rates[k]]
         # Thousands of changes at once are a new edition of the tariff or another way of writing, and not news about single products.
         if len(moved) > 1200: log['e'].insert(0, [today, key, len(moved)])
         else: log['l'] = moved + log['l']
-        m[key] = {'at': today if moved or not before or was.keys() != rates.keys() else before['at'], 'read': today, 'note': note, 'n': names, 'r': new}
+        m[key] = {'at': today if moved or not before or was.keys() != rates.keys() else before['at'], 'read': today, 'f': FORMAT, 'note': note, 'n': names, 'r': new}
         print(key, len(rates), 'codes,', len(names), 'different duties,', len(moved), 'changed,', note, f'{took} s;', *(f'{c}: {rates.get(c)} |' for c in ('854143', '870323', '020130', '610910', '220421', '100630')))
     save('tariffs.json', {'at': today, 'format': FORMAT, 'm': m}); log['l'] = log['l'][:3000]; log['e'] = log['e'][:100]; save('changes.json', {'at': today, **{k: log[k] for k in ('since', 'l', 'e')}})
 
@@ -484,7 +491,7 @@ def averages(status):
 
 if __name__ == '__main__':
     # The first run of the day reads everything. Later runs repeat only what failed. Names of markets as arguments limit the work.
-    status = load('status.json', {'s': {}})['s']; todo = sys.argv[1:] or [k for k in [*MARKETS, 'averages'] if status.get(k, {}).get('read') != today or k in MARKETS and load('tariffs.json', {}).get('format') != FORMAT]
+    status = load('status.json', {'s': {}})['s']; todo = sys.argv[1:] or [k for k in [*MARKETS, 'averages'] if status.get(k, {}).get('read') != today or k in MARKETS and load('tariffs.json', {'m': {}})['m'].get(k, {}).get('f') != FORMAT]
     if any(k in MARKETS for k in todo): duties(status, todo)
     if 'averages' in todo: averages(status)
     # Sources without a good answer for more than five days are named here. The workflow opens an issue about them.
@@ -493,3 +500,4 @@ if __name__ == '__main__':
     save('status.json', {'run': now.isoformat(timespec='seconds'), 'late': late, 's': status})
     with open('late.txt', 'w') as f: f.write('\n'.join(f'{k}: last good data {status[k].get("read", "none")}. {status[k].get("error", "")}' for k in late))
     for p in problems: print('::warning::' + p)
+    sys.stdout.flush(); os._exit(0)  # Readers of slow servers may still be waiting.
