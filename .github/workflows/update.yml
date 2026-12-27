@@ -7,7 +7,7 @@ on:
     - cron: '23 18 * * *'
   workflow_dispatch:
     inputs:
-      parts: {description: 'US EU GB CA JP AU NZ CH NO BR MX MS ZA EA RU KR MY PK CN WA GT SV HN NI CR RS MK PH MM LB PE EC BZ VC LC FJ PG MU MG ZW GC averages. Empty means everything not read today', required: false, default: ''}
+      parts: {description: 'US EU GB CA JP AU NZ CH NO BR MX MS ZA EA RU KR MY PK CN WA GT SV HN NI CR RS MK PH MM LB PE EC BZ VC LC FJ PG MU MG ZW GC IL VN GE LK AW averages. Empty means everything not read today', required: false, default: ''}
   push: {branches: [main], paths: [scripts/update.py]}
 permissions: {contents: write, issues: write}
 concurrency: update

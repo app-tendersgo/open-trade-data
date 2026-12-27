@@ -1,6 +1,6 @@
 # Open trade data
 
-Import duties of 40 official customs tariffs, valid in more than 110 countries and territories, by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
+Import duties of 46 official customs tariffs, valid in more than 120 countries and territories, by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
 
 | File | Content |
 | --- | --- |
@@ -53,6 +53,11 @@ Import duties of 40 official customs tariffs, valid in more than 110 countries a
 | MG, Madagascar | [Tarif des Douanes, Malagasy Customs](https://www.douanes.gov.mg/) | Official act |
 | ZW, Zimbabwe | [Customs and Excise Tariff Notice, ZIMRA](https://www.zimra.co.zw/customs/classification-of-goods/tariff-handbook) | Official act |
 | GC, Gulf Cooperation Council (SA, AE, QA, KW, BH, OM) | [GCC Integrated Customs Tariff, Kuwait Customs](https://www.kgac.gov.kw/HSCode/HsCode) | Official public list, read once a week |
+| VN, Vietnam | [Preferential import tariff, Official Gazette](https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-26-2023-nd-cp-39522/45477.htm) | Official act |
+| IL, Israel | [Customs Book, Israel Tax Authority](https://shaarolami-query.customs.mof.gov.il/CustomspilotWeb/he/CustomsBook/Home/LinkReports) | Official act |
+| LK, Sri Lanka | [Tariff Guide, Sri Lanka Customs](https://www.customs.gov.lk/customs-tariff/import-tariff/) | Official act |
+| GE, Georgia | [Tax Code of Georgia, article 197](https://matsne.gov.ge/en/document/view/1043717) | Official act |
+| AW, Aruba | [Tarief van invoerrechten, Aruba Customs](https://www.douane.aw/) | Official act |
 | Averages | [World Development Indicators, World Bank](https://data.worldbank.org/) | CC BY 4.0 |
 
 ## How it runs

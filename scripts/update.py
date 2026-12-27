@@ -38,6 +38,11 @@ Writes tariffs.json, duty-averages.json, changes.json and status.json. Run by .g
   MG  Tarif des Douanes, Malagasy Customs
   ZW  Customs and Excise Tariff Notice 2022, ZIMRA
   GC  Integrated Customs Tariff of the Gulf states, public list of Kuwait Customs, read once a week
+  IL  Customs Book, Israel Tax Authority
+  VN  Preferential import tariff, decree 26/2023 in the Official Gazette of Viet Nam
+  GE  Article 197 of the Tax Code of Georgia, Legislative Herald
+  LK  Tariff Guide, Sri Lanka Customs
+  AW  Tarief van invoerrechten, Aruba Customs
   Averages: World Bank, World Development Indicators, CC BY 4.0
 The links to new editions are found on the pages of the authorities, so nobody has to change an address by hand.
 A source that fails or shrinks keeps its last good data and is read again in the next run.
@@ -640,6 +645,77 @@ def gulf():
     with cf.ThreadPoolExecutor(3) as pool:
         for job in [pool.submit(one, n) for n in range(3, last + 1)]: job.result()
     return collect((c, plain(v) or RULE) for l in seen.values() for c, v in l), f'{last} pages'
+def israel():
+    base = 'https://shaarolami-query.customs.mof.gov.il/CustomspilotWeb/he/CustomsBook/Home/DownloadFileWithName?fileName='; days = []
+    def one(part):
+        out = []; at = head = None; text = pdf(get(base + part + '.pdf', limit=120)); time.sleep(.3)
+        for line in text.split('\n'):
+            line = re.sub('[\u202a-\u202e\u200e\u200f\x0c]', '', line).replace('\x03', ' ').replace('\x10', '-')
+            # The font of the file replaces the Hebrew letters: the first word is "general duty", the second one "free".
+            if 'ʩʬʬʫ ʱʫʮ' in line: at = line.index('ʩʬʬʫ ʱʫʮ') + 4; continue
+            if d := re.search(r'(\d\d)/(\d\d)/(20\d\d)', line): days.append(f'{d[3]}-{d[2]}-{d[1]}')
+            if h := re.search(r'\s(\d\d\.\d\d)\s*$', line): head = h[1]; continue
+            m = re.search(r'\s(\d{6})/\d\s*$', line)
+            if not m or not head or at is None: continue
+            near = min(((abs((x.start() + x.end()) / 2 - at), x[0]) for x in re.finditer(r'\S+(?: \S+)*', line[:m.start()])), default=(99, ''))
+            if near[0] <= 11: out.append((head + m[1][:2], 'Free' if near[1] == 'ʸʥʨʴ' else plain(near[1]) or RULE))
+        return out
+    parts = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']
+    return collect(chapters(one, parts, 1)), max(days, default='')
+def vietnam():
+    links = sorted(set(re.findall(r'https://congbaocdn[^"\' ]+pdf', page('https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-26-2023-nd-cp-39522/45477.htm')))); out = []
+    if len(links) < 13: raise RuntimeError(f'only {len(links)} parts of the gazette')
+    for link in links:
+        # The first part holds the export tariff.
+        text = pdf(get(link, limit=120)); time.sleep(.3)
+        start = re.search(r'BIỂU THUẾ\s+NHẬP KHẨU\s+ƯU\s+ĐÃI\s+THEO DANH MỤC', text); text = text[start.start():] if start else ''
+        for m in re.finditer(r'^\s*(\d{4}\.\d\d\.\d\d)\b.*?\s{2,}(\d+(?:,\d+)?)\s*$', text, re.M):
+            if m[1][:2] < '98': out.append((m[1], plain(m[2])))
+    # Rates that decrees 73/2025 and 199/2025 changed. Groups whose single codes are not clear point to the official tariff.
+    later = {'0207.14.20': '15%', '0802.51.00': '5%', '0808.10.00': '5%', '0809.29.00': '5%', '0806.20.00': '5%', '2207.20.11': '5%', '2207.20.19': '5%', '8703.23.57': '50%', '8703.23.63': '50%', '8703.24.51': '32%',
+        '2711.11.00': '2%', '1005.90.99': 'Free', '7209.18.10': '7%'}
+    unclear = ('0802.1', '3901', '9401.31', '9401.41', '9401.6', '9401.91', '9403.3', '9403.4', '9403.5', '9403.6', '9403.91')
+    out = [(c, later.get(c) or ('Free' if c.startswith(('2304', '4421')) else RULE if c.startswith(unclear) else v)) for c, v in out]
+    return collect(out), '2023, with the changes of 2025'
+def georgia():
+    """Article 197 of the Tax Code lists the goods with a duty of 12% and 5% and the drinks with a duty by volume. Everything else is free."""
+    raw = page('https://matsne.gov.ge/en/document/view/1043717', limit=120); text = html.unescape(re.sub(r'<[^>]+>', '|', re.sub(r'(?s)<(script|style).*?</\1>', '', raw))); text = re.sub(r'[|\s]*\|[|\s]*', '|', text)
+    text = text[text.index('|1. A 12% rate of import duty shall apply'):]; text = text[:text.index('Article 198')]; five = re.search(r'\|2\.\s+A 5% rate', text).start(); third = re.search(r'\|3\.\s', text[five:]).start() + five; rates = {}
+    def codes(part): return [re.sub(r'\D', '', x) for x in re.findall(r'(?<=\|)\d{1,3}\|(\d{4}(?: \d\d)?(?: \d{3})?(?: \d\d)?(?: \d{3} \d\d)?)(?=\|)', part)]
+    for part, v in ((text[:five], '12%'), (text[five:third], '5%'), (text[third:], RULE)):
+        for c in codes(part):
+            for h in HS:
+                if h.startswith(c[:6]): rates.setdefault(h, set()).add(v); len(c) > 6 and c[6:].strip('0') and rates[h].add('Free')
+    for h in HS:
+        if h.startswith('8703'): rates[h] = {RULE}
+    if len(rates) < 300: raise RuntimeError(f'only {len(rates)} codes with a duty')
+    return {h: joined(rates.get(h, {'Free'})) for h in HS}, ''
+def sri_lanka():
+    links = {int(c): l for l, c in re.findall(r'href="([^"]*Tariff[^"]*_Chap_(\d\d)[^"]*\.pdf)"', page('https://www.customs.gov.lk/customs-tariff/import-tariff/'))}
+    if len(links) < 90: raise RuntimeError(f'only {len(links)} chapters')
+    def one(c):
+        text = pdf(get(urllib.parse.quote(html.unescape(links[c]), safe=':/%()'), limit=120)); time.sleep(.3); return lanka_rows(text)
+    when = re.search(r'Updated (\d\d)\.(\d\d)\.(20\d\d)', html.unescape(links[2])); return collect(chapters(one, sorted(links), 5)), f'{when[3]}-{when[2]}-{when[1]}' if when else ''
+def lanka_rows(text):
+    out = []; vat = None
+    for page_ in text.split('\f'):
+        v = [x.start() for x in re.finditer(r'(?m)(?<=\s)18%', page_)]; lines = page_.split('\n')
+        seen = [m.start() for l in lines if (m := re.search(r'(?<=\s)18%(?=\s)', l))]; vat = max(set(seen), key=seen.count) if seen else vat
+        if vat is None: continue
+        for code, part in blocks(page_, r'\s*(?:\d\d\.\d\d\s+)?(\d{4}\.\d\d(?:\.\d\d)?)\w?\s', 9):
+            for l in part:
+                x = list(re.finditer(r'\S+', l)); k = next((n for n, t in enumerate(x) if abs(t.start() - vat) <= 4 and re.fullmatch(r'18%|Ex|Free', t[0])), None)
+                if not k: continue
+                before = x[k - 1]; near = x[k].start() - before.end() <= 14 and (plain(before[0]) if before[0].endswith('%') else 'Free' if before[0] == 'Free' else None)
+                # A duty of several lines, such as 20% or Rs. 100 per item, stands above and below this line.
+                many = any(re.search(r'Rs|\d/|\bor\b', q[max(0, vat - 24):vat - 1]) for q in part)
+                out.append((code, RULE if many or not near else near)); break
+    return out
+def aruba():
+    out = []; one = r'\.{4,}\s*(IR f.*|\d+(?:,\d+)? ?%?)\s*$'
+    for code, part in blocks(pdf(get('https://www.douane.aw/wp-content/uploads/2023/07/Tarief-van-invoerrechten-versie-1-augustus-2023.pdf', limit=200)), r'\s*(\d{4}\.\d{2,4})\s', 9):
+        if v := next((m for m in (re.search(one, p) for p in part) if m), None): out.append((code, plain(v[1]) or RULE))
+    return collect(out), '2023-08-01'
 shared, lock = {}, threading.Lock()
 def central(k):
     """The five countries of Central America stand in one file, which is read once."""
@@ -654,7 +730,7 @@ FORMAT = 4
 MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil,
     'MX': mexico, 'MS': lambda: brazil(True), 'ZA': south_africa, 'EA': east_africa, 'RU': eurasia, 'KR': korea, 'MY': malaysia, 'PK': pakistan,
     'CN': china, 'WA': west_africa, **{k: central(k) for k in ('GT', 'SV', 'HN', 'NI', 'CR')}, 'RS': serbia, 'MK': north_macedonia, 'PH': philippines, 'MM': myanmar, 'LB': lebanon, 'PE': peru, 'EC': ecuador,
-    'BZ': belize, 'VC': st_vincent, 'LC': st_lucia, 'FJ': fiji, 'PG': papua_new_guinea, 'MU': mauritius, 'MG': madagascar, 'ZW': zimbabwe, 'GC': gulf}
+    'BZ': belize, 'VC': st_vincent, 'LC': st_lucia, 'FJ': fiji, 'PG': papua_new_guinea, 'MU': mauritius, 'MG': madagascar, 'ZW': zimbabwe, 'GC': gulf, 'IL': israel, 'VN': vietnam, 'GE': georgia, 'LK': sri_lanka, 'AW': aruba}
 # A list of many small pages is read once a week, so that the server of the authority is not loaded every day.
 WEEKLY = {'GC'}
 def fresh(k, s): return s.get('read', '') >= (now.date() - datetime.timedelta(days=6 if k in WEEKLY else 0)).isoformat()
@@ -678,7 +754,7 @@ def duties(status, only):
             except Exception as e: error = f'{type(e).__name__}: {e}'[:300]; time.sleep(30 * (2 - i))
         return error
     # One queue for each server, so that nobody gets more than one visitor at a time.
-    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'], ['CN'], ['WA', 'MG', 'ZW'], ['GT', 'SV', 'HN', 'NI', 'CR', 'PE', 'EC'], ['RS', 'MK', 'MU'], ['PH'], ['MM', 'LB'], ['BZ'], ['VC', 'LC', 'FJ', 'PG'], ['GC'])]
+    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'], ['CN'], ['WA', 'MG', 'ZW'], ['GT', 'SV', 'HN', 'NI', 'CR', 'PE', 'EC'], ['RS', 'MK', 'MU'], ['PH'], ['MM', 'LB'], ['BZ'], ['VC', 'LC', 'FJ', 'PG'], ['GC'], ['IL'], ['VN', 'GE'], ['LK', 'AW'])]
     done = {}
     def line(queue):
         for k in queue: done[k] = work(k); print(time.strftime('%H:%M:%S'), k, done[k] if isinstance(done[k], str) else 'read', flush=True)

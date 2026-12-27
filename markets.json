@@ -309,5 +309,75 @@
    "OM"
   ],
   "note": "The common tariff of the six Gulf states is shown. A state can keep a national list with higher duties, so check the national tariff before you ship."
+ },
+ {
+  "id": "VN",
+  "g": 4,
+  "name": "Vietnam",
+  "the": "Vietnam",
+  "shared": "",
+  "slug": "vietnam",
+  "source": "Preferential import tariff, Official Gazette",
+  "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-26-2023-nd-cp-39522/45477.htm",
+  "places": [
+   "VN"
+  ],
+  "note": "The rate for members of the World Trade Organization is shown. It comes from decree 26/2023 with the main changes of 2025. Check later changes with the customs authority."
+ },
+ {
+  "id": "IL",
+  "g": 4,
+  "name": "Israel",
+  "the": "Israel",
+  "shared": "",
+  "slug": "israel",
+  "source": "Customs Book, Israel Tax Authority",
+  "url": "https://shaarolami-query.customs.mof.gov.il/CustomspilotWeb/he/CustomsBook/Home/LinkReports",
+  "places": [
+   "IL"
+  ],
+  "note": "The general customs duty is shown. Purchase tax and VAT come on top for some goods."
+ },
+ {
+  "id": "LK",
+  "g": 4,
+  "name": "Sri Lanka",
+  "the": "Sri Lanka",
+  "shared": "",
+  "slug": "sri-lanka",
+  "source": "Tariff Guide, Sri Lanka Customs",
+  "url": "https://www.customs.gov.lk/customs-tariff/import-tariff/",
+  "places": [
+   "LK"
+  ],
+  "note": "The general customs duty is shown. Cess, port and airport levy, excise duty and VAT come on top for some goods."
+ },
+ {
+  "id": "GE",
+  "g": 3,
+  "name": "Georgia",
+  "the": "Georgia",
+  "shared": "",
+  "slug": "georgia",
+  "source": "Tax Code of Georgia, article 197",
+  "url": "https://matsne.gov.ge/en/document/view/1043717",
+  "places": [
+   "GE"
+  ],
+  "note": "Georgian law lists the goods with a duty of 5% or 12% and the drinks and cars with a special duty. All other goods are free of import duty."
+ },
+ {
+  "id": "AW",
+  "g": 2,
+  "name": "Aruba",
+  "the": "Aruba",
+  "shared": "",
+  "slug": "aruba",
+  "source": "Tarief van invoerrechten, Aruba Customs",
+  "url": "https://www.douane.aw/",
+  "places": [
+   "AW"
+  ],
+  "note": "The rates come from the edition of August 2023. Check later amendments with the customs authority."
  }
 ]
