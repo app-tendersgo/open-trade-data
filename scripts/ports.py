@@ -9,9 +9,10 @@ A source that fails, shrinks or looks damaged keeps its last good data.
 import collections, csv, datetime, io, json, os, re, sys
 from prices import ROOT, get, today
 FILE = os.path.join(ROOT, 'ports.json')
+FORMAT = 2  # A new number reads all sources again
 WPI = 'https://raw.githubusercontent.com/datasets/world-port-index/main/'
 # Names of the index without a usable code of their own.
-FIX = {'Antarctica': 'AQ', 'Svalbard': 'SJ', 'Western Sahara': 'EH', 'Kosovo': 'XK', 'Curacao': 'CW', 'Sint Maarten': 'SX', 'Caribbean Netherlands': 'BQ', 'Puerto Rico': 'PR', 'U.S. Virgin Islands': 'VI', 'Guam': 'GU', 'American Samoa': 'AS', 'Northern Mariana Islands': 'MP', 'Midway Islands': 'UM', 'Wake Island': 'UM', 'Johnson Atoll': 'UM'}
+FIX = {'Antarctica': 'AQ', 'Gibraltar': 'GI', 'Norfolk Island': 'NF', 'Palau': 'PW', 'Federated States of Micronesia': 'FM', 'Guadeloupe': 'GP', 'Svalbard': 'SJ', 'Western Sahara': 'EH', 'Kosovo': 'XK', 'Curacao': 'CW', 'Sint Maarten': 'SX', 'Caribbean Netherlands': 'BQ', 'Puerto Rico': 'PR', 'U.S. Virgin Islands': 'VI', 'Guam': 'GU', 'American Samoa': 'AS', 'Northern Mariana Islands': 'MP', 'Midway Islands': 'UM', 'Wake Island': 'UM', 'Johnson Atoll': 'UM'}
 YES = {'facilities_container': 'co', 'facilities_solid_bulk': 'sb', 'facilities_liquid_bulk': 'lb', 'facilities_breakbulk': 'bb', 'facilities_ro_ro': 'ro', 'facilities_oil_terminal': 'ot', 'facilities_lng_terminal': 'ln', 'facilities_wharves': 'wh', 'facilities_anchorage': 'an', 'facilities_dangerous_cargo_anchorage': 'da',
   'cranes_fixed': 'cf', 'cranes_mobile': 'cm', 'cranes_floating': 'cl', 'cranes_container': 'cc', 'lifts_100_plus_tons': 'l1', 'lifts_50_100_tons': 'l5', 'lifts_25_49_tons': 'l2', 'lifts_0_24_tons': 'l0',
   'pilotage_compulsory': 'pc', 'pilotage_available': 'pa', 'tugs_assistance': 'tu', 'tugs_salvage': 'ts', 'vessel_traffic_service': 'vt', 'first_port_of_entry': 'fe', 'eta': '', 'communications_rail': 'ra', 'communications_airport': 'ap', 'port_security': 'se', 'medical_facilities': 'me', 'garbage_disposal': 'ga', 'dirty_ballast_disposal': 'ba',
@@ -29,14 +30,14 @@ def ports():
     said = re.search(r'captured by .*?\[(\d{1,2} \w+ \d{4})\]', get(WPI + 'README.md').decode('utf-8'), re.S)
     votes = collections.defaultdict(collections.Counter)
     for r in rows:
-        if m := re.match(r'([A-Z]{2}) ', r['unlocode']): votes[r['country']][m[1]] += 1
+        if m := re.match(r'([A-Z]{2})', r['unlocode'].strip()): votes[r['country']][m[1]] += 1
     place = {c: FIX.get(c) or (votes[c].most_common(1)[0][0] if votes[c] else '') for c in {r['country'] for r in rows}}
     out = []; seen = set()
     for r in rows:
         if (r['wpi_number'], r['port_name']) in seen or not place[r['country']]: continue
         seen.add((r['wpi_number'], r['port_name']))
         p = {'i': int(float(r['wpi_number'])), 'n': r['port_name'].strip(), 'c': place[r['country']], 's': {'Large': 4, 'Medium': 3, 'Small': 2, 'Very Small': 1}.get(r['harbor_size'], 0), 'y': round(float(r['latitude']), 3), 'x': round(float(r['longitude']), 3)}
-        if m := re.fullmatch(r'([A-Z]{2}) ([A-Z2-9]{3})', r['unlocode'].strip()):
+        if m := re.fullmatch(r'([A-Z]{2}) ?([A-Z2-9]{3})', r['unlocode'].strip()):
             if m[1] == p['c'] or p['c'] in FIX.values(): p['l'] = m[1] + m[2]
         for k, s in NUM.items():
             if (v := number(r[k])) is not None: p[s] = v
@@ -55,11 +56,11 @@ def main():
     data = json.load(open(FILE, encoding='utf-8')) if os.path.exists(FILE) else {}
     for name, read, least in (('p', ports, 3500), ('a', airports, 3500)):
         old = data.get(name)
-        if old and (today - datetime.date.fromisoformat(old['read'])).days < 7 and '--all' not in sys.argv: continue
+        if old and old.get('v') == FORMAT and (today - datetime.date.fromisoformat(old['read'])).days < 7 and '--all' not in sys.argv: continue
         try:
             new = read()
             if len(new['l']) < max(least, len(old['l']) * .95 if old else 0): raise RuntimeError(f"only {len(new['l'])} entries")
-            data[name] = {'read': today.isoformat(), **new}; print(name, 'ok', len(new['l']), flush=True)
+            data[name] = {'read': today.isoformat(), 'v': FORMAT, **new}; print(name, 'ok', len(new['l']), flush=True)
         except Exception as e: print(name, 'kept:', str(e)[:300], flush=True)
     if not data: sys.exit('no source answered')
     json.dump(data, open(FILE + '.new', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False); os.replace(FILE + '.new', FILE)

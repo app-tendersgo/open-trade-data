@@ -32,8 +32,8 @@ WB = {'Crude oil, average': 'oil', 'Crude oil, Brent': 'brent', 'Crude oil, Duba
   'Coffee, Arabica': 'arabica', 'Coffee, Robusta': 'robusta', 'Tea, avg 3 auctions': 'tea', 'Palm oil': 'palm-oil', 'Soybeans': 'soybeans', 'Soybean oil': 'soybean-oil', 'Sunflower oil': 'sunflower-oil', 'Barley': 'barley', 'Maize': 'maize', 'Rice, Thai 5%': 'rice', 'Wheat, US SRW': 'wheat-srw', 'Wheat, US HRW': 'wheat-hrw',
   'Beef': 'beef', 'Chicken': 'chicken', 'Sugar, world': 'sugar', 'Sawnwood, Cameroon': 'sawnwood-cm', 'Sawnwood, Malaysian': 'sawnwood', 'Plywood': 'plywood', 'Cotton, A Index': 'cotton', 'Rubber, TSR20': 'rubber', 'Rubber, RSS3': 'rubber-rss3',
   'Phosphate rock': 'phosphate', 'DAP': 'dap', 'TSP': 'tsp', 'Urea': 'urea', 'Potassium chloride': 'potash', 'Aluminum': 'aluminium', 'Iron ore, cfr spot': 'iron-ore', 'Copper': 'copper', 'Lead': 'lead', 'Tin': 'tin', 'Nickel': 'nickel', 'Zinc': 'zinc'}
-US = ['WPU1017', 'WPU1703', 'WPU1704', 'WPU1706', 'WPU1074', 'WPU102501', 'WPU102502', 'WPU1026', 'WPU057303', 'WPU058102', 'WPU1394', 'WPU1322', 'WPU1333', 'WPU1321', 'WPU1331', 'WPU1332', 'WPU1342', 'WPU1311', 'WPU137', 'WPU1392', 'WPU081', 'WPU083', 'WPU07210603', 'WPU0621', 'WPU1361']
-US = ['WPU101704' if s == 'WPU1704' else 'WPU101703' if s == 'WPU1703' else 'WPU101706' if s == 'WPU1706' else s for s in US]
+US = ['WPU1017', 'WPU1707', 'WPU1704', 'WPU1706', 'WPU1074', 'WPU102501', 'WPU102502', 'WPU1026', 'WPU057303', 'WPU058102', 'WPU1394', 'WPU1322', 'WPU1333', 'WPU1321', 'WPU1331', 'WPU1332', 'WPU1342', 'WPU1311', 'WPU137', 'WPU1392', 'WPU081', 'WPU083', 'WPU07210603', 'WPU0621', 'WPU1361']
+US = ['WPU101704' if s == 'WPU1704' else 'WPU101707' if s == 'WPU1707' else 'WPU101706' if s == 'WPU1706' else s for s in US]
 EU = ['C161', 'C192', 'C231', 'C233', 'C235', 'C2363', 'C241', 'C242', 'C2442', 'C2444', 'C251', 'C2732']
 
 def world_bank():
