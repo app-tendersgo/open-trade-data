@@ -43,6 +43,7 @@ Writes tariffs.json, duty-averages.json, changes.json and status.json. Run by .g
   GE  Article 197 of the Tax Code of Georgia, Legislative Herald
   LK  Tariff Guide, Sri Lanka Customs
   AW  Tarief van invoerrechten, Aruba Customs
+  ID  Regulation 26/PMK.010/2022 with all amendments, Ministry of Finance of Indonesia, read once a week
   Averages: World Bank, World Development Indicators, CC BY 4.0
 The links to new editions are found on the pages of the authorities, so nobody has to change an address by hand.
 A source that fails or shrinks keeps its last good data and is read again in the next run.
@@ -716,6 +717,43 @@ def aruba():
     for code, part in blocks(pdf(get('https://www.douane.aw/wp-content/uploads/2023/07/Tarief-van-invoerrechten-versie-1-augustus-2023.pdf', limit=200)), r'\s*(\d{4}\.\d{2,4})\s', 9):
         if v := next((m for m in (re.search(one, p) for p in part) if m), None): out.append((code, plain(v[1]) or RULE))
     return collect(out), '2023-08-01'
+def indonesia():
+    """Regulation 26/PMK.010/2022 and its amendments. The amendments number all lines, so the clean codes of the second
+    amendment and the rates of the first text are joined by number."""
+    site = 'https://jdih.kemenkeu.go.id/'; first = page(site + 'dok/26-pmk-010-2022', limit=200)
+    def law(markup): return pdf(get(site + re.search(r'api/download/[^"\\]+\.pdf', markup)[0], limit=400))
+    acts = sorted(set(re.findall(r'dok/(pmk-\d+-tahun-20\d\d)', first)), key=lambda x: (x[-4:], x))
+    if 'pmk-62-tahun-2025' not in acts: raise RuntimeError('the list of amendments is not complete')
+    # The page also offers a short abstract, so the longest file counts.
+    files = [pdf(get(site + x, limit=400)) for x in dict.fromkeys(re.findall(r'api/download/[^"\\]+\.pdf', first))]; text = max(files, key=len)
+    def rows(t): return re.findall(r'(?m)^\s*(\d{1,5})\s+(\d{4}\.\d\d\.\d\d)\b(.*)$', t)
+    known = {0, 2, 2.5, 5, 7, 7.5, 10, 12, 12.5, 15, 17, 17.5, 20, 22, 22.5, 25, 30, 35, 40, 45, 50, 60, 80, 90, 150}
+    def rate(x):
+        if m := re.search(r'Rp\.?\s*([\d.]+)\s*,?\s*-?\s*/\s*(\w+)', x): return f"IDR {m[1].replace('.', '')}/{ {'ltr': 'l', 'liter': 'l'}.get(m[2].lower(), m[2].lower())}"
+        m = re.search(r'\s[^\dlIOoS\s]{0,2}([\dlIOoS]{1,3})[.,]([\dOoS]{2})\W*[%o]?[\W1oO]*$', x)
+        if not m: return None
+        a, b = (k.translate(str.maketrans('lIOoS', '11005')) for k in m.groups()); v = float(f'{a}.{b}'); return ('Free' if v == 0 else f'{v:g}%') if v in known else None
+    base, codes = {}, {}
+    # The scan of the first text has some damaged codes, but its numbers and rates are clear.
+    for l in text.split('\n'):
+        if (m := re.match(r'\s*(\d{1,5})\s+(\d{4}[.,]\s?[\dlO]{2}[.,]\s?[\dlO]{2})\b(.*)$', l)) and (v := rate(m[3])): base[int(m[1]), m[2][:2]] = v
+    special, fresh_rates = set(), set()
+    for a in acts:
+        t = law(page(site + 'dok/' + a, limit=200)); start = t.find('LAMPIRAN'); start = len(t) if start < 0 else start
+        for n, c, x in rows(t[start:]):
+            if a == 'pmk-62-tahun-2025': codes[c] = int(n)
+            if (v := rate(x)) and c < '98': base[c] = v; fresh_rates.add(c)
+        for c in re.findall(r'\b\d{4}\.\d\d\.\d\d\b', t[:start]): special.add((a, c))
+    out = []; lost = 0
+    for c, n in codes.items():
+        if c >= '98': continue
+        v = base.get(c) or base.get((n, c[:2])); lost += not v
+        # Plastic raw materials are free for six months from 9 October 2026. Other temporary duties point to the official text.
+        named = {a for a, x in special if x == c and c not in fresh_rates}
+        if named: v = 'Free' if named == {'pmk-68-tahun-2026'} and today <= '2027-04-08' else v if named == {'pmk-68-tahun-2026'} else RULE
+        if v: out.append((c, v))
+    if lost > 300: raise RuntimeError(f'{lost} lines without a rate')
+    return collect(out), acts[-1].replace('pmk-', 'PMK ').replace('-tahun-', '/')
 shared, lock = {}, threading.Lock()
 def central(k):
     """The five countries of Central America stand in one file, which is read once."""
@@ -730,9 +768,9 @@ FORMAT = 4
 MARKETS = {'US': usa, 'EU': lambda: gov_uk('xi'), 'GB': lambda: gov_uk('uk'), 'CA': canada, 'JP': japan, 'AU': australia, 'NZ': new_zealand, 'CH': switzerland, 'NO': norway, 'BR': brazil,
     'MX': mexico, 'MS': lambda: brazil(True), 'ZA': south_africa, 'EA': east_africa, 'RU': eurasia, 'KR': korea, 'MY': malaysia, 'PK': pakistan,
     'CN': china, 'WA': west_africa, **{k: central(k) for k in ('GT', 'SV', 'HN', 'NI', 'CR')}, 'RS': serbia, 'MK': north_macedonia, 'PH': philippines, 'MM': myanmar, 'LB': lebanon, 'PE': peru, 'EC': ecuador,
-    'BZ': belize, 'VC': st_vincent, 'LC': st_lucia, 'FJ': fiji, 'PG': papua_new_guinea, 'MU': mauritius, 'MG': madagascar, 'ZW': zimbabwe, 'GC': gulf, 'IL': israel, 'VN': vietnam, 'GE': georgia, 'LK': sri_lanka, 'AW': aruba}
+    'BZ': belize, 'VC': st_vincent, 'LC': st_lucia, 'FJ': fiji, 'PG': papua_new_guinea, 'MU': mauritius, 'MG': madagascar, 'ZW': zimbabwe, 'GC': gulf, 'IL': israel, 'VN': vietnam, 'GE': georgia, 'LK': sri_lanka, 'AW': aruba, 'ID': indonesia}
 # A list of many small pages is read once a week, so that the server of the authority is not loaded every day.
-WEEKLY = {'GC'}
+WEEKLY = {'GC', 'ID'}
 def fresh(k, s): return s.get('read', '') >= (now.date() - datetime.timedelta(days=6 if k in WEEKLY else 0)).isoformat()
 def sound(rates):
     """A tariff with an impossible duty is damaged. It is refused, and the last good data of this market stays."""
@@ -754,7 +792,7 @@ def duties(status, only):
             except Exception as e: error = f'{type(e).__name__}: {e}'[:300]; time.sleep(30 * (2 - i))
         return error
     # One queue for each server, so that nobody gets more than one visitor at a time.
-    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'], ['CN'], ['WA', 'MG', 'ZW'], ['GT', 'SV', 'HN', 'NI', 'CR', 'PE', 'EC'], ['RS', 'MK', 'MU'], ['PH'], ['MM', 'LB'], ['BZ'], ['VC', 'LC', 'FJ', 'PG'], ['GC'], ['IL'], ['VN', 'GE'], ['LK', 'AW'])]
+    queues = [[k for k in q if k in only] for q in (['EU', 'GB'], ['US', 'CA', 'NO', 'MX'], ['JP', 'BR', 'MS'], ['AU', 'ZA', 'EA'], ['NZ', 'CH', 'PK'], ['RU'], ['KR', 'MY'], ['CN'], ['WA', 'MG', 'ZW'], ['GT', 'SV', 'HN', 'NI', 'CR', 'PE', 'EC'], ['RS', 'MK', 'MU'], ['PH'], ['MM', 'LB'], ['BZ'], ['VC', 'LC', 'FJ', 'PG'], ['GC'], ['IL'], ['VN', 'GE'], ['LK', 'AW'], ['ID'])]
     done = {}
     def line(queue):
         for k in queue: done[k] = work(k); print(time.strftime('%H:%M:%S'), k, done[k] if isinstance(done[k], str) else 'read', flush=True)

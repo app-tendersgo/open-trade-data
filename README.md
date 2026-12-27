@@ -1,6 +1,6 @@
 # Open trade data
 
-Import duties of 46 official customs tariffs, valid in more than 120 countries and territories, by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
+Import duties of 47 official customs tariffs, valid in more than 120 countries and territories, by six-digit HS 2022 code, read every day from official open sources. The data feeds the free [customs tariff search of TendersGo](https://www.tendersgo.com/customs-tariffs).
 
 | File | Content |
 | --- | --- |
@@ -58,6 +58,7 @@ Import duties of 46 official customs tariffs, valid in more than 120 countries a
 | LK, Sri Lanka | [Tariff Guide, Sri Lanka Customs](https://www.customs.gov.lk/customs-tariff/import-tariff/) | Official act |
 | GE, Georgia | [Tax Code of Georgia, article 197](https://matsne.gov.ge/en/document/view/1043717) | Official act |
 | AW, Aruba | [Tarief van invoerrechten, Aruba Customs](https://www.douane.aw/) | Official act |
+| ID, Indonesia | [Regulation 26/PMK.010/2022, Ministry of Finance](https://jdih.kemenkeu.go.id/dok/26-pmk-010-2022) | Official act |
 | Averages | [World Development Indicators, World Bank](https://data.worldbank.org/) | CC BY 4.0 |
 
 ## How it runs

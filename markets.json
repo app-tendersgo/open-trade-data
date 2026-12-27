@@ -379,5 +379,19 @@
    "AW"
   ],
   "note": "The rates come from the edition of August 2023. Check later amendments with the customs authority."
+ },
+ {
+  "id": "ID",
+  "g": 4,
+  "name": "Indonesia",
+  "the": "Indonesia",
+  "shared": "",
+  "slug": "indonesia",
+  "source": "Regulation 26/PMK.010/2022, Ministry of Finance",
+  "url": "https://jdih.kemenkeu.go.id/dok/26-pmk-010-2022",
+  "places": [
+   "ID"
+  ],
+  "note": "The general customs duty is shown, with the amendments up to 2026. Import VAT and income tax on imports come on top. Some goods have a temporary duty."
  }
 ]
