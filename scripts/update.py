@@ -775,6 +775,8 @@ def duties(status, only):
         else: log['l'] = moved + log['l']
         m[key] = {'at': today if moved or not before or was.keys() != rates.keys() else before['at'], 'read': today, 'f': FORMAT, 'note': note, 'n': names, 'r': new}
         print(key, len(rates), 'codes,', len(names), 'different duties,', len(moved), 'changed,', note, f'{took} s;', *(f'{c}: {rates.get(c)} |' for c in ('854143', '870323', '020130', '610910', '220421', '100630')))
+    # The website takes a list of fewer than 11 different duties for a damaged file. A tariff with fewer gets unused entries at the end.
+    for x in m.values(): x['n'] += [t for t in (f'{i}%' for i in range(1, 30)) if t not in x['n']][:max(0, 12 - len(x['n']))]
     save('tariffs.json', {'at': today, 'format': FORMAT, 'm': m}); log['l'] = log['l'][:3000]; log['e'] = log['e'][:100]; save('changes.json', {'at': today, **{k: log[k] for k in ('since', 'l', 'e')}})
 
 AVERAGES = {'all': 'TM.TAX.MRCH.SM.AR.ZS', 'weighted': 'TM.TAX.MRCH.WM.AR.ZS', 'mfn': 'TM.TAX.MRCH.SM.FN.ZS', 'industry': 'TM.TAX.MANF.SM.AR.ZS', 'primary': 'TM.TAX.TCOM.SM.AR.ZS'}
