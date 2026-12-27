@@ -20,7 +20,7 @@ from update import AGENT, CODES, HS, HEADINGS, RULE, get, joined, percent, tidy,
 
 MIRROR = 'https://github.com/rousseauxy/taric-opendata/releases/download/'
 CHAPTERS = sorted({k[:2] for k in CODES} - {'77', '99'})
-FORMAT = 1
+FORMAT = 2
 # Days after which a part is read again. Everything else is read every day.
 AGE = {'notes': 7, 'terms': 7, 'rulings': 7, 'trade-eu': 10, 'trade-gb': 10, 'agreements': 7}
 def months(n=3):
@@ -102,16 +102,30 @@ def remedy_list(rows, by, names):
         six = sorted({k[:6] for k in c}); real = [s for s in six if s in HS]
         e['c'] = real or sorted({s[:4] if s[4:] == '00' and s[2:4] != '00' else s[:2] for s in six}); heads = collections.Counter(s[:4] for s in e['c'])
         text = [names.get(k, '') for k in c]; text = [t for t in dict.fromkeys(text) if t and not re.match(r'(other|consigned from|of a |for |with |containing)\b', t, re.I)]
-        e['name'] = (min(text, key=lambda t: abs(len(t) - 45)) if text else '')[:140]; out.append(e)
-    return sorted(out, key=lambda e: e['from'], reverse=True)
+        name = min(text, key=lambda t: abs(len(t) - 45)) if text else ''
+        e['name'] = name if len(name) <= 140 else name[:140].rsplit(' ', 1)[0].rstrip(' ,;(') + ' …'; e['_top'] = n[-1] if n else 0; e['_low'] = n[0] if n else 0; out.append(e)
+    # Later acts often give one more producer a rate of its own. Such acts belong to the same measure.
+    out.sort(key=lambda e: e['from'], reverse=True); kept = []
+    for e in out:
+        a = set(e['c'])
+        same = next((k for k in kept if k['k'] == e['k'] and k['o'] == e['o'] and k['on'] == e['on'] and k['_top'] == e['_top'] and e['_top'] and len(a & set(k['c'])) >= .5 * min(len(a), len(k['c']))), None)
+        if not same: kept.append(e); continue
+        same['c'] = sorted(a | set(same['c'])); same['from'] = min(same['from'], e['from']); same['_low'] = min(same['_low'], e['_low']); same['acts'] = same.get('acts', 1) + 1
+        tail = ', some lines by weight or quantity' if 'some lines' in same['rate'] + e['rate'] else ''; same['rate'] = (f"{same['_low']:g}% to {same['_top']:g}%" if same['_low'] < same['_top'] else f"{same['_top']:g}%") + tail
+    for e in kept: del e['_top'], e['_low']
+    return sorted(kept, key=lambda e: e['from'], reverse=True)
 
+def words(t):
+    """Description without markup and with a decimal point."""
+    t = re.sub(r'[\s|]+', ' ', re.sub(r'</?[A-Za-z][^>]*>', ' ', t or '')).strip()
+    return re.sub(r'(?<=\d),(?=\d{1,2}(?!\d)|\d{4,})', '.', t)
 def tree(rows):
     """Names of national codes with the text of the levels between the six-digit code and the line.
     rows: (ten digits, suffix, depth, text) in the order of the tariff."""
     names, path = {}, []
     for code, suffix, depth, text in rows:
         while path and path[-1][0] >= depth: path.pop()
-        path.append((depth, re.sub(r'[\s|]+', ' ', re.sub(r'</?[A-Za-z][^>]*>', ' ', text)).strip(), code))
+        path.append((depth, words(text), code))
         if suffix == '80': names[code] = path[-1][1]; full[code] = [t for d, t, c in path if c[:6] == code[:6] and (d > 0) and not (c == code[:6] + '0000' and c != code)]
     return names
 full = {}
@@ -187,7 +201,7 @@ def britain():
             if t not in ('103', '105') and t not in PREFER and t not in REMEDY and t not in CONTROL: continue
             start, end = r['measure__effective_start_date'], r['measure__effective_end_date'].replace('#NA', '')
             if start > today or end and end < today: continue
-            code, o = r['commodity__code'], r['measure__geographical_area__id']; names[code] = re.sub(r'[\s|]+', ' ', re.sub(r'</?[A-Za-z][^>]*>', ' ', r['commodity__description'])).strip()
+            code, o = r['commodity__code'], r['measure__geographical_area__id']; names[code] = words(r['commodity__description'])
             if t in ('103', '105') and o == '1011': base[code] = base.get(code) or pound(r['measure__duty_expression'])
             elif t in PREFER and o not in SKIP: special[code].append((o, pound(r['measure__duty_expression']), {area(x.strip()) for x in re.split(r'[|,]', r['measure__excluded_geographical_areas__ids'])}))
             elif t in REMEDY:
@@ -211,6 +225,7 @@ def hts():
 PROGRAMS = [  # Name, headings of chapter 99, text. A program disappears from the page when its headings leave the schedule.
  ('Section 301, country duties', r'9903\.05\.(2\d|[3-7]\d|8[0-4])', 'Additional duty on goods from about 60 economies.'),
  ('Section 301, Brazil', r'9903\.05\.01', 'Additional duty on goods from Brazil, on top of the country duty.'),
+ ('Section 338, goods from Canada', r'9903\.03\.1[2-6]', 'Additional duty on listed goods from Canada.'),
  ('Section 301, China lists', r'9903\.88\.(01|02|03|04|15)', 'Additional duties on the products of China in the lists 1 to 4A.'),
  ('Section 301, China strategic goods', r'9903\.91\.\d\d', 'Higher duties on goods such as electric vehicles, semiconductors, batteries and solar cells from China.'),
  ('Section 232, steel, aluminum and copper', r'9903\.8[25]\.\d\d', 'Duties on metals and on many products made of them.'),
@@ -357,12 +372,15 @@ def trade_gb():
                 h = (r.get('Commodity') or {}).get('Hs4Code'); n = names.get(r['CountryId'], '')
                 if h and r['v'] and len(n) == 2: out[h].append((r['v'], n))
         return out
-    out = {'y': year, 'h': {}}
+    out = {'y': year, 'h': {}}; buys = collections.defaultdict(list)
     with cf.ThreadPoolExecutor(3) as pool:
         for l in pool.map(part, CHAPTERS):
             for h, v in l.items():
-                if h in CODES_SET: out['h'][h] = [round(sum(x for x, _ in v)), [[c, round(x)] for x, c in sorted(v, reverse=True)[:6]]]
+                if h in CODES_SET:
+                    for x, c in v: buys[c].append((x, h))
+                    out['h'][h] = [round(sum(x for x, _ in v)), [[c, round(x)] for x, c in sorted(v, reverse=True)[:6]]]
     if len(out['h']) < 1000: raise RuntimeError(f"only {len(out['h'])} headings")
+    out['from'] = {c: [round(sum(v for v, _ in l)), [[h, round(v)] for v, h in sorted(l, reverse=True)[:8]]] for c, l in buys.items() if sum(v for v, _ in l) > 1e6}
     return out, str(year)
 
 def build(d):
@@ -406,6 +424,10 @@ def build(d):
     for r in remedies:
         if r['o']: lands[r['o']]['m'].append(r['id'])
     for x, v in te.get('from', {}).items(): lands[x]['t'] = v
+    for x, v in tg.get('from', {}).items(): lands[x]['g'] = v
+    # The six-digit codes with the largest trade. The site map starts with them.
+    many = collections.Counter(k[:4] for k in HS); rank = sorted((k for k in te.get('c', {}) if many[k[:4]] > 1), key=lambda k: -sum(te['c'][k]))
+    if rank: save('overview/codes.json', sorted(rank[:1500]))
     save('overview/origins.json', {'at': today, 'y': te.get('y'), 'size': size, 'c': dict(sorted(lands.items())), 'group': e.get('group', {}), 'uk': d.get('agreements', [])})
     save('overview/us.json', {'at': today, **a.get('us', {})}); save('overview/terms.json', d.get('terms', []))
     save('overview/fx.json', {'at': today, 'eu': e.get('fx', []), 'gb': d.get('fx', [])})

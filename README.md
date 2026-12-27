@@ -67,3 +67,26 @@ The workflow `Update` reads all sources every morning and repeats failed sources
 ## What is not included
 
 Rates of trade agreements, anti-dumping duties, surtaxes, quotas and import taxes. National tariffs divide the six-digit codes further, so one code can have several duties. The official tariff takes precedence. No liability.
+
+## Details behind the duties
+
+`scripts/detail.py` adds what the general duty does not show. It runs every day after the tariffs.
+
+| File | Content |
+|---|---|
+| `detail/61.json` | One file for each chapter: legal notes, product names, duties by country of origin in the EU, the UK and the US, national tariff lines, import controls, trade remedies, binding rulings and trade figures |
+| `overview/remedies.json` | Anti-dumping, countervailing and additional duties of the EU and the UK |
+| `overview/us.json` | Additional duties of chapter 99 of the U.S. schedule and a log of its changes |
+| `overview/origins.json` | Every country as an origin: codes free of duty, measures against its goods, largest products |
+| `overview/fx.json` | Exchange rates for the customs value |
+| `overview/terms.json` | Everyday product names with their code |
+| `detail/status.json` | Date and size of every part. A part that fails keeps its last good data |
+
+| Source | Terms |
+|---|---|
+| TARIC, European Commission, DG TAXUD, read from the open copy [taric-opendata](https://github.com/rousseauxy/taric-opendata) | Reuse under Decision 2011/833/EU, © European Union |
+| [UK tariff](https://data.api.trade.gov.uk/), [Trade Tariff service](https://www.trade-tariff.service.gov.uk/), advance tariff rulings and [UK Trade Info](https://www.uktradeinfo.com/) | Contains public sector information licensed under the Open Government Licence v3.0 |
+| [Harmonized Tariff Schedule](https://hts.usitc.gov/), USITC | Public domain |
+| [Comext](https://ec.europa.eu/eurostat/web/international-trade-in-goods), Eurostat | Reuse with source |
+
+The rates by origin are compared with the general duties from a second service before they are published. The files are not an official source. The customs authority decides.
