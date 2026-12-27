@@ -1,5 +1,22 @@
 """Stops the publication when a file is damaged or a well-known duty looks impossible."""
-import json, re
+import json, os, re, sys
+def details():
+    """The duties by origin must agree with the general duties, which come from another service."""
+    d = json.load(open('tariffs.json'))['m']; files = sorted(f for f in os.listdir('detail') if re.fullmatch(r'\d\d\.json', f)); assert len(files) == 96, len(files)
+    same = {'EU': [0, 0], 'GB': [0, 0], 'US': [0, 0]}; text = 0
+    for f in files:
+        raw = open('detail/' + f, encoding='utf-8').read(); assert not re.search(r'<[a-z/]|\bnan\b', raw), f; x = json.loads(raw); text += bool(x['note'])
+        for c, v in x['c'].items():
+            for k in same:
+                y = v.get(k.lower(), {}); l = [i[2] for i in y.get('l', [])]
+                for rate, i in y.get('p', []): assert 0 <= i < len(x['sets']) and x['sets'][i], f
+                if l and k in d and c in d[k]['r']:
+                    known = d[k]['n'][d[k]['r'][c]]; same[k][1] += 1; same[k][0] += (set(l) == {'Free'}) == (known == 'Free')
+    print('General duties that agree:', same, 'notes:', text)
+    for k, (a, b) in same.items(): assert b > 4000 and a > b * .97, f'{k}: {a} of {b} agree'
+    r = json.load(open('overview/remedies.json'))['l']; assert len(r) > 200, len(r)
+    for name in ('origins', 'us', 'terms', 'fx'): json.load(open(f'overview/{name}.json'))
+if sys.argv[1:] == ['detail']: details(); sys.exit()
 HS = set(open('scripts/hs2022.txt').read().split())
 d = json.load(open('tariffs.json')); c = json.load(open('changes.json')); a = json.load(open('duty-averages.json')); json.load(open('status.json'))
 assert len(d['m']) >= 1, 'no market'

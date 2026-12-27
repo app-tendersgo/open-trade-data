@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
     inputs:
       parts: {description: 'US EU GB CA JP AU NZ CH NO BR MX MS ZA EA RU KR MY PK CN WA GT SV HN NI CR RS MK PH MM LB PE EC BZ VC LC FJ PG MU MG ZW GC IL VN GE LK AW averages. Empty means everything not read today', required: false, default: ''}
-  push: {branches: [main], paths: [scripts/update.py]}
+      details: {description: 'Details: eu gb us notes terms rulings fx agreements trade-eu trade-gb. Empty means everything that is due', required: false, default: ''}
+  push: {branches: [main], paths: [scripts/update.py, scripts/detail.py]}
 permissions: {contents: write, issues: write}
 concurrency: update
 jobs:
@@ -34,6 +35,18 @@ jobs:
           git add tariffs.json duty-averages.json changes.json status.json
           git diff --cached --quiet && exit 0
           git commit -m "Tariffs of $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1
+      # Duties by origin, trade remedies, notes, rulings and trade figures. A problem here never holds back the tariffs above.
+      - env:
+          DETAILS: ${{ inputs.details }}
+        run: python -u scripts/detail.py $DETAILS
+      - name: Save the details
+        if: always()
+        run: |
+          python scripts/check.py detail
+          git add detail overview parts
+          git diff --cached --quiet && exit 0
+          git -c user.name="TendersGo data" -c user.email="contact@tendersgo.com" commit -m "Details of $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1
       - name: Open or close the issue about late sources
         env:
