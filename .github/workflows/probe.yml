@@ -1,0 +1,29 @@
+name: Source test
+on: {workflow_dispatch: {}, push: {branches: [main], paths: ['.github/workflows/probe.yml']}}
+permissions: {contents: write}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          mkdir -p /tmp/o && cd /tmp/o
+          g(){ curl -sSL --max-time 90 -A "TendersGo-Data/1.0 (contact@tendersgo.com)" -o "$1" -w "$1 %{http_code} %{size_download} %{content_type}\n" "$2" >> log.txt 2>&1 || echo "$1 failed" >> log.txt; }
+          g cmo.html https://www.worldbank.org/en/research/commodity-markets
+          u=$(grep -oE 'https://thedocs[^"]*CMO-Historical-Data-Monthly.xlsx' cmo.html | head -1); echo "url $u" >> log.txt
+          g pink.xlsx "${u:-https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx}"
+          g wpi.html https://msi.nga.mil/Publications/WPI
+          g wpi.json "https://msi.nga.mil/api/publications/world-port-index?output=json"
+          g wpi.csv "https://msi.nga.mil/api/publications/download?type=view&key=16920959/SFH00000/UpdatedPub150.csv"
+          g wp.item https://download.bls.gov/pub/time.series/wp/wp.item
+          g wp.group https://download.bls.gov/pub/time.series/wp/wp.group
+          curl -sS -X POST -H 'Content-Type: application/json' -d '{"seriesid":["WPU1322","WPU1017","WPU1333","WPU058102","WPU101704"],"startyear":"2024","endyear":"2026"}' https://api.bls.gov/publicAPI/v1/timeseries/data/ -o bls.json -w "bls %{http_code} %{size_download}\n" >> log.txt
+          g es.json "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inppd_m?format=JSON&lang=EN&sinceTimePeriod=2024-01&s_adj=NSA&nace_r2=C235&nace_r2=C2363&nace_r2=C241&nace_r2=C242&nace_r2=C2442&nace_r2=C2444&nace_r2=C2732&nace_r2=C231&nace_r2=C233&nace_r2=C161&nace_r2=C192&nace_r2=C251"
+          g oa.md https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/README.md
+          g oa.html https://ourairports.com/data/
+          ls -la >> log.txt; cat log.txt
+      - run: |
+          git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
+          git checkout --orphan probe && git rm -rfq . && cp /tmp/o/* . && git add -A && git commit -qm "Source test" && git push -f origin probe
