@@ -804,6 +804,9 @@ def duties(status, only):
     for key, r in done.items():
         s = status.setdefault(key, {})
         if isinstance(r, str): problems.append(f'{key}: {r}'); s['error'] = r; continue
+        if key == 'EU':
+            # The service leaves out duties with a condition. The monthly extraction of TARIC has them.
+            lines = (load('parts/eu.json', None) or {}).get('line', {}); r = ({**{c: joined([x[2] for x in l]) for c, l in lines.items() if c in HS and c not in r[0]}, **r[0]}, *r[1:])
         rates, note, took = r; s.pop('error', None); s.update(read=today, codes=len(rates), note=note, seconds=took); before = m.get(key)
         names = sorted(set(rates.values())); at = {n: i for i, n in enumerate(names)}; new = {k: at[v] for k, v in rates.items()}
         was = {k: before['n'][i] for k, i in before['r'].items()} if before else {}

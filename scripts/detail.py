@@ -20,7 +20,7 @@ from update import AGENT, CODES, HS, HEADINGS, RULE, get, joined, percent, tidy,
 
 MIRROR = 'https://github.com/rousseauxy/taric-opendata/releases/download/'
 CHAPTERS = sorted({k[:2] for k in CODES} - {'77', '99'})
-FORMAT = 2
+FORMAT = 3
 # Days after which a part is read again. Everything else is read every day.
 AGE = {'notes': 7, 'terms': 7, 'rulings': 7, 'trade-eu': 10, 'trade-gb': 10, 'agreements': 7}
 def months(n=3):
@@ -46,11 +46,14 @@ CONTROL = {'410': 'Veterinary control', '415': 'Plant health control', '710': 'C
 def euro(j):
     """One duty of TARIC in a short form."""
     r = re.sub(r'\s+', ' ', j or '').strip()
+    # A surcharge that a declaration of origin takes away. Goods from the countries concerned have rows of their own.
+    if m := re.fullmatch(r'Cond: B cert: Y-\d+ \(\d+\):.+?; B \(\d+\):(.+?);?', r): r = re.sub(r'\+ 0\.000 EUR [A-Z]{3}(?: [A-Z])?', '', m[1]).strip()
     if not r or r.startswith('Cond') or re.search(r'\bEAR?\b|ADSZ|ADFM|MIN|MAX', r): return RULE
     r = re.sub(r'(\d),(?=\d{3})', r'\1', r); r = re.sub(r'(\d+)\.(\d+)', lambda m: (m[1] + '.' + m[2]).rstrip('0').rstrip('.'), r).replace(' %', '%')
     units = {'DTN': '100 kg', 'TNE': 't', 'KGM': 'kg', 'HLT': 'hl', 'LTR': 'l', 'NAR': 'item', 'MIL': '1,000 items', 'MTQ': 'm³', 'MTK': 'm²', 'MTR': 'm', 'NPR': 'pair', 'GRM': 'g'}
     r = re.sub(r'(\d+(?:\.\d+)?) EUR ([A-Z]{3})(?: [A-Z])?\b', lambda m: f'€{m[1]}/{units[m[2]]}' if m[2] in units else '?', r)
     r = re.sub(r'\b0%(?: \+ (?=€))', '', r)
+    if re.fullmatch(r'€0/[\w ]+', r): return 'Free'
     return RULE if '?' in r or re.search(r'EUR|[A-Z]{3}', r) or len(r) > 45 else 'Free' if r in ('0%', '') else r
 def pound(j):
     r = re.sub(r'\s+', ' ', j or '').strip()
