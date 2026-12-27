@@ -91,3 +91,17 @@ Rates of trade agreements, anti-dumping duties, surtaxes, quotas and import taxe
 | [Comext](https://ec.europa.eu/eurostat/web/international-trade-in-goods), Eurostat | Reuse with source |
 
 The rates by origin are compared with the general duties from a second service before they are published. The files are not an official source. The customs authority decides.
+
+## Prices of materials and port codes
+
+The workflow `Prices and ports` runs every day. `scripts/prices.py` reads the prices, `scripts/ports.py` reads ports and airports once a week. A source that fails keeps its last good data, and an issue is opened when it stays late.
+
+| File | Content | Source | Terms |
+|---|---|---|---|
+| `prices.json`, `wb` | Monthly prices of energy, metals, food, wood and fertiliser in US dollars since 2000 | [Commodity Price Data (The Pink Sheet), World Bank](https://www.worldbank.org/en/research/commodity-markets) | CC BY 4.0 |
+| `prices.json`, `us` | Producer price indexes of construction materials | [Producer Price Index by commodity, U.S. Bureau of Labor Statistics](https://www.bls.gov/ppi/) | Public domain |
+| `prices.json`, `eu` | Producer prices in industry, domestic market, 2021 = 100 | [sts_inppd_m, Eurostat](https://ec.europa.eu/eurostat/databrowser/view/sts_inppd_m/default/table) | Reuse with source |
+| `ports.json`, `p` | About 3,800 seaports with position, code, depths and facilities | World Port Index (Pub. 150), U.S. National Geospatial-Intelligence Agency, read from the open copy [world-port-index](https://github.com/datasets/world-port-index) | Public domain |
+| `ports.json`, `a` | Airports with IATA code and scheduled service | [OurAirports](https://ourairports.com/data/) | Public domain |
+
+BLS and Eurostat revise recent months. Port data is a planning aid and not for navigation.

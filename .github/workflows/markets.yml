@@ -1,0 +1,39 @@
+name: Prices and ports
+# Prices of materials every day, seaports and airports once a week. The second run of the day repeats sources that failed.
+on:
+  schedule:
+    - cron: '41 3 * * *'
+    - cron: '11 15 * * *'
+  workflow_dispatch: {}
+  push: {branches: [main], paths: [scripts/prices.py, scripts/ports.py, .github/workflows/markets.yml]}
+permissions: {contents: write, issues: write}
+concurrency: markets
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q openpyxl==3.1.5
+      - run: rm -f late-markets.txt && python -u scripts/prices.py
+      - if: always()
+        run: python -u scripts/ports.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
+          for f in prices.json ports.json; do [ -s $f ] && python -m json.tool $f > /dev/null && git add $f; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Prices and ports of $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1
+      - name: Open or close the issue about late sources
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          n=$(gh issue list --state open --search "in:title Late price or port sources" --json number --jq '.[0].number // empty')
+          if [ -s late-markets.txt ]; then
+            if [ -z "$n" ]; then gh issue create --title "Late price or port sources" --body-file late-markets.txt; else gh issue edit "$n" --body-file late-markets.txt; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "All sources answer again."; fi
