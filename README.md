@@ -103,5 +103,8 @@ The workflow `Prices and ports` runs every day. `scripts/prices.py` reads the pr
 | `prices.json`, `eu` | Producer prices in industry, domestic market, 2021 = 100 | [sts_inppd_m, Eurostat](https://ec.europa.eu/eurostat/databrowser/view/sts_inppd_m/default/table) | Reuse with source |
 | `ports.json`, `p` | About 3,800 seaports with position, code, depths and facilities | World Port Index (Pub. 150), U.S. National Geospatial-Intelligence Agency, read from the open copy [world-port-index](https://github.com/datasets/world-port-index) | Public domain |
 | `ports.json`, `a` | Airports with IATA code and scheduled service | [OurAirports](https://ourairports.com/data/) | Public domain |
+| `guides.json`, `t` | Parties of the TIR, CMR, eCMR, ADR, ATP, New York, CISG and Montreal conventions, countries with electronic bills of lading and digital ATA carnets | [United Nations Treaty Collection](https://treaties.un.org), [UNCITRAL](https://uncitral.un.org), [ICAO](https://www.icao.int), [WCO](https://www.wcoomd.org) | Facts with source |
+| `guides.json`, `w` | Container, air and rail freight, merchandise trade, Logistics Performance Index | [World Development Indicators, World Bank](https://databank.worldbank.org/source/world-development-indicators) | CC BY 4.0 |
+| `guides.json`, `f` | Railways, gauges, airports, fleets, borders and trade partners | The World Factbook, read from the open copy [factbook.json](https://github.com/factbook/factbook.json) | Public domain |
 
 BLS and Eurostat revise recent months. Port data is a planning aid and not for navigation.

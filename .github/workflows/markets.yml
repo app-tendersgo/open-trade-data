@@ -1,11 +1,11 @@
 name: Prices and ports
-# Prices of materials every day, seaports and airports once a week. The second run of the day repeats sources that failed.
+# Prices of materials every day, seaports, airports and trade conventions once a week. The second run of the day repeats sources that failed.
 on:
   schedule:
     - cron: '41 3 * * *'
     - cron: '11 15 * * *'
   workflow_dispatch: {}
-  push: {branches: [main], paths: [scripts/prices.py, scripts/ports.py, .github/workflows/markets.yml]}
+  push: {branches: [main], paths: [scripts/prices.py, scripts/ports.py, scripts/guides.py, scripts/guide-places.json, .github/workflows/markets.yml]}
 permissions: {contents: write, issues: write}
 concurrency: markets
 jobs:
@@ -17,15 +17,17 @@ jobs:
         with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
-      - run: pip install -q openpyxl==3.1.5
+      - run: pip install -q openpyxl==3.1.5 && sudo apt-get -qq install -y poppler-utils > /dev/null
       - run: rm -f late-markets.txt && python -u scripts/prices.py
       - if: always()
         run: python -u scripts/ports.py
+      - if: always()
+        run: python -u scripts/guides.py
       - name: Save
         if: always()
         run: |
           git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
-          for f in prices.json ports.json; do [ -s $f ] && python -m json.tool $f > /dev/null && git add $f; done
+          for f in prices.json ports.json guides.json; do [ -s $f ] && python -m json.tool $f > /dev/null && git add $f; done
           git diff --cached --quiet && exit 0
           git commit -m "Prices and ports of $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1

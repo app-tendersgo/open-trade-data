@@ -1,0 +1,1571 @@
+{
+"AF": [
+"south-asia/af",
+[
+"Afghanistan"
+]
+],
+"AX": [
+"",
+[
+"Åland Islands"
+]
+],
+"AL": [
+"europe/al",
+[
+"Albania"
+]
+],
+"DZ": [
+"africa/ag",
+[
+"Algeria"
+]
+],
+"AS": [
+"australia-oceania/aq",
+[
+"American Samoa"
+]
+],
+"AD": [
+"europe/an",
+[
+"Andorra"
+]
+],
+"AO": [
+"africa/ao",
+[
+"Angola"
+]
+],
+"AI": [
+"central-america-n-caribbean/av",
+[
+"Anguilla"
+]
+],
+"AQ": [
+"antarctica/ay",
+[
+"Antarctica"
+]
+],
+"AG": [
+"central-america-n-caribbean/ac",
+[
+"Antigua and Barbuda"
+]
+],
+"AR": [
+"south-america/ar",
+[
+"Argentina"
+]
+],
+"AM": [
+"central-asia/am",
+[
+"Armenia"
+]
+],
+"AW": [
+"central-america-n-caribbean/aa",
+[
+"Aruba"
+]
+],
+"AC": [
+"",
+[
+"Ascension Island"
+]
+],
+"AU": [
+"australia-oceania/as",
+[
+"Australia"
+]
+],
+"AT": [
+"europe/au",
+[
+"Austria"
+]
+],
+"AZ": [
+"central-asia/aj",
+[
+"Azerbaijan"
+]
+],
+"BS": [
+"central-america-n-caribbean/bf",
+[
+"Bahamas",
+"The Bahamas",
+"Bahamas, The"
+]
+],
+"BH": [
+"middle-east/ba",
+[
+"Bahrain"
+]
+],
+"BD": [
+"south-asia/bg",
+[
+"Bangladesh"
+]
+],
+"BB": [
+"central-america-n-caribbean/bb",
+[
+"Barbados"
+]
+],
+"BY": [
+"europe/bo",
+[
+"Belarus"
+]
+],
+"BE": [
+"europe/be",
+[
+"Belgium"
+]
+],
+"BZ": [
+"central-america-n-caribbean/bh",
+[
+"Belize"
+]
+],
+"BJ": [
+"africa/bn",
+[
+"Benin"
+]
+],
+"BM": [
+"north-america/bd",
+[
+"Bermuda"
+]
+],
+"BT": [
+"south-asia/bt",
+[
+"Bhutan"
+]
+],
+"BO": [
+"south-america/bl",
+[
+"Bolivia (Plurinational State of)",
+"Bolivia"
+]
+],
+"BQ": [
+"",
+[
+"Bonaire Sint Eustatius and Saba"
+]
+],
+"BA": [
+"europe/bk",
+[
+"Bosnia and Herzegovina"
+]
+],
+"BW": [
+"africa/bc",
+[
+"Botswana"
+]
+],
+"BV": [
+"antarctica/bv",
+[
+"Bouvet Island"
+]
+],
+"BR": [
+"south-america/br",
+[
+"Brazil"
+]
+],
+"IO": [
+"south-asia/io",
+[
+"Diego Garcia"
+]
+],
+"VG": [
+"central-america-n-caribbean/vi",
+[
+"British Virgin Islands"
+]
+],
+"BN": [
+"east-n-southeast-asia/bx",
+[
+"Brunei Darussalam",
+"Brunei"
+]
+],
+"BG": [
+"europe/bu",
+[
+"Bulgaria"
+]
+],
+"BF": [
+"africa/uv",
+[
+"Burkina Faso"
+]
+],
+"BI": [
+"africa/by",
+[
+"Burundi"
+]
+],
+"CV": [
+"africa/cv",
+[
+"Cabo Verde",
+"Cape Verde"
+]
+],
+"KH": [
+"east-n-southeast-asia/cb",
+[
+"Cambodia"
+]
+],
+"CM": [
+"africa/cm",
+[
+"Cameroon"
+]
+],
+"CA": [
+"north-america/ca",
+[
+"Canada"
+]
+],
+"IC": [
+"",
+[
+"Canary Islands"
+]
+],
+"KY": [
+"central-america-n-caribbean/cj",
+[
+"Cayman Islands"
+]
+],
+"CF": [
+"africa/ct",
+[
+"Central African Republic"
+]
+],
+"EA": [
+"",
+[
+"Ceuta & Melilla"
+]
+],
+"TD": [
+"africa/cd",
+[
+"Chad"
+]
+],
+"CL": [
+"south-america/ci",
+[
+"Chile"
+]
+],
+"CN": [
+"east-n-southeast-asia/ch",
+[
+"China"
+]
+],
+"CX": [
+"australia-oceania/kt",
+[
+"Christmas Island"
+]
+],
+"CC": [
+"australia-oceania/ck",
+[
+"Cocos (Keeling) Islands"
+]
+],
+"CO": [
+"south-america/co",
+[
+"Colombia"
+]
+],
+"KM": [
+"africa/cn",
+[
+"Comoros"
+]
+],
+"CK": [
+"australia-oceania/cw",
+[
+"Cook Islands"
+]
+],
+"CR": [
+"central-america-n-caribbean/cs",
+[
+"Costa Rica"
+]
+],
+"CI": [
+"africa/iv",
+[
+"Côte d'Ivoire",
+"Cote d'Ivoire",
+"Côte d’Ivoire",
+"Ivory Coast"
+]
+],
+"HR": [
+"europe/hr",
+[
+"Croatia"
+]
+],
+"CU": [
+"central-america-n-caribbean/cu",
+[
+"Cuba"
+]
+],
+"CW": [
+"central-america-n-caribbean/uc",
+[
+"Curaçao",
+"Curacao"
+]
+],
+"CY": [
+"europe/cy",
+[
+"Cyprus"
+]
+],
+"CZ": [
+"europe/ez",
+[
+"Czech Republic",
+"Czechia"
+]
+],
+"CD": [
+"africa/cg",
+[
+"Democratic Republic of the Congo",
+"Congo, Democratic Republic of the",
+"Democratic Republic of Congo",
+"DRC"
+]
+],
+"DK": [
+"europe/da",
+[
+"Denmark"
+]
+],
+"DJ": [
+"africa/dj",
+[
+"Djibouti"
+]
+],
+"DM": [
+"central-america-n-caribbean/do",
+[
+"Dominica"
+]
+],
+"DO": [
+"central-america-n-caribbean/dr",
+[
+"Dominican Republic"
+]
+],
+"EC": [
+"south-america/ec",
+[
+"Ecuador"
+]
+],
+"EG": [
+"africa/eg",
+[
+"Egypt"
+]
+],
+"SV": [
+"central-america-n-caribbean/es",
+[
+"El Salvador"
+]
+],
+"GQ": [
+"africa/ek",
+[
+"Equatorial Guinea"
+]
+],
+"ER": [
+"africa/er",
+[
+"Eritrea"
+]
+],
+"EE": [
+"europe/en",
+[
+"Estonia"
+]
+],
+"SZ": [
+"africa/wz",
+[
+"Eswatini",
+"Swaziland"
+]
+],
+"ET": [
+"africa/et",
+[
+"Ethiopia"
+]
+],
+"FK": [
+"south-america/fk",
+[
+"Falkland Islands"
+]
+],
+"FO": [
+"europe/fo",
+[
+"Faroe Islands"
+]
+],
+"FJ": [
+"australia-oceania/fj",
+[
+"Fiji"
+]
+],
+"FI": [
+"europe/fi",
+[
+"Finland"
+]
+],
+"FR": [
+"europe/fr",
+[
+"France"
+]
+],
+"GF": [
+"",
+[
+"French Guiana"
+]
+],
+"PF": [
+"australia-oceania/fp",
+[
+"French Polynesia"
+]
+],
+"TF": [
+"",
+[
+"French Southern Territories"
+]
+],
+"GA": [
+"africa/gb",
+[
+"Gabon"
+]
+],
+"GM": [
+"africa/ga",
+[
+"Gambia",
+"The Gambia",
+"Gambia, The"
+]
+],
+"GE": [
+"central-asia/gg",
+[
+"Georgia"
+]
+],
+"DE": [
+"europe/gm",
+[
+"Germany"
+]
+],
+"GH": [
+"africa/gh",
+[
+"Ghana"
+]
+],
+"GI": [
+"europe/gi",
+[
+"Gibraltar"
+]
+],
+"GR": [
+"europe/gr",
+[
+"Greece"
+]
+],
+"GL": [
+"north-america/gl",
+[
+"Greenland"
+]
+],
+"GD": [
+"central-america-n-caribbean/gj",
+[
+"Grenada"
+]
+],
+"GP": [
+"",
+[
+"Guadeloupe"
+]
+],
+"GU": [
+"australia-oceania/gq",
+[
+"Guam"
+]
+],
+"GT": [
+"central-america-n-caribbean/gt",
+[
+"Guatemala"
+]
+],
+"GG": [
+"europe/gk",
+[
+"Guernsey"
+]
+],
+"GN": [
+"africa/gv",
+[
+"Guinea"
+]
+],
+"GW": [
+"africa/pu",
+[
+"Guinea-Bissau"
+]
+],
+"GY": [
+"south-america/gy",
+[
+"Guyana"
+]
+],
+"HT": [
+"central-america-n-caribbean/ha",
+[
+"Haiti"
+]
+],
+"HM": [
+"antarctica/hm",
+[
+"Heard Island and McDonald Islands"
+]
+],
+"VA": [
+"europe/vt",
+[
+"Holy See",
+"Vatican City",
+"Holy See (Vatican City)"
+]
+],
+"HN": [
+"central-america-n-caribbean/ho",
+[
+"Honduras"
+]
+],
+"HK": [
+"east-n-southeast-asia/hk",
+[
+"Hong Kong"
+]
+],
+"HU": [
+"europe/hu",
+[
+"Hungary"
+]
+],
+"IS": [
+"europe/ic",
+[
+"Iceland"
+]
+],
+"IN": [
+"south-asia/in",
+[
+"India"
+]
+],
+"ID": [
+"east-n-southeast-asia/id",
+[
+"Indonesia"
+]
+],
+"IR": [
+"middle-east/ir",
+[
+"Iran (Islamic Republic of)",
+"Iran",
+"Islamic Republic of Iran"
+]
+],
+"IQ": [
+"middle-east/iz",
+[
+"Iraq"
+]
+],
+"IE": [
+"europe/ei",
+[
+"Ireland"
+]
+],
+"IM": [
+"europe/im",
+[
+"Isle of Man"
+]
+],
+"IL": [
+"middle-east/is",
+[
+"Israel"
+]
+],
+"IT": [
+"europe/it",
+[
+"Italy"
+]
+],
+"JM": [
+"central-america-n-caribbean/jm",
+[
+"Jamaica"
+]
+],
+"JP": [
+"east-n-southeast-asia/ja",
+[
+"Japan"
+]
+],
+"JE": [
+"europe/je",
+[
+"Jersey"
+]
+],
+"JO": [
+"middle-east/jo",
+[
+"Jordan"
+]
+],
+"KZ": [
+"central-asia/kz",
+[
+"Kazakhstan"
+]
+],
+"KE": [
+"africa/ke",
+[
+"Kenya"
+]
+],
+"KI": [
+"australia-oceania/kr",
+[
+"Kiribati"
+]
+],
+"XK": [
+"europe/kv",
+[
+"Kosovo"
+]
+],
+"KW": [
+"middle-east/ku",
+[
+"Kuwait"
+]
+],
+"KG": [
+"central-asia/kg",
+[
+"Kyrgyzstan",
+"Kyrgyz Republic"
+]
+],
+"LA": [
+"east-n-southeast-asia/la",
+[
+"Lao People's Democratic Republic",
+"Laos"
+]
+],
+"LV": [
+"europe/lg",
+[
+"Latvia"
+]
+],
+"LB": [
+"middle-east/le",
+[
+"Lebanon"
+]
+],
+"LS": [
+"africa/lt",
+[
+"Lesotho"
+]
+],
+"LR": [
+"africa/li",
+[
+"Liberia"
+]
+],
+"LY": [
+"africa/ly",
+[
+"Libya"
+]
+],
+"LI": [
+"europe/ls",
+[
+"Liechtenstein"
+]
+],
+"LT": [
+"europe/lh",
+[
+"Lithuania"
+]
+],
+"LU": [
+"europe/lu",
+[
+"Luxembourg"
+]
+],
+"MO": [
+"east-n-southeast-asia/mc",
+[
+"Macau",
+"Macao"
+]
+],
+"MG": [
+"africa/ma",
+[
+"Madagascar"
+]
+],
+"MW": [
+"africa/mi",
+[
+"Malawi"
+]
+],
+"MY": [
+"east-n-southeast-asia/my",
+[
+"Malaysia"
+]
+],
+"MV": [
+"south-asia/mv",
+[
+"Maldives"
+]
+],
+"ML": [
+"africa/ml",
+[
+"Mali"
+]
+],
+"MT": [
+"europe/mt",
+[
+"Malta"
+]
+],
+"MH": [
+"australia-oceania/rm",
+[
+"Marshall Islands"
+]
+],
+"MQ": [
+"",
+[
+"Martinique"
+]
+],
+"MR": [
+"africa/mr",
+[
+"Mauritania"
+]
+],
+"MU": [
+"africa/mp",
+[
+"Mauritius"
+]
+],
+"YT": [
+"",
+[
+"Mayotte"
+]
+],
+"MX": [
+"north-america/mx",
+[
+"Mexico"
+]
+],
+"FM": [
+"australia-oceania/fm",
+[
+"Micronesia (Federated States of)",
+"Micronesia, Federated States of",
+"Micronesia"
+]
+],
+"MD": [
+"europe/md",
+[
+"Republic of Moldova",
+"Moldova"
+]
+],
+"MC": [
+"europe/mn",
+[
+"Monaco"
+]
+],
+"MN": [
+"east-n-southeast-asia/mg",
+[
+"Mongolia"
+]
+],
+"ME": [
+"europe/mj",
+[
+"Montenegro"
+]
+],
+"MS": [
+"central-america-n-caribbean/mh",
+[
+"Montserrat"
+]
+],
+"MA": [
+"africa/mo",
+[
+"Morocco"
+]
+],
+"MZ": [
+"africa/mz",
+[
+"Mozambique"
+]
+],
+"MM": [
+"east-n-southeast-asia/bm",
+[
+"Myanmar",
+"Burma"
+]
+],
+"NA": [
+"africa/wa",
+[
+"Namibia"
+]
+],
+"NR": [
+"australia-oceania/nr",
+[
+"Nauru"
+]
+],
+"NP": [
+"south-asia/np",
+[
+"Nepal"
+]
+],
+"NL": [
+"europe/nl",
+[
+"Netherlands (Kingdom of the)",
+"Netherlands",
+"Kingdom of the Netherlands"
+]
+],
+"NC": [
+"australia-oceania/nc",
+[
+"New Caledonia"
+]
+],
+"NZ": [
+"australia-oceania/nz",
+[
+"New Zealand"
+]
+],
+"NI": [
+"central-america-n-caribbean/nu",
+[
+"Nicaragua"
+]
+],
+"NE": [
+"africa/ng",
+[
+"Niger"
+]
+],
+"NG": [
+"africa/ni",
+[
+"Nigeria"
+]
+],
+"NU": [
+"australia-oceania/ne",
+[
+"Niue"
+]
+],
+"NF": [
+"australia-oceania/nf",
+[
+"Norfolk Island"
+]
+],
+"KP": [
+"east-n-southeast-asia/kn",
+[
+"Democratic People's Republic of Korea",
+"North Korea",
+"Korea, North"
+]
+],
+"MK": [
+"europe/mk",
+[
+"North Macedonia",
+"The former Yugoslav Republic of Macedonia"
+]
+],
+"MP": [
+"australia-oceania/cq",
+[
+"Northern Mariana Islands"
+]
+],
+"NO": [
+"europe/no",
+[
+"Norway"
+]
+],
+"OM": [
+"middle-east/mu",
+[
+"Oman"
+]
+],
+"PK": [
+"south-asia/pk",
+[
+"Pakistan"
+]
+],
+"PW": [
+"australia-oceania/ps",
+[
+"Palau"
+]
+],
+"PA": [
+"central-america-n-caribbean/pm",
+[
+"Panama"
+]
+],
+"PG": [
+"east-n-southeast-asia/pp",
+[
+"Papua New Guinea"
+]
+],
+"PY": [
+"south-america/pa",
+[
+"Paraguay"
+]
+],
+"PE": [
+"south-america/pe",
+[
+"Peru"
+]
+],
+"PH": [
+"east-n-southeast-asia/rp",
+[
+"Philippines"
+]
+],
+"PN": [
+"australia-oceania/pc",
+[
+"Pitcairn"
+]
+],
+"PL": [
+"europe/pl",
+[
+"Poland"
+]
+],
+"PT": [
+"europe/po",
+[
+"Portugal"
+]
+],
+"PR": [
+"central-america-n-caribbean/rq",
+[
+"Puerto Rico"
+]
+],
+"QA": [
+"middle-east/qa",
+[
+"Qatar"
+]
+],
+"CG": [
+"africa/cf",
+[
+"Congo",
+"Republic of the Congo",
+"Congo, Republic of the"
+]
+],
+"RE": [
+"",
+[
+"Réunion"
+]
+],
+"RO": [
+"europe/ro",
+[
+"Romania"
+]
+],
+"RU": [
+"central-asia/rs",
+[
+"Russian Federation",
+"Russia"
+]
+],
+"RW": [
+"africa/rw",
+[
+"Rwanda"
+]
+],
+"BL": [
+"central-america-n-caribbean/tb",
+[
+"Saint Barthélemy"
+]
+],
+"SH": [
+"africa/sh",
+[
+"Tristan da Cunha"
+]
+],
+"KN": [
+"central-america-n-caribbean/sc",
+[
+"Saint Kitts and Nevis",
+"St. Kitts and Nevis"
+]
+],
+"LC": [
+"central-america-n-caribbean/st",
+[
+"Saint Lucia",
+"St. Lucia"
+]
+],
+"MF": [
+"central-america-n-caribbean/rn",
+[
+"Saint Martin"
+]
+],
+"PM": [
+"north-america/sb",
+[
+"Saint Pierre and Miquelon"
+]
+],
+"VC": [
+"central-america-n-caribbean/vc",
+[
+"Saint Vincent and the Grenadines",
+"St. Vincent and the Grenadines"
+]
+],
+"WS": [
+"australia-oceania/ws",
+[
+"Samoa"
+]
+],
+"SM": [
+"europe/sm",
+[
+"San Marino"
+]
+],
+"ST": [
+"africa/tp",
+[
+"Sao Tome and Principe",
+"São Tomé and Príncipe"
+]
+],
+"SA": [
+"middle-east/sa",
+[
+"Saudi Arabia"
+]
+],
+"SN": [
+"africa/sg",
+[
+"Senegal"
+]
+],
+"RS": [
+"europe/ri",
+[
+"Serbia"
+]
+],
+"SC": [
+"africa/se",
+[
+"Seychelles"
+]
+],
+"SL": [
+"africa/sl",
+[
+"Sierra Leone"
+]
+],
+"SG": [
+"east-n-southeast-asia/sn",
+[
+"Singapore"
+]
+],
+"SX": [
+"central-america-n-caribbean/nn",
+[
+"Sint Maarten"
+]
+],
+"SK": [
+"europe/lo",
+[
+"Slovakia",
+"Slovak Republic"
+]
+],
+"SI": [
+"europe/si",
+[
+"Slovenia"
+]
+],
+"SB": [
+"australia-oceania/bp",
+[
+"Solomon Islands"
+]
+],
+"SO": [
+"africa/so",
+[
+"Somalia"
+]
+],
+"ZA": [
+"africa/sf",
+[
+"South Africa"
+]
+],
+"GS": [
+"south-america/sx",
+[
+"South Georgia and the South Sandwich Islands"
+]
+],
+"KR": [
+"east-n-southeast-asia/ks",
+[
+"Republic of Korea",
+"South Korea",
+"Korea, South"
+]
+],
+"SS": [
+"africa/od",
+[
+"South Sudan"
+]
+],
+"ES": [
+"europe/sp",
+[
+"Spain"
+]
+],
+"LK": [
+"south-asia/ce",
+[
+"Sri Lanka"
+]
+],
+"PS": [
+"middle-east/we",
+[
+"State of Palestine",
+"Palestine",
+"West Bank"
+]
+],
+"SD": [
+"africa/su",
+[
+"Sudan"
+]
+],
+"SR": [
+"south-america/ns",
+[
+"Suriname"
+]
+],
+"SJ": [
+"europe/sv",
+[
+"Svalbard and Jan Mayen"
+]
+],
+"SE": [
+"europe/sw",
+[
+"Sweden"
+]
+],
+"CH": [
+"europe/sz",
+[
+"Switzerland"
+]
+],
+"SY": [
+"middle-east/sy",
+[
+"Syrian Arab Republic",
+"Syria"
+]
+],
+"TW": [
+"east-n-southeast-asia/tw",
+[
+"Taiwan"
+]
+],
+"TJ": [
+"central-asia/ti",
+[
+"Tajikistan"
+]
+],
+"TZ": [
+"africa/tz",
+[
+"United Republic of Tanzania",
+"Tanzania"
+]
+],
+"TH": [
+"east-n-southeast-asia/th",
+[
+"Thailand"
+]
+],
+"TL": [
+"east-n-southeast-asia/tt",
+[
+"Timor-Leste",
+"Timor Leste"
+]
+],
+"TG": [
+"africa/to",
+[
+"Togo"
+]
+],
+"TK": [
+"australia-oceania/tl",
+[
+"Tokelau"
+]
+],
+"TO": [
+"australia-oceania/tn",
+[
+"Tonga"
+]
+],
+"TT": [
+"central-america-n-caribbean/td",
+[
+"Trinidad and Tobago"
+]
+],
+"TN": [
+"africa/ts",
+[
+"Tunisia"
+]
+],
+"TR": [
+"middle-east/tu",
+[
+"Türkiye",
+"Turkey",
+"Turkiye"
+]
+],
+"TM": [
+"central-asia/tx",
+[
+"Turkmenistan"
+]
+],
+"TC": [
+"central-america-n-caribbean/tk",
+[
+"Turks and Caicos Islands"
+]
+],
+"TV": [
+"australia-oceania/tv",
+[
+"Tuvalu"
+]
+],
+"UG": [
+"africa/ug",
+[
+"Uganda"
+]
+],
+"UA": [
+"europe/up",
+[
+"Ukraine"
+]
+],
+"AE": [
+"middle-east/ae",
+[
+"United Arab Emirates",
+"UAE"
+]
+],
+"GB": [
+"europe/uk",
+[
+"United Kingdom of Great Britain and Northern Ireland",
+"United Kingdom",
+"UK"
+]
+],
+"US": [
+"north-america/us",
+[
+"United States of America",
+"United States",
+"USA",
+"US"
+]
+],
+"UY": [
+"south-america/uy",
+[
+"Uruguay"
+]
+],
+"VI": [
+"central-america-n-caribbean/vq",
+[
+"US Virgin Islands"
+]
+],
+"UZ": [
+"central-asia/uz",
+[
+"Uzbekistan"
+]
+],
+"VU": [
+"australia-oceania/nh",
+[
+"Vanuatu"
+]
+],
+"VE": [
+"south-america/ve",
+[
+"Venezuela (Bolivarian Republic of)",
+"Venezuela"
+]
+],
+"VN": [
+"east-n-southeast-asia/vm",
+[
+"Viet Nam",
+"Vietnam"
+]
+],
+"WF": [
+"australia-oceania/wf",
+[
+"Wallis and Futuna"
+]
+],
+"EH": [
+"africa/wi",
+[
+"Western Sahara"
+]
+],
+"YE": [
+"middle-east/ym",
+[
+"Yemen"
+]
+],
+"ZM": [
+"africa/za",
+[
+"Zambia"
+]
+],
+"ZW": [
+"africa/zi",
+[
+"Zimbabwe"
+]
+]
+}
