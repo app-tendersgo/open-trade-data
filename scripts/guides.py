@@ -72,21 +72,21 @@ def treaties(old):
     def cisg():
         t = uncitral('https://uncitral.un.org/en/texts/salegoods/conventions/sale_of_goods/cisg/status'); l = []
         t = t[t.index('Entry into force'):]
-        for r in re.split(r'(?=\|\s*[A-Z][a-z])', t):
+        for r in re.split(r'(?=\|\s*[A-Z][a-zà-ÿ])', t):
             c = code(re.sub(r'\([a-f]\)|[|,]', ' ', re.split(r'\d', r)[0]).strip())
             if c and len(re.findall(r'\d\d/\d\d.\d{4}', r)) > 1: l.append(c)
         return l
     put('cisg', cisg)
     def mc99():
         l = []
-        for r in text(get('https://www.icao.int/secretariat/legal/List%20of%20Parties/Mtl99_EN.pdf')).split('\n'):
+        for r in text(get('https://www.icao.int/sites/default/files/secretariat/legal/List%20of%20Parties/Mtl99_EN.pdf')).split('\n'):
             m = re.match(r'\s*([A-Z][A-Za-zÀ-ÿ’\'\-\.,() ]+?)\s*(?:\([\d]+\))*\s{2,}(\S+)\s+(\S.*?)\s{2,}(\S+)\s*$', r)
             if m and re.match(r'\d', m[4]) and (c := code(m[1])): l.append(c)
         return l
     put('mc99', mc99)
     def mletr():
         t = uncitral('https://uncitral.un.org/en/texts/ecommerce/modellaw/electronic_transferable_records/status')
-        return [c for c in map(code, t[t.index('State'):t.index('Notes', t.index('State') + 30)].split('|')) if c]
+        t = t[t.index('jurisdictions'):]; return [c for c in map(code, t[:t.index('Disclaimer')].split('|')) if c]
     put('mletr', mletr)
     def eata():
         t = uncitral('https://www.wcoomd.org/en/topics/facilitation/instrument-and-tools/conventions/pf_ata_system_conven.aspx'); t = t[t.index('Activation Date'):t.index('Contact your issuing')]; l = []
