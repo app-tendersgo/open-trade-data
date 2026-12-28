@@ -24,46 +24,18 @@ jobs:
                       if '404' in err:break
                       time.sleep(4)
               log.append(f'{u} {err}');return b''
-          B='https://treaties.un.org/doc/Publication/MTDSG/'
-          P={'tir':B+'Volume%20I/Chapter%20XI/XI-A-16.en.pdf','cmr':B+'Volume%20I/Chapter%20XI/XI-B-11.en.pdf','ecmr':B+'Volume%20I/Chapter%20XI/XI-B-11-b.en.pdf','containers':B+'Volume%20I/Chapter%20XI/XI-A-15.en.pdf','frontier':B+'Volume%20I/Chapter%20XI/XI-A-17.en.pdf','cisg':B+'Volume%20II/Chapter%20X/X-10.en.pdf','newyork':B+'Volume%20II/Chapter%20XXII/XXII-1.en.pdf','hamburg':B+'Volume%20II/Chapter%20XI/XI-D-3.en.pdf','rotterdam':B+'Volume%20II/Chapter%20XI/XI-D-8.en.pdf','atp':B+'Volume%20I/Chapter%20XI/XI-B-22.en.pdf','adr':B+'Volume%20I/Chapter%20XI/XI-B-14.en.pdf','mc99':'https://www.icao.int/secretariat/legal/List%20of%20Parties/Mtl99_EN.pdf'}
-          for k,u in P.items():
+          U={'mc99':'https://www.icao.int/sites/default/files/secretariat/legal/List%20of%20Parties/Mtl99_EN.pdf','mc99b':'https://www.icao.int/sites/default/files/secretariat/legal/List-of-Parties/Mtl99_EN.pdf','mc99c':'https://www.icao.int/secretariat/legal/list%20of%20parties/mtl99_en.pdf','mc99o':'https://treatydatabase.overheid.nl/en/Treaty/Details/009216_p','mc99t':'https://treatydatabase.overheid.nl/en/Treaty/Details/008848_p','smgs':'https://cit-rail.org/media/files/documentation/freight/glv-cimsmgs/glv_cim-smgs_en_2025-09-01_app_1_xvfGgyQ.pdf','smgsw':'https://en.wikipedia.org/wiki/Organization_for_Cooperation_of_Railways','smgsw2':'https://en.wikipedia.org/wiki/SMGS','ata':'https://www.wcoomd.org/en/topics/facilitation/instrument-and-tools/conventions/%20pf_ata_system_conven.aspx','ata2':'https://www.wcoomd.org/en/topics/facilitation/instrument-and-tools/conventions/pf_ata_system_conven.aspx','eata':'https://iccwbo.org/business-solutions/ata-carnet/eata-carnet/','atauk':'https://www.gov.uk/government/publications/notice-104-ata-and-cpd-carnets/list-of-countries-where-you-can-use-ata-carnets','atauk2':'https://www.gov.uk/government/publications/notice-104-ata-and-cpd-carnets/notice-104-ata-and-cpd-carnets','eca':'https://img.exim.gov/s3fs-public/documents/List%20of%20Known%20Official%20Export%20Credit%20Providers.pdf','ecao':'https://oecd.org/content/dam/oecd/en/topics/policy-issues/export-credits/official-ecas.pdf','mletr':'https://uncitral.un.org/en/texts/ecommerce/modellaw/electronic_transferable_records/status','hague':'https://uncitral.un.org/en/texts/transportgoods/conventions/hamburg_rules/status','rott':'https://uncitral.un.org/en/texts/transportgoods/conventions/rotterdam_rules/status','otif':'https://otif.org/en/?page_id=51','ctc':'https://taxation-customs.ec.europa.eu/customs/customs-transit/union-and-common-transit_en','aeo':'https://aeo.wcoomd.org/','ctcme':'https://trade.ec.europa.eu/access-to-markets/en/news/moldova-and-montenegro-joined-common-transit-convention-and-convention-simplification-formalities','isf':'https://www.cbp.gov/border-security/ports-entry/cargo-security/importer-security-filing-102','cbpentry':'https://www.cbp.gov/trade/programs-administration/entry-summary','ukimp':'https://www.gov.uk/import-goods-into-uk','ukexp':'https://www.gov.uk/export-goods','caimp':'https://www.cbsa-asfc.gc.ca/import/guide-eng.html','euexp':'https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/exportation_en','euimp':'https://trade.ec.europa.eu/access-to-markets/en/content/customs-clearance-documents-and-procedures-0','ics2':'https://taxation-customs.ec.europa.eu/customs/customs-security/import-control-system-2-ics2_en','mop':'https://www.trade.gov/methods-payment','doc':'https://www.trade.gov/common-export-documents','inco':'https://www.trade.gov/know-your-incoterms','lc':'https://www.trade.gov/letter-credit','dc':'https://www.trade.gov/documentary-collections','oa':'https://www.trade.gov/open-account','con':'https://www.trade.gov/consignment','fac':'https://www.trade.gov/export-factoring','eci':'https://www.trade.gov/export-credit-insurance','forf':'https://www.trade.gov/forfaiting','hlcont':'https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container.html','iatadg':'https://www.iata.org/en/programs/cargo/dgr/','imdg':'https://www.imo.org/en/OurWork/Safety/Pages/DangerousGoods-default.aspx'}
+          for k,u in U.items():
               d=get(u)
               if d[:4]==b'%PDF':
                   open('x.pdf','wb').write(d);subprocess.run(['pdftotext','-layout','x.pdf','out/t_'+k+'.txt'])
+              elif d:
+                  t=lxml.html.fromstring(d)
+                  for x in t.xpath('//script|//style|//nav|//header|//footer'):
+                      if x.getparent() is not None:x.drop_tree()
+                  for x in t.xpath('//td|//li|//p|//tr|//br|//h1|//h2|//h3'):x.tail='\n'+(x.tail or '')
+                  open('out/h_'+k+'.txt','w').write(re.sub(r'\s*\n\s*','\n',re.sub(r'[ \t]+',' ',t.text_content()))[:60000])
               log.append(f'{k} {len(d)}')
-          for k in 'LP.LPI.OVRL.XQ LP.LPI.CUST.XQ LP.LPI.INFR.XQ LP.LPI.ITRN.XQ LP.LPI.LOGS.XQ LP.LPI.TRAC.XQ LP.LPI.TIME.XQ IS.SHP.GOOD.TU IS.AIR.GOOD.MT.K1 IS.RRS.GOOD.MT.K6 IS.RRS.TOTL.KM NE.EXP.GNFS.ZS TX.VAL.MRCH.CD.WT TM.VAL.MRCH.CD.WT FI.RES.TOTL.CD PA.NUS.FCRF IS.SHP.GCNW.XQ'.split():
-              d=get(f'https://api.worldbank.org/v2/country/all/indicator/{k}?format=json&per_page=20000&date=2015:2026')
-              try:
-                  j=json.loads(d);o={}
-                  for r in j[1]:
-                      if r['value'] is not None:o.setdefault(r['countryiso3code'] or r['country']['id'],{})[r['date']]=r['value']
-                  json.dump({'n':j[1][0]['indicator']['value'],'u':j[0].get('lastupdated'),'d':o},open('out/w_'+k+'.json','w'));log.append(f'{k} {len(o)}')
-              except Exception as e:log.append(f'{k} {e}')
-          for n,u in {'icc':'https://iccwbo.org/business-solutions/ata-carnet/','atacarnet':'https://atacarnet.iccwbo.org/countries','otif':'https://otif.org/en/?page_id=51','osjd':'https://osjd.org/en/8911','kyoto':'https://www.wcoomd.org/en/topics/facilitation/instrument-and-tools/conventions/pf_revised_kyoto_conv/instruments.aspx','ctc':'https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-procedures/customs-transit/common-and-union-transit_en','iru':'https://www.iru.org/what-we-do/facilitating-trade-and-transit/tir/where-tir-operational','cisgstatus':'https://uncitral.un.org/en/texts/salegoods/conventions/sale_of_goods/cisg/status'}.items():
-              d=get(u)
-              try:t=lxml.html.fromstring(d).text_content();open('out/h_'+n+'.txt','w').write(re.sub(r'\s*\n\s*','\n',t)[:60000]);log.append(f'{n} {len(t)}')
-              except Exception as e:log.append(f'{n} {e}')
-          idx=get('https://www.trade.gov/country-commercial-guides').decode('utf8','ignore')+get('https://www.trade.gov/ccg-landing-page').decode('utf8','ignore')
-          open('out/index.html','w').write(idx[:400000])
-          names='''afghanistan albania algeria angola argentina armenia aruba australia austria azerbaijan bahamas bahrain bangladesh barbados belarus belgium belize benin bolivia bosnia-and-herzegovina botswana brazil brunei bulgaria burkina-faso burma burundi cabo-verde cambodia cameroon canada chad chile china colombia costa-rica cote-divoire croatia cyprus czech-republic czechia democratic-republic-congo democratic-republic-of-the-congo denmark djibouti dominican-republic ecuador egypt el-salvador equatorial-guinea estonia eswatini ethiopia eu european-union fiji finland france gabon gambia georgia germany ghana greece guatemala guinea guyana haiti honduras hong-kong hong-kong-macau hungary iceland india indonesia iraq ireland israel italy jamaica japan jordan kazakhstan kenya kosovo kuwait kyrgyz-republic kyrgyzstan laos latvia lebanon lesotho liberia libya lithuania luxembourg macau madagascar malawi malaysia maldives mali malta mauritania mauritius mexico moldova mongolia montenegro morocco mozambique namibia nepal netherlands new-zealand nicaragua niger nigeria north-macedonia norway oman pakistan panama papua-new-guinea paraguay peru philippines poland portugal qatar republic-congo republic-of-congo romania rwanda saudi-arabia senegal serbia seychelles sierra-leone singapore slovakia slovenia somalia south-africa south-korea spain sri-lanka sudan suriname sweden switzerland taiwan tajikistan tanzania thailand timor-leste togo trinidad-and-tobago tunisia turkey turkmenistan uganda ukraine united-arab-emirates united-kingdom uruguay uzbekistan venezuela vietnam west-bank-and-gaza yemen zambia zimbabwe'''.split()
-          def page(a):
-              c,s=a
-              for h in ('https://www.trade.gov/country-commercial-guides/',):
-                  d=get(h+c+'-'+s)
-                  if d:
-                      try:
-                          t=lxml.html.fromstring(d)
-                          m=t.xpath('//main') or [t]
-                          x=re.sub(r'[ \t]+',' ',m[0].text_content());x=re.sub(r'\s*\n\s*','\n',x)
-                          return c,s,x
-                      except Exception:pass
-              return c,s,''
-          S=['trade-financing','methods-payment','import-requirements-and-documentation','temporary-entry','customs-regulations']
-          R={}
-          with cf.ThreadPoolExecutor(5) as ex:
-              for c,s,x in ex.map(page,[(c,s) for c in names for s in S]):
-                  if len(x)>400:R.setdefault(c,{})[s]=x[:9000]
-          json.dump(R,open('out/ccg.json','w'));log.append(f'ccg {len(R)}')
           open('out/log.txt','w').write('\n'.join(log))
           P
           python -u r.py
