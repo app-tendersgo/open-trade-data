@@ -1,0 +1,45 @@
+name: Guide sources
+# Once a week: opens every official source of the bidding guides on www.tendersgo.com and reports what changed.
+# The Wednesday run does nothing when the Monday run was successful. No guide is changed automatically.
+on:
+  schedule:
+    - cron: '27 4 * * 1'
+    - cron: '27 4 * * 3'
+  workflow_dispatch: {}
+  push: {branches: [main], paths: [scripts/sources.py, .github/workflows/sources.yml]}
+permissions: {contents: write, issues: write}
+concurrency: sources
+env:
+  GH_TOKEN: ${{ github.token }}
+  TITLE: Guide sources need a check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Check all sources
+        run: |
+          # Points reported before and no open issue: a person has settled them.
+          n=$(gh issue list --state open --search "in:title $TITLE" --json number --jq '.[0].number // empty')
+          if [ -z "$n" ] && [ -s guide-report.md ]; then export GUIDE_CLOSED=1; fi
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then export GUIDE_FORCE=1; fi
+          python -u scripts/sources.py
+      - name: Open, update or close the issue
+        run: |
+          n=$(gh issue list --state open --search "in:title $TITLE" --json number --jq '.[0].number // empty')
+          if [ -s guide-report.md ]; then
+            if [ -z "$n" ]; then gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file guide-report.md || gh issue create --title "$TITLE" --body-file guide-report.md
+            else gh issue edit "$n" --body-file guide-report.md; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "All sources are in order again."; fi
+      - name: Save
+        run: |
+          git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
+          for f in guide-check.json guide-state.json; do python -m json.tool $f > /dev/null && git add $f; done
+          git add guide-report.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Guide sources of $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1
