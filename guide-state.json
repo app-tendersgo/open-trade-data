@@ -1,0 +1,3238 @@
+{
+"at": "2026-12-29",
+"s": {
+"http://anap.gov.ro/web/": {
+"s": "unread"
+},
+"http://doj.gov.ph": {
+"s": "unread"
+},
+"http://en.npc.gov.cn.cdurl.cn/": {
+"s": "ok"
+},
+"http://finance.gov.sr/": {
+"s": "unread"
+},
+"http://finance.gov.vc/finance/": {
+"s": "unread"
+},
+"http://finances.ad": {
+"s": "unread"
+},
+"http://gnumner.am/en/": {
+"s": "ok"
+},
+"http://gnumner.am/en/page/laws_international_contracts/": {
+"s": "ok"
+},
+"http://japarliament.gov.jm": {
+"s": "ok"
+},
+"http://mfin.gov.mt/en/Pages/default.aspx": {
+"s": "unread"
+},
+"http://mft.gov.ba/": {
+"s": "unread"
+},
+"http://minjust.gov.by": {
+"s": "unread"
+},
+"http://minjust.gov.kg/en/": {
+"s": "unread"
+},
+"http://mof.go.tz": {
+"s": "ok"
+},
+"http://naurugov.nr/parliament-of-nauru.aspx": {
+"miss": 1,
+"s": "name"
+},
+"http://pgr.gob.do/": {
+"s": "unread"
+},
+"http://ppra.go.ke/ppda/": {
+"s": "ok"
+},
+"http://publication.pravo.gov.ru/Document/View/0001201304080023": {
+"s": "ok"
+},
+"http://syrianfinance.gov.sy/": {
+"s": "unread"
+},
+"http://www.ag.gov.au/": {
+"s": "unread"
+},
+"http://www.asamblea.go.cr": {
+"s": "unread"
+},
+"http://www.asamblea.gob.pa": {
+"s": "unread"
+},
+"http://www.assemblee-nationale.dj": {
+"s": "unread"
+},
+"http://www.assemblee-nationale.sn": {
+"s": "ok"
+},
+"http://www.assemblee-nationale.tg": {
+"s": "unread"
+},
+"http://www.cna.gov.tl/en/": {
+"s": "ok"
+},
+"http://www.congreso.gov.py/": {
+"s": "ok"
+},
+"http://www.congresonacional.hn/": {
+"s": "unread"
+},
+"http://www.cortesgenerales.es/": {
+"s": "unread"
+},
+"http://www.councils.gov.bn": {
+"s": "ok"
+},
+"http://www.dgmp.gov.bf/": {
+"s": "unread"
+},
+"http://www.djn.mju.gov.si/": {
+"s": "ok"
+},
+"http://www.djn.mju.gov.si/resources/files/Predpisi/ZJN-3_ang_prevod.pdf": {
+"miss": 1,
+"s": "gone"
+},
+"http://www.dz-rs.si/": {
+"s": "unread"
+},
+"http://www.economiayfinanzas.gob.bo/": {
+"s": "unread"
+},
+"http://www.esppra.co.sz/": {
+"s": "ok"
+},
+"http://www.fazenda.gov.br/": {
+"s": "unread"
+},
+"http://www.finance.go.ug/": {
+"s": "unread"
+},
+"http://www.finance.gov.bw/": {
+"s": "unread"
+},
+"http://www.finance.gov.lb": {
+"s": "unread"
+},
+"http://www.finance.gov.to/": {
+"s": "unread"
+},
+"http://www.finance.gov.to/pro": {
+"s": "unread"
+},
+"http://www.finance.gov.tt/": {
+"s": "ok"
+},
+"http://www.finances.gouv.ci/": {
+"s": "unread"
+},
+"http://www.finances.gouv.ml/": {
+"s": "unread"
+},
+"http://www.finances.gov.ma": {
+"s": "ok"
+},
+"http://www.finmin.lt/": {
+"s": "unread"
+},
+"http://www.fpo.gov.fj/": {
+"s": "unread"
+},
+"http://www.gov.ru/main/page7.html": {
+"s": "ok"
+},
+"http://www.gtd.gov.jo/en/index": {
+"s": "unread"
+},
+"http://www.hacienda.cl/": {
+"s": "unread"
+},
+"http://www.hacienda.gob.ni/": {
+"s": "unread"
+},
+"http://www.javnanabava.hr/": {
+"s": "ok"
+},
+"http://www.justice.gouv.ne/": {
+"s": "ok"
+},
+"http://www.justice.gov.az": {
+"s": "ok"
+},
+"http://www.justice.gov.bf/": {
+"s": "unread"
+},
+"http://www.justice.gov.ma/": {
+"s": "ok"
+},
+"http://www.justice.gov.ng": {
+"s": "ok"
+},
+"http://www.justice.gov.tr/": {
+"s": "ok"
+},
+"http://www.justice.ir/": {
+"s": "unread"
+},
+"http://www.kenesh.kg/": {
+"s": "unread"
+},
+"http://www.lkpp.go.id/v3/": {
+"s": "unread"
+},
+"http://www.maliye.gov.tr": {
+"s": "unread"
+},
+"http://www.marchespublics.sn/": {
+"s": "unread"
+},
+"http://www.mef.gov.kh/": {
+"s": "unread"
+},
+"http://www.mf.gov.dz/": {
+"s": "unread"
+},
+"http://www.mfdp.gov.lr/": {
+"s": "ok"
+},
+"http://www.mfinante.gov.ro": {
+"s": "ok"
+},
+"http://www.mh.gob.sv": {
+"s": "unread"
+},
+"http://www.minfin.gob.gt/": {
+"s": "unread"
+},
+"http://www.minfin.gov.kz": {
+"s": "unread"
+},
+"http://www.minfin.gov.kz/irj/portal/anonymous": {
+"s": "unread"
+},
+"http://www.minhacienda.gov.co/": {
+"s": "ok"
+},
+"http://www.minjustice.gov.cm": {
+"s": "ok"
+},
+"http://www.minjusticia.gob.cl/": {
+"s": "unread"
+},
+"http://www.minlaw.gov.bd/": {
+"s": "ok"
+},
+"http://www.mj.gov.tl/": {
+"s": "ok"
+},
+"http://www.mjustice.dz/": {
+"s": "unread"
+},
+"http://www.moef.go.kr/": {
+"s": "ok"
+},
+"http://www.mof.go.th/": {
+"s": "ok"
+},
+"http://www.mof.gov.bd/": {
+"s": "ok"
+},
+"http://www.mof.gov.kw/": {
+"s": "unread"
+},
+"http://www.mof.gov.np/": {
+"s": "unread"
+},
+"http://www.mof.gov.om": {
+"s": "ok"
+},
+"http://www.mof.gov.sb/GovernmentFinances/Procurement.aspx": {
+"s": "unread"
+},
+"http://www.mof.gov.ua": {
+"s": "unread"
+},
+"http://www.moj.go.th/": {
+"s": "unread"
+},
+"http://www.moj.gov.cn/": {
+"s": "unread"
+},
+"http://www.moj.gov.na/": {
+"s": "unread"
+},
+"http://www.moj.gov.vn/": {
+"s": "unread"
+},
+"http://www.moljpa.gov.np/": {
+"s": "ok"
+},
+"http://www.mpi.gov.vn/Pages/default.aspx": {
+"s": "unread"
+},
+"http://www.mpr.gov.ba/": {
+"s": "unread"
+},
+"http://www.mpravde.gov.rs": {
+"s": "unread"
+},
+"http://www.mpwt.gov.la/en/procurement-main-en": {
+"s": "unread"
+},
+"http://www.na.gov.la/": {
+"miss": 1,
+"s": "gone"
+},
+"http://www.npa.gov.af/en/home": {
+"miss": 1,
+"s": "name"
+},
+"http://www.npc.gov.cn/wxzl/gongbao/2000-12/05/content_5004749.htm": {
+"s": "ok"
+},
+"http://www.nprocom.gov.lk/web/index.php?lang=en": {
+"s": "unread"
+},
+"http://www.parlament.ro/": {
+"s": "unread"
+},
+"http://www.parlamento.ao/": {
+"s": "ok"
+},
+"http://www.parlamento.st": {
+"miss": 1,
+"s": "name"
+},
+"http://www.parlamentocubano.gob.cu/": {
+"s": "ok"
+},
+"http://www.parliament.go.th/": {
+"s": "ok"
+},
+"http://www.parliament.gov.ck/": {
+"s": "ok"
+},
+"http://www.parliament.gov.fj/": {
+"s": "unread"
+},
+"http://www.parliament.gov.ki/": {
+"s": "ok"
+},
+"http://www.parliament.gov.mw/": {
+"s": "unread"
+},
+"http://www.parliament.gov.pg": {
+"s": "ok"
+},
+"http://www.parliament.gov.sb/": {
+"s": "ok"
+},
+"http://www.parliament.gov.so/": {
+"s": "unread"
+},
+"http://www.parliament.lk/": {
+"s": "ok"
+},
+"http://www.parlimen.gov.my/": {
+"s": "unread"
+},
+"http://www.pou.gov.sc/": {
+"s": "unread"
+},
+"http://www.ppoa.go.ke/": {
+"s": "unread"
+},
+"http://www.procurement.gov.pg": {
+"s": "unread"
+},
+"http://www.ps-philgeps.gov.ph/welcome/": {
+"s": "unread"
+},
+"http://www.publicprocurement.gov.sl/": {
+"s": "unread"
+},
+"http://www.shcp.gob.mx/": {
+"s": "unread"
+},
+"http://www.snc.gob.ve/": {
+"s": "unread"
+},
+"http://www.tendersboard.gov.ag/": {
+"s": "ok"
+},
+"http://www.tra.gov.cy/aap/aap.nsf/index_gr/index_gr?OpenDocument": {
+"s": "unread"
+},
+"http://www.treasury.govt.nz/": {
+"s": "ok"
+},
+"http://www.tucamarapr.org": {
+"s": "unread"
+},
+"http://www.ujn.gov.me/": {
+"miss": 1,
+"s": "name"
+},
+"http://yemenparliament.gov.ye/": {
+"s": "unread"
+},
+"https://ageops.net/en/documents/procurement-law-and-rop/procurement-law": {
+"s": "ok"
+},
+"https://al.gov.mo/en/": {
+"s": "unread"
+},
+"https://althingi.is": {
+"s": "unread"
+},
+"https://anap.gov.ro/web/": {
+"s": "unread"
+},
+"https://app.eop.bg/today/reporting/search": {
+"s": "ok"
+},
+"https://armp.cg/": {
+"s": "ok"
+},
+"https://assemblee-nationale.bj/": {
+"s": "ok"
+},
+"https://assembleenationale.mr/": {
+"s": "unread"
+},
+"https://assembly.go.kr/": {
+"s": "ok"
+},
+"https://assembly.gov.fk/": {
+"s": "ok"
+},
+"https://assembly.gov.vc/": {
+"s": "unread"
+},
+"https://belizeparliament.bz": {
+"s": "ok"
+},
+"https://bit.ly/2lVLn5F": {
+"s": "unread"
+},
+"https://bit.ly/2v3DluH": {
+"s": "ok"
+},
+"https://bjn.gov.mk/": {
+"s": "ok"
+},
+"https://bonairegov.com": {
+"s": "ok"
+},
+"https://bppa.gov.bd/": {
+"s": "ok"
+},
+"https://bvi.gov.vg/house-of-assembly": {
+"miss": 1,
+"s": "gone"
+},
+"https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/73-2019.pdf": {
+"s": "unread"
+},
+"https://canada.justice.gc.ca/": {
+"s": "ok"
+},
+"https://canadabuys.canada.ca/en": {
+"s": "ok"
+},
+"https://canadabuys.canada.ca/en/tender-opportunities": {
+"s": "unread"
+},
+"https://capt.gov.kw/en/": {
+"s": "unread"
+},
+"https://capt.gov.kw/en/tenders/opening-tenders/": {
+"s": "unread"
+},
+"https://cejn.gov.me/": {
+"s": "ok"
+},
+"https://cfsm.gov.fm/": {
+"s": "ok"
+},
+"https://citt-tcce.gc.ca/en/procurement-inquiries/file-complaint": {
+"f": [
+"10 working days"
+],
+"s": "ok"
+},
+"https://competition.gov.az/en/page/home/dovlet-satinalmalari": {
+"f": [
+"20 (twenty) banking days",
+"15 (fifteen) banking days"
+],
+"s": "ok"
+},
+"https://comprar.gob.ar/": {
+"s": "ok"
+},
+"https://compraspublicas.minfin.gov.ao/ComprasPublicas/#!/": {
+"s": "ok"
+},
+"https://concejodebogota.gov.co/": {
+"s": "ok"
+},
+"https://congreso.gob.gt": {
+"s": "ok"
+},
+"https://contracts.gov.mt/": {
+"s": "unread"
+},
+"https://contracts.gov.mt/en/Pages/Home-DepartmentOfContracts.aspx": {
+"s": "unread"
+},
+"https://contrataciondelestado.es/wps/portal/plataforma": {
+"s": "ok"
+},
+"https://cptu.gov.bd": {
+"miss": 1,
+"s": "name"
+},
+"https://csc.gov.ly/en/portfolio/ministry-of-justice/": {
+"s": "ok"
+},
+"https://ctb.gov.vu/": {
+"s": "ok"
+},
+"https://ctb.gov.vu/attachments/article/11/GOV%20Contracts%20and%20Tenders%20Regulation%20Consolidation%20Edition%202021%20Order%20No.160%20of%202021.pdf": {
+"h": "0b453dad9311bb79",
+"s": "ok"
+},
+"https://ctb.gov.vu/en/procedures/high-value-procurement": {
+"s": "ok"
+},
+"https://dgcmp.cd/": {
+"s": "ok"
+},
+"https://dgmp.gouv.ml/": {
+"s": "ok"
+},
+"https://doe.gov.in/": {
+"s": "unread"
+},
+"https://doft.gov.vu/": {
+"s": "ok"
+},
+"https://dpp.vi.gov/": {
+"s": "unread"
+},
+"https://dre.pt/application/conteudo/108086621": {
+"h": "ac5139ae4f725234",
+"s": "ok"
+},
+"https://e-nabavki.gov.mk/PublicAccess/Home.aspx#/home": {
+"s": "unread"
+},
+"https://e-prokurimi.rks-gov.net": {
+"s": "ok"
+},
+"https://eadhsy.gr/": {
+"s": "ok"
+},
+"https://egpkenya.go.ke/": {
+"s": "ok"
+},
+"https://egpuganda.go.ug/": {
+"s": "ok"
+},
+"https://ekap.kik.gov.tr/EKAP/": {
+"s": "unread"
+},
+"https://elaw.klri.re.kr/eng_service/main.do": {
+"s": "ok"
+},
+"https://en.kfst.dk/public-procurement": {
+"s": "unread"
+},
+"https://en.mimt.gov.ir/web_directory/30693-%D8%B5%D9%81%D8%AD%D9%87-%D8%A7%D8%B5%D9%84%D9%8A.html": {
+"s": "unread"
+},
+"https://en.service-public-particuliers.gouv.mc/": {
+"s": "unread"
+},
+"https://eojn.hr/": {
+"s": "ok"
+},
+"https://epads.gov.pk/": {
+"s": "ok"
+},
+"https://eprocure.gov.in/cppp/": {
+"s": "ok"
+},
+"https://eprocurement.gov.na/": {
+"s": "unread"
+},
+"https://eprocurement.gov.tj/": {
+"s": "ok"
+},
+"https://eprocurement.ppcc.gov.lr/": {
+"s": "ok"
+},
+"https://esupply.dubai.gov.ae/": {
+"s": "ok"
+},
+"https://etender.gov.az/": {
+"s": "unread"
+},
+"https://etender.gov.az/main/competitions": {
+"s": "unread"
+},
+"https://etendering.tenderboard.gov.om/": {
+"s": "unread"
+},
+"https://etendering.tenderboard.gov.om/product/publicDash": {
+"s": "unread"
+},
+"https://etenders.gov.eg/": {
+"s": "unread"
+},
+"https://etendersni.gov.uk/": {
+"s": "ok"
+},
+"https://etimad.sa/": {
+"s": "ok"
+},
+"https://eur-lex.europa.eu/eli/dir/1989/665/oj/eng": {
+"s": "unread"
+},
+"https://eur-lex.europa.eu/eli/dir/2014/23/oj/eng": {
+"s": "unread"
+},
+"https://eur-lex.europa.eu/eli/dir/2014/24/oj/eng": {
+"s": "unread"
+},
+"https://eur-lex.europa.eu/eli/dir/2014/25/oj/eng": {
+"s": "unread"
+},
+"https://faolex.fao.org/docs/pdf/dmi222269.pdf": {
+"h": "1d5cb3f09bf33f74",
+"s": "ok"
+},
+"https://faolex.fao.org/docs/pdf/tuv219990.pdf": {
+"h": "77d0bddd37f88139",
+"s": "ok"
+},
+"https://fin.belgium.be": {
+"s": "ok"
+},
+"https://financa.gov.al/": {
+"s": "ok"
+},
+"https://finance.gov.dm/": {
+"s": "ok"
+},
+"https://finances.bj/": {
+"s": "ok"
+},
+"https://finances.gouv.td/": {
+"s": "unread"
+},
+"https://finances.gov.bi/": {
+"s": "ok"
+},
+"https://finances.gov.mr/fr": {
+"s": "ok"
+},
+"https://fineconomic.gov.tm/ru": {
+"s": "ok"
+},
+"https://fm.dk/": {
+"s": "ok"
+},
+"https://ft.dk": {
+"s": "unread"
+},
+"https://gem.gov.in/": {
+"s": "unread"
+},
+"https://global.tbmm.gov.tr/": {
+"s": "ok"
+},
+"https://gnumner.minfin.am/en/": {
+"s": "ok"
+},
+"https://goszakup.gov.kz/": {
+"s": "ok"
+},
+"https://gouv.nc/": {
+"s": "ok"
+},
+"https://gov.gg/procurement": {
+"s": "ok"
+},
+"https://gov.im/procurement": {
+"s": "ok"
+},
+"https://gov.sr/ministeries/ministerie-van-financien-en-planning/": {
+"s": "ok"
+},
+"https://gov.sz/index.php/about-us-sp-1002514736": {
+"s": "unread"
+},
+"https://gov.sz/index.php/about-us-sp-1076703648": {
+"s": "unread"
+},
+"https://gov.tc": {
+"s": "ok"
+},
+"https://gov.uk/hm-treasury": {
+"s": "ok"
+},
+"https://gpp.ppda.go.ug/": {
+"s": "ok"
+},
+"https://grenadaparliament.gd/": {
+"s": "ok"
+},
+"https://grss-mof.org/": {
+"s": "ok"
+},
+"https://home.treasury.gov/": {
+"s": "ok"
+},
+"https://houseofassembly.gov.dm/": {
+"s": "ok"
+},
+"https://ina.gl/": {
+"s": "ok"
+},
+"https://inaproc.id": {
+"s": "unread"
+},
+"https://information1.gov-procurement.go.jp/en/": {
+"s": "ok"
+},
+"https://japarliament.gov.jm/index.php/publications/acts/acts-of-parliament/2015": {
+"s": "ok"
+},
+"https://jdih.lkpp.go.id/regulation/peraturan-presiden/peraturan-presiden-nomor-16-tahun-2018": {
+"s": "unread"
+},
+"https://jnportal.ujn.gov.rs/": {
+"s": "ok"
+},
+"https://justica.gov.cv/": {
+"s": "unread"
+},
+"https://justice.belgium.be/": {
+"s": "ok"
+},
+"https://justice.gouv.bj": {
+"s": "ok"
+},
+"https://justice.gouv.sn/": {
+"s": "unread"
+},
+"https://justice.gouv.tg": {
+"s": "ok"
+},
+"https://justice.gov.bi/": {
+"s": "ok"
+},
+"https://justice.gov.ge": {
+"s": "ok"
+},
+"https://justice.gov.md/": {
+"s": "ok"
+},
+"https://justice.gov.mt/": {
+"s": "unread"
+},
+"https://kmc.gos.pk": {
+"s": "ok"
+},
+"https://kna.kw/": {
+"s": "ok"
+},
+"https://kormany.hu/kormanyzat/igazsagugyi-miniszterium": {
+"s": "ok"
+},
+"https://kormany.hu/kormanyzat/penzugyminiszterium": {
+"s": "ok"
+},
+"https://krpp.rks-gov.net/krpp/PageFiles/File/ligjet/english/Ligji%20per%20prokurimin%20publik%20(anglisht)-1.pdf": {
+"s": "ok"
+},
+"https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0030057": {
+"s": "ok"
+},
+"https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx?PCode=A0030057": {
+"s": "ok"
+},
+"https://lawmin.gov.in": {
+"s": "unread"
+},
+"https://laws-lois.justice.gc.ca/eng/regulations/SOR-87-402/": {
+"s": "unread"
+},
+"https://laws-lois.justice.gc.ca/eng/regulations/sor-93-602/page-2.html": {
+"s": "unread"
+},
+"https://leap.unep.org/en/countries/kh/national-legislation/royal-kram-no-nsrkm0523005-promulgating-law-public-procurement": {
+"s": "ok"
+},
+"https://likumi.lv/ta/en/en/id/287760": {
+"s": "ok"
+},
+"https://lovdata.no/dokument/NL/lov/2016-06-17-73": {
+"s": "ok"
+},
+"https://main.knesset.gov.il": {
+"s": "unread"
+},
+"https://majlis.gov.mv/": {
+"s": "unread"
+},
+"https://maliyye.gov.az": {
+"s": "ok"
+},
+"https://marches.public.lu/fr.html": {
+"s": "ok"
+},
+"https://marches.public.lu/fr/legislation.html": {
+"s": "ok"
+},
+"https://marchespublics.nc/documentation": {
+"s": "ok"
+},
+"https://mart.gov.by": {
+"s": "unread"
+},
+"https://meclis.gov.az": {
+"s": "ok"
+},
+"https://mef.gov.kh/": {
+"s": "unread"
+},
+"https://mejlis.gov.tm/": {
+"s": "ok"
+},
+"https://mf.gov.cz": {
+"s": "ok"
+},
+"https://mf.gov.md/": {
+"s": "ok"
+},
+"https://mfin.gouvernement.lu/": {
+"s": "ok"
+},
+"https://mineconomy.gov.uz/": {
+"miss": 1,
+"s": "name"
+},
+"https://minfin.am": {
+"s": "ok"
+},
+"https://minfin.gov.gr": {
+"s": "unread"
+},
+"https://minfin.gov.ru": {
+"s": "ok"
+},
+"https://ministryofjustice.gr": {
+"s": "unread"
+},
+"https://minjust.gov.ru": {
+"s": "ok"
+},
+"https://minjust.gov.ua/en": {
+"s": "ok"
+},
+"https://mjsp.gouv.ht/": {
+"s": "ok"
+},
+"https://mjust.gouvernement.lu/": {
+"s": "ok"
+},
+"https://mof.gov.ae/en/public-finance/government-procurement/": {
+"s": "ok"
+},
+"https://mof.gov.ae/en/public-finance/government-procurement/digital-procurement-platform/": {
+"s": "ok"
+},
+"https://mof.gov.af/en": {
+"s": "unread"
+},
+"https://mof.gov.eg/ar": {
+"s": "ok"
+},
+"https://mof.gov.mn/en/": {
+"s": "unread"
+},
+"https://mof.gov.mn/en/article/tender/hudaldan-avah-tuluvluguu": {
+"s": "unread"
+},
+"https://mof.gov.na/procurement-policy-unit": {
+"s": "unread"
+},
+"https://mof.gov.sa/": {
+"s": "ok"
+},
+"https://mof.gov.sd/en/": {
+"s": "ok"
+},
+"https://mof.gov.so/sites/default/files/2018-09/Public%20Procurement%2C%20Concession%20and%20Disposal%20Act%202015.pdf": {
+"h": "c2714b9054d8885d",
+"s": "ok"
+},
+"https://mof.gov.vn/webcenter/portal/btcvn": {
+"miss": 1,
+"s": "gone"
+},
+"https://mofea.gov.gm": {
+"s": "ok"
+},
+"https://moj.gov.af/en": {
+"s": "unread"
+},
+"https://moj.gov.am": {
+"s": "ok"
+},
+"https://moj.gov.eg/ar/Pages/Home.aspx": {
+"s": "ok"
+},
+"https://moj.gov.gm": {
+"s": "ok"
+},
+"https://moj.gov.jm/": {
+"s": "unread"
+},
+"https://moj.gov.so/": {
+"s": "ok"
+},
+"https://monaqasat.mof.gov.qa/": {
+"s": "unread"
+},
+"https://mpr.go.id/": {
+"s": "ok"
+},
+"https://mr.gov.il/": {
+"s": "ok"
+},
+"https://msp.gov.cz": {
+"s": "ok"
+},
+"https://mtender.gov.md/en/tenders": {
+"s": "ok"
+},
+"https://muasamcong.mpi.gov.vn/": {
+"s": "unread"
+},
+"https://muasamcong.mpi.gov.vn/en/web/guest": {
+"s": "unread"
+},
+"https://myprocurement.treasury.gov.my/": {
+"s": "ok"
+},
+"https://naalakkersuisut.gl/en/Naalakkersuisut/Departments/Finans": {
+"s": "ok"
+},
+"https://nass.gov.ng/": {
+"s": "ok"
+},
+"https://nest.go.tz/": {
+"s": "ok"
+},
+"https://njt.hu/jogszabaly/2015-143-00-00": {
+"s": "unread"
+},
+"https://ogenoonlawsofsouthsudan.files.wordpress.com/2016/09/interim-public-procurement-and-disposal-regulations-2006.pdf": {
+"h": "4eddcce69249fd69",
+"s": "ok"
+},
+"https://ogp.gov.ie/": {
+"s": "ok"
+},
+"https://ogp.gov.ie/guidelines-sub-menu-procurement-legislation/": {
+"s": "ok"
+},
+"https://oikeusministerio.fi/sv/framsida": {
+"s": "unread"
+},
+"https://oprtt.org/": {
+"s": "unread"
+},
+"https://pacliirms.austlii.edu.au/to/legis/sub_leg/pfma2002ppr2015530.pdf": {
+"s": "unread"
+},
+"https://pacliirms.paclii.org/sb/other/SBGovGaz/2021/467.pdf": {
+"s": "unread"
+},
+"https://parl.ca": {
+"s": "ok"
+},
+"https://parlament.al": {
+"s": "ok"
+},
+"https://parlament.md/": {
+"s": "unread"
+},
+"https://parlament.tj/": {
+"s": "unread"
+},
+"https://parlamento.gub.uy/": {
+"s": "ok"
+},
+"https://parliament.am": {
+"s": "ok"
+},
+"https://parliament.bangsamoro.gov.ph/": {
+"s": "ok"
+},
+"https://parliament.bt/": {
+"s": "unread"
+},
+"https://parliament.ge/": {
+"s": "unread"
+},
+"https://parliament.gov.gy/": {
+"s": "ok"
+},
+"https://parliament.gov.to/": {
+"s": "ok"
+},
+"https://parliament.gov.uz/": {
+"s": "ok"
+},
+"https://parliament.gov.vu/": {
+"s": "ok"
+},
+"https://parliament.govt.lc/": {
+"s": "ok"
+},
+"https://parliament.ls/": {
+"s": "ok"
+},
+"https://parliament.ly": {
+"s": "ok"
+},
+"https://pcms2.gld.gov.hk/iprod/#/sta00305?lang-setting=en-US": {
+"s": "ok"
+},
+"https://pisrs.si/pregledPredpisa?id=ZAKO7086": {
+"s": "ok"
+},
+"https://portal.compraspublicas.gob.ec/sercop/": {
+"s": "unread"
+},
+"https://portal.etimad.sa/": {
+"s": "ok"
+},
+"https://ppa.gov.gh/": {
+"s": "ok"
+},
+"https://ppa.gov.lb/": {
+"s": "ok"
+},
+"https://ppcc.gov.lr/": {
+"s": "ok"
+},
+"https://ppcc.gov.lr/sites/default/files/documents/Amended%20&%20Restatement%20of%20the%20PPC%20of%20Act%202026_0.pdf": {
+"h": "fbac2fd2175e821c",
+"s": "ok"
+},
+"https://ppcc.gov.lr/sites/default/files/documents/Regulation%20003.pdf": {
+"h": "e0944e8b0ddaba30",
+"s": "ok"
+},
+"https://ppda.mw/": {
+"s": "ok"
+},
+"https://ppmo.gov.np/": {
+"s": "ok"
+},
+"https://ppmo.gov.np/home": {
+"miss": 1,
+"s": "gone"
+},
+"https://ppo.govmu.org": {
+"s": "ok"
+},
+"https://ppo.govmu.org/": {
+"s": "ok"
+},
+"https://ppp.treasury.gov.my": {
+"s": "ok"
+},
+"https://ppra.go.ke/": {
+"s": "unread"
+},
+"https://ppra.go.tz/": {
+"s": "ok"
+},
+"https://ppra.gov.pk/": {
+"s": "ok"
+},
+"https://pravosudje.gov.hr": {
+"s": "ok"
+},
+"https://procure.gov.ky/period-of-solicitation": {
+"f": [
+"15 business days"
+],
+"s": "ok"
+},
+"https://procurement.gov.ge/": {
+"s": "ok"
+},
+"https://procurement.gov.ge/Home.aspx": {
+"s": "ok"
+},
+"https://procurement.gov.gi/": {
+"s": "ok"
+},
+"https://prod2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml": {
+"s": "unread"
+},
+"https://promise.lk/": {
+"s": "unread"
+},
+"https://prozorro.gov.ua/en": {
+"s": "ok"
+},
+"https://pubblicitalegale.anticorruzione.it/": {
+"s": "ok"
+},
+"https://quochoi.vn/": {
+"s": "ok"
+},
+"https://quryltai.kz/": {
+"s": "ok"
+},
+"https://rada.gov.ua": {
+"s": "ok"
+},
+"https://rc.majlis.ir/": {
+"s": "unread"
+},
+"https://regeringen.se/sveriges-regering/finansdepartementet/": {
+"s": "ok"
+},
+"https://repositorio.iscte-iul.pt/bitstream/10071/9042/3/Eola%20Fernandes_TP-Definitiva-FINAL.pdf": {
+"h": "e47d3c0965d17a92",
+"s": "ok"
+},
+"https://rmi-mof.com/division-of-budget-procurement-and-supply/news-and-updates/": {
+"s": "ok"
+},
+"https://rmiparliament.org/": {
+"s": "unread"
+},
+"https://rppa.gov.rw/": {
+"s": "ok"
+},
+"https://sam.gov/": {
+"s": "ok"
+},
+"https://sam.gov/entity-registration": {
+"s": "ok"
+},
+"https://sansad.in/poi": {
+"s": "ok"
+},
+"https://secure.csd.gov.za/": {
+"s": "ok"
+},
+"https://single-market-economy.ec.europa.eu/single-market/public-procurement/digital-procurement/european-single-procurement-document-and-ecertis_en": {
+"s": "ok"
+},
+"https://sncp.minfin.gov.ao/": {
+"s": "ok"
+},
+"https://sovz.cz/wp-content/uploads/2017/08/act-no.-134_2016-coll.-on-public-procurement.pdf": {
+"h": "c60a7c7952fb0168",
+"s": "ok"
+},
+"https://sso.agc.gov.sg/Act/GPA1997": {
+"s": "unread"
+},
+"https://sso.agc.gov.sg/SL/GPA1997-S269-2014?DocDate=20140404": {
+"s": "unread"
+},
+"https://statesassembly.gov.je": {
+"s": "unread"
+},
+"https://stortinget.no": {
+"s": "ok"
+},
+"https://ted.europa.eu/en/": {
+"s": "unread"
+},
+"https://tem.fi/en/public-procurement": {
+"s": "unread"
+},
+"https://tender.gov.md/en": {
+"s": "unread"
+},
+"https://tender.gov.md/ro": {
+"s": "unread"
+},
+"https://tenders.go.ke/": {
+"s": "ok"
+},
+"https://tm.lrv.lt/": {
+"s": "unread"
+},
+"https://uaecabinet.ae/en/federal-supreme-council": {
+"s": "unread"
+},
+"https://ustr.gov/issue-areas/government-procurement": {
+"s": "ok"
+},
+"https://ustr.gov/issue-areas/government-procurement/additional-information-on-US-Procurement": {
+"s": "ok"
+},
+"https://vm.fi/sv/framsida": {
+"s": "unread"
+},
+"https://vpt.lrv.lt/en/": {
+"s": "unread"
+},
+"https://vvz.nipez.cz/": {
+"s": "ok"
+},
+"https://web.gencat.cat": {
+"s": "ok"
+},
+"https://wetten.overheid.nl/BWBR0032203/": {
+"s": "ok"
+},
+"https://www.acquisition.gov/browse/index/far": {
+"s": "ok"
+},
+"https://www.acquistinretepa.it/": {
+"s": "ok"
+},
+"https://www.althingi.is/lagas/nuna/2016120.html": {
+"s": "unread"
+},
+"https://www.americansamoa.gov": {
+"s": "ok"
+},
+"https://www.anrmp.ci/": {
+"s": "ok"
+},
+"https://www.anskaffelser.no/": {
+"s": "ok"
+},
+"https://www.anskaffelser.no/avtaler-og-regelverk/lov-og-forskrifter": {
+"s": "ok"
+},
+"https://www.anticorruzione.it/": {
+"s": "ok"
+},
+"https://www.aph.gov.au/": {
+"s": "unread"
+},
+"https://www.app.gov.al/": {
+"s": "ok"
+},
+"https://www.argentina.gob.ar/justicia": {
+"s": "ok"
+},
+"https://www.argentinacompra.gov.ar": {
+"s": "unread"
+},
+"https://www.armp-niger.org/": {
+"s": "ok"
+},
+"https://www.armp.bj": {
+"s": "ok"
+},
+"https://www.armp.cm/": {
+"s": "ok"
+},
+"https://www.asamblea.gob.ni/": {
+"s": "ok"
+},
+"https://www.asamblea.gob.sv": {
+"s": "unread"
+},
+"https://www.asambleanacional.gob.ec/": {
+"s": "ok"
+},
+"https://www.ascension.gov.ac": {
+"s": "ok"
+},
+"https://www.ashghal.gov.qa/": {
+"s": "ok"
+},
+"https://www.assemblee-nationale.td/": {
+"s": "unread"
+},
+"https://www.assembleenationale-rca.cf/": {
+"s": "ok"
+},
+"https://www.assembleenationale.bf": {
+"s": "ok"
+},
+"https://www.assembly.gm/": {
+"s": "ok"
+},
+"https://www.bahamas.gov.bs/pfmpmr": {
+"s": "ok"
+},
+"https://www.barbadosparliament.com/": {
+"s": "ok"
+},
+"https://www.base.gov.pt/": {
+"s": "ok"
+},
+"https://www.base.gov.pt/Base4/en/": {
+"s": "ok"
+},
+"https://www.bbg.gv.at/": {
+"s": "ok"
+},
+"https://www.bbg.gv.at/en/information/public-procurement-law/": {
+"s": "ok"
+},
+"https://www.bcn.cl/leychile/navegar?idNorma=213004": {
+"s": "ok"
+},
+"https://www.bjn.gov.mk/en/": {
+"s": "ok"
+},
+"https://www.bmf.gv.at/": {
+"s": "ok"
+},
+"https://www.bmjv.de/EN": {
+"s": "unread"
+},
+"https://www.bmwi.de/Redaktion/EN/Dossier/public-procurement.html": {
+"s": "ok"
+},
+"https://www.boamp.fr/": {
+"s": "ok"
+},
+"https://www.boe.es/buscar/act.php?id=BOE-A-2017-12902": {
+"s": "ok"
+},
+"https://www.bot.com.tw/English/EGovernment_Procurement/Procurement/Pages/default.aspx": {
+"s": "ok"
+},
+"https://www.bpp.gov.ng/": {
+"s": "ok"
+},
+"https://www.bundesfinanzministerium.de": {
+"s": "unread"
+},
+"https://www.bundestag.de/": {
+"s": "ok"
+},
+"https://www.cabri-sbo.org/uploads/bia/sao_tome_and_principe_2017_formulation_internal_budget_call_circular_ministry_of_finance_cen-sad_eccas_portuguese_1.pdf": {
+"h": "a077f7f43104189a",
+"s": "ok"
+},
+"https://www.caci.dz/en-us/Pages/Accueil.aspx": {
+"s": "ok"
+},
+"https://www.canada.ca/en/department-finance.html": {
+"s": "ok"
+},
+"https://www.canada.ca/en/treasury-board-secretariat/services/policy-notice/2025-8.html": {
+"s": "ok"
+},
+"https://www.ccgp.gov.cn/": {
+"s": "unread"
+},
+"https://www.chd.lu/": {
+"s": "ok"
+},
+"https://www.chilecompra.cl/": {
+"s": "unread"
+},
+"https://www.cncmp.mr/": {
+"s": "ok"
+},
+"https://www.cncmp.mr/spip.php?article2": {
+"s": "ok"
+},
+"https://www.cnmilaw.org/pdf/admincode/T70/T70-30.pdf": {
+"s": "ok"
+},
+"https://www.cnmp.gouv.ht/": {
+"s": "ok"
+},
+"https://www.colombiacompra.gov.co/": {
+"s": "ok"
+},
+"https://www.colombiacompra.gov.co/circulares": {
+"s": "ok"
+},
+"https://www.com-saint-martin.fr": {
+"s": "ok"
+},
+"https://www.comprasal.gob.sv/": {
+"s": "ok"
+},
+"https://www.comprasal.gob.sv/comprasal_web/": {
+"s": "ok"
+},
+"https://www.comstbarth.fr": {
+"s": "ok"
+},
+"https://www.congreso.cl/": {
+"s": "ok"
+},
+"https://www.congreso.gob.ar/": {
+"s": "ok"
+},
+"https://www.congreso.gob.pe/": {
+"s": "ok"
+},
+"https://www.congress.gov": {
+"s": "unread"
+},
+"https://www.congressonacional.leg.br/": {
+"s": "ok"
+},
+"https://www.conseil-national.mc/": {
+"s": "unread"
+},
+"https://www.consellgeneral.ad": {
+"s": "ok"
+},
+"https://www.consigliograndeegenerale.sm/": {
+"s": "ok"
+},
+"https://www.consip.it/": {
+"s": "ok"
+},
+"https://www.contrataciones.gov.py/": {
+"s": "ok"
+},
+"https://www.cpb.org.na/": {
+"s": "ok"
+},
+"https://www.cpbn.com.na/": {
+"s": "ok"
+},
+"https://www.dgcp.gob.do": {
+"s": "unread"
+},
+"https://www.dgcp.gob.do/": {
+"s": "unread"
+},
+"https://www.dgcp.gob.pa": {
+"s": "ok"
+},
+"https://www.dgcp.gob.pa/": {
+"s": "ok"
+},
+"https://www.dgcp.gob.pa/leyes": {
+"s": "ok"
+},
+"https://www.dgmp.gouv.ml/": {
+"s": "ok"
+},
+"https://www.dgmp.gouv.ml/?q=node/63": {
+"s": "ok"
+},
+"https://www.diputados.gob.mx/LeyesBiblio/index.htm": {
+"s": "ok"
+},
+"https://www.diputados.gob.mx/LeyesBiblio/ref/laassp.htm": {
+"s": "ok"
+},
+"https://www.dna.sr/": {
+"s": "ok"
+},
+"https://www.dof.gov.ph/": {
+"s": "ok"
+},
+"https://www.doffin.no/": {
+"s": "ok"
+},
+"https://www.dominica.gov.dm/laws/2012/procurement_and_contract_administration_act_11_2012.pdf": {
+"h": "6f56256df3ba0285",
+"s": "ok"
+},
+"https://www.drejtesia.gov.al/": {
+"s": "ok"
+},
+"https://www.e-licitatie.ro/pub": {
+"s": "ok"
+},
+"https://www.e-sbirka.cz/sb/2016/134": {
+"s": "unread"
+},
+"https://www.ecfr.gov/current/title-4/chapter-I/subchapter-B/part-21": {
+"f": [
+"10 days"
+],
+"s": "ok"
+},
+"https://www.economicoproductivo.gob.ec/": {
+"s": "ok"
+},
+"https://www.economie.gouv.fr/": {
+"s": "unread"
+},
+"https://www.economie.gouv.fr/daj/commande-publique": {
+"s": "unread"
+},
+"https://www.eduskunta.fi/": {
+"s": "ok"
+},
+"https://www.efd.admin.ch": {
+"s": "ok"
+},
+"https://www.ejn.gov.ba/": {
+"s": "ok"
+},
+"https://www.enarocanje.si/#/pregled-objav": {
+"s": "ok"
+},
+"https://www.eperolehan.gov.my/": {
+"s": "unread"
+},
+"https://www.epn.edu.ec/wp-content/uploads/2018/08/Ley-Org%C3%A1nica-de-Contrataci%C3%B3n-P%C3%BAblica.pdf": {
+"h": "5e7811b783302885",
+"s": "ok"
+},
+"https://www.eprocure.gov.bd/": {
+"s": "ok"
+},
+"https://www.eprocurement.gov.cy/": {
+"s": "ok"
+},
+"https://www.eprocurement.gov.cy/epps/viewInfo.do?section=legal&selectedItem=viewInfo.do%3Fsection%3Dlegal": {
+"s": "ok"
+},
+"https://www.etenders.gov.ie/epps/home.do": {
+"s": "ok"
+},
+"https://www.etenders.gov.za/": {
+"s": "ok"
+},
+"https://www.evergabe-online.de/search.html": {
+"s": "unread"
+},
+"https://www.fed-parl.be/": {
+"s": "unread"
+},
+"https://www.fedlex.admin.ch/eli/cc/2020/126/en": {
+"s": "ok"
+},
+"https://www.fin.ee/": {
+"s": "ok"
+},
+"https://www.fin.ee/en/public-procurement-state-aid-and-assets/public-procurement-policy/public-procurement-register": {
+"s": "ok"
+},
+"https://www.financas.gov.st/": {
+"s": "unread"
+},
+"https://www.finance.gd/": {
+"s": "ok"
+},
+"https://www.finance.gov.au/government/procurement/commonwealth-procurement-rules": {
+"s": "unread"
+},
+"https://www.finance.gov.au/government/procurement/commonwealth-procurement-rules/additional-rules": {
+"s": "unread"
+},
+"https://www.finance.gov.au/procurement/": {
+"s": "unread"
+},
+"https://www.finance.gov.au/publications/resource-management-guides/handling-complaints-under-government-procurement-judicial-review-act-2018-rmg-422": {
+"s": "unread"
+},
+"https://www.finance.gov.bw/": {
+"s": "unread"
+},
+"https://www.finance.gov.lc/departments/view/72": {
+"s": "ok"
+},
+"https://www.finance.gov.mv/": {
+"s": "ok"
+},
+"https://www.finance.gov.mv/ministry/statutory-boards/national-tender-board": {
+"s": "ok"
+},
+"https://www.finance.gov.mv/public-procurement/procurement-regulation": {
+"s": "ok"
+},
+"https://www.finance.gov.ng/": {
+"s": "ok"
+},
+"https://www.finance.gov.pk": {
+"s": "ok"
+},
+"https://www.finance.gov.sc/": {
+"s": "ok"
+},
+"https://www.finance.gov.sc/wp-content/uploads/2025/09/Public-Procurement-Regulations-2014.pdf": {
+"h": "57ee12bf881c9bad",
+"s": "ok"
+},
+"https://www.finance.gov.tt/": {
+"s": "ok"
+},
+"https://www.finance.gov.tt/wp-content/uploads/2017/02/Public-Procurement-and-Disposal-of-Public-Property-Act-1-of-2015.pdf": {
+"h": "ee14e710ffd19fe7",
+"s": "ok"
+},
+"https://www.finances.gov.ma/fr/SitePages/Home.aspx": {
+"s": "ok"
+},
+"https://www.finances.gov.tn/fr": {
+"s": "ok"
+},
+"https://www.find-tender.service.gov.uk/": {
+"s": "ok"
+},
+"https://www.finlex.fi/en/legislation/translations/2016/eng/1397": {
+"s": "ok"
+},
+"https://www.fm.gov.lv/": {
+"s": "ok"
+},
+"https://www.fstb.gov.hk/en/": {
+"s": "ok"
+},
+"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=304": {
+"s": "unread"
+},
+"https://www.gao.gov/legal/bid-protests/faqs": {
+"f": [
+"10 days"
+],
+"s": "ok"
+},
+"https://www.gebiz.gov.sg/": {
+"s": "ok"
+},
+"https://www.gesetze-im-internet.de/englisch_gwb/": {
+"s": "unread"
+},
+"https://www.gesetze-im-internet.de/gwb/": {
+"s": "unread"
+},
+"https://www.gesetze-im-internet.de/vgv_2016/": {
+"s": "unread"
+},
+"https://www.gesetze.li/konso/suche": {
+"s": "ok"
+},
+"https://www.gets.govt.nz/": {
+"s": "ok"
+},
+"https://www.ghaneps.gov.gh/": {
+"s": "ok"
+},
+"https://www.giustizia.it/": {
+"s": "ok"
+},
+"https://www.gob.mx/hacienda": {
+"s": "ok"
+},
+"https://www.gob.pe/oece": {
+"s": "ok"
+},
+"https://www.gobiernodecanarias.org": {
+"s": "ok"
+},
+"https://www.gojep.gov.jm/": {
+"s": "ok"
+},
+"https://www.goszakup.gov.kz": {
+"s": "ok"
+},
+"https://www.gov.bb/Departments/central-purchasing": {
+"s": "ok"
+},
+"https://www.gov.bm/department/office-project-management-and-procurement": {
+"s": "ok"
+},
+"https://www.gov.bm/ministry/finance": {
+"s": "ok"
+},
+"https://www.gov.br/compras/pt-br/": {
+"s": "ok"
+},
+"https://www.gov.br/mj/": {
+"s": "ok"
+},
+"https://www.gov.br/planejamento": {
+"s": "ok"
+},
+"https://www.gov.br/pncp/pt-br": {
+"s": "ok"
+},
+"https://www.gov.cy/mjpo/": {
+"s": "unread"
+},
+"https://www.gov.cy/mof/": {
+"s": "unread"
+},
+"https://www.gov.gg/parliament": {
+"s": "ok"
+},
+"https://www.gov.ie/en/office-of-government-procurement/": {
+"s": "ok"
+},
+"https://www.gov.ie/en/organisation/department-of-finance/": {
+"s": "ok"
+},
+"https://www.gov.ie/en/organisation/department-of-justice/": {
+"s": "ok"
+},
+"https://www.gov.il/he/departments/ministry_of_finance": {
+"s": "ok"
+},
+"https://www.gov.il/he/departments/ministry_of_justice": {
+"s": "ok"
+},
+"https://www.gov.je/Government/CommercialServices/SupplyingGoods/Pages/RegisteringTenderOpportunities.aspx": {
+"s": "ok"
+},
+"https://www.gov.ky": {
+"s": "ok"
+},
+"https://www.gov.kz/memleket/entities/adilet": {
+"s": "ok"
+},
+"https://www.gov.me/en/mif": {
+"s": "ok"
+},
+"https://www.gov.mo/en/": {
+"s": "ok"
+},
+"https://www.gov.nu/parliament/": {
+"miss": 1,
+"s": "gone"
+},
+"https://www.gov.pl/web/finanse": {
+"s": "ok"
+},
+"https://www.gov.pl/web/sprawiedliwosc/": {
+"s": "ok"
+},
+"https://www.gov.pl/web/uzp-en": {
+"s": "ok"
+},
+"https://www.gov.scot": {
+"s": "ok"
+},
+"https://www.gov.si/drzavni-organi/ministrstva/ministrstvo-za-finance/": {
+"s": "ok"
+},
+"https://www.gov.tc/government-tenders": {
+"s": "ok"
+},
+"https://www.gov.uk/government/collections/procurement-act-2023-guidance-documents": {
+"s": "ok"
+},
+"https://www.gov.uk/government/organisations/efficiency-and-reform-group": {
+"s": "ok"
+},
+"https://www.gov.uk/government/organisations/ministry-of-justice": {
+"s": "ok"
+},
+"https://www.gov.uk/government/publications/procurement-act-2023-short-guides/central-digital-platform-factsheet-html": {
+"s": "ok"
+},
+"https://www.gov.wales": {
+"s": "ok"
+},
+"https://www.gov.za/faq/finance-business/how-do-i-register-central-supplier-database-government": {
+"s": "ok"
+},
+"https://www.government.is/ministries/ministry-of-finance-and-economic-affairs/": {
+"s": "ok"
+},
+"https://www.government.is/ministries/ministry-of-justice/": {
+"s": "ok"
+},
+"https://www.government.pn": {
+"s": "ok"
+},
+"https://www.government.se/government-of-sweden/ministry-of-justice": {
+"s": "unread"
+},
+"https://www.govinfo.gov/content/pkg/STATUTE-102/pdf/STATUTE-102-Pg2879.pdf": {
+"h": "38ce145194ab694d",
+"s": "ok"
+},
+"https://www.gppa.gm/": {
+"s": "ok"
+},
+"https://www.gppb.gov.ph/": {
+"s": "ok"
+},
+"https://www.gprocurement.go.th/": {
+"s": "ok"
+},
+"https://www.gprocurement.go.th/new_index.html": {
+"s": "ok"
+},
+"https://www.gprocurement.go.th/wps/portal/egp/Regulation/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zifQ3djQydnQ18_T3dzA0czU0NfANMLQ1MPIz1w8EKDHAARwP9KGL041EQhd_4cP0oNCvCjM2AJgT4OvsHehgYOBtCFeAxoyA3NMIg01ERAHhSDzY!/dz/d5/L0lDUmlTUSEhL3dHa0FKRnNBLzROV3FpQSEhL3Ro/": {
+"s": "ok"
+},
+"https://www.gtd.gov.jo/Default/En": {
+"s": "unread"
+},
+"https://www.guadeloupe.gouv.fr": {
+"s": "ok"
+},
+"https://www.guam.gov": {
+"s": "ok"
+},
+"https://www.guatecompras.gt/": {
+"s": "unread"
+},
+"https://www.gub.uy/agencia-compras-contrataciones-estado/": {
+"s": "ok"
+},
+"https://www.gub.uy/agencia-reguladora-compras-estatales/": {
+"s": "ok"
+},
+"https://www.gub.uy/ministerio-economia-finanzas": {
+"s": "ok"
+},
+"https://www.guyane.gouv.fr": {
+"s": "ok"
+},
+"https://www.hacienda.go.cr/": {
+"s": "ok"
+},
+"https://www.hacienda.gob.es/": {
+"s": "ok"
+},
+"https://www.hacienda.gob.es/en-GB/Areas%20Tematicas/Contratacion/paginas/default.aspx": {
+"s": "ok"
+},
+"https://www.hacienda.gob.es/en-GB/Normativa%20y%20doctrina/Normativa/Paginas/ListadoNormas.aspx": {
+"s": "ok"
+},
+"https://www.hankintailmoitukset.fi/fi/": {
+"s": "ok"
+},
+"https://www.hellenicparliament.gr": {
+"s": "unread"
+},
+"https://www.honducompras.gob.hn/": {
+"s": "ok"
+},
+"https://www.impic.pt/": {
+"s": "ok"
+},
+"https://www.impic.pt/impic/": {
+"s": "ok"
+},
+"https://www.infoleg.gob.ar/?page_id=91": {
+"s": "ok"
+},
+"https://www.irishstatutebook.ie/eli/2016/si/284/made/en/html": {
+"s": "ok"
+},
+"https://www.iub.gov.lv/": {
+"s": "ok"
+},
+"https://www.iub.gov.lv/en": {
+"s": "ok"
+},
+"https://www.iub.gov.lv/lv/node/55": {
+"s": "ok"
+},
+"https://www.japaneselawtranslation.go.jp/en": {
+"s": "unread"
+},
+"https://www.javnenabavke.gov.ba/en": {
+"s": "ok"
+},
+"https://www.javnenabavke.gov.ba/en/": {
+"s": "ok"
+},
+"https://www.jetro.go.jp/en/database/procurement/": {
+"s": "ok"
+},
+"https://www.just.ro/": {
+"s": "unread"
+},
+"https://www.justice.ci/": {
+"s": "ok"
+},
+"https://www.justice.gouv.fr/": {
+"s": "ok"
+},
+"https://www.justice.gouv.ga/": {
+"s": "unread"
+},
+"https://www.justice.gov.lb": {
+"s": "ok"
+},
+"https://www.justice.gov.mr/index.php?lang=fr": {
+"s": "unread"
+},
+"https://www.justice.gov.sk/": {
+"s": "ok"
+},
+"https://www.justice.gov.tn/": {
+"s": "ok"
+},
+"https://www.justice.gov/": {
+"s": "ok"
+},
+"https://www.justice.government.bg/": {
+"s": "unread"
+},
+"https://www.justice.govt.nz/": {
+"s": "ok"
+},
+"https://www.justice.mg/": {
+"s": "unread"
+},
+"https://www.justitsministeriet.dk/": {
+"s": "ok"
+},
+"https://www.justiz.gv.at/": {
+"s": "ok"
+},
+"https://www.kemenkeu.go.id/": {
+"s": "ok"
+},
+"https://www.kik.gov.tr/": {
+"s": "unread"
+},
+"https://www.kozbeszerzes.hu/": {
+"s": "ok"
+},
+"https://www.kozbeszerzes.hu/english/": {
+"s": "unread"
+},
+"https://www.kuvendikosoves.org/": {
+"s": "unread"
+},
+"https://www.labase-lextenso.fr/sites/lextenso/files/lextenso_upload/l_regl._cemac_16_juill._2024.pdf": {
+"h": "171d9625a5f7298b",
+"s": "ok"
+},
+"https://www.lagtinget.ax/": {
+"s": "ok"
+},
+"https://www.landtag.li/": {
+"s": "ok"
+},
+"https://www.legco.gov.hk/en/index.html": {
+"s": "ok"
+},
+"https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000037701019/": {
+"s": "unread"
+},
+"https://www.legislation.gov.uk/ssi/2015/446/contents": {
+"s": "ok"
+},
+"https://www.legislation.gov.uk/ukpga/2023/54/contents": {
+"s": "ok"
+},
+"https://www.legislation.gov.uk/ukpga/2023/54/section/51": {
+"f": [],
+"s": "ok"
+},
+"https://www.legislation.gov.uk/ukpga/2023/54/section/54": {
+"f": [
+"25 days",
+"30 days",
+"35 days"
+],
+"s": "ok"
+},
+"https://www.legislation.gov.uk/uksi/2024/692/contents/made": {
+"s": "ok"
+},
+"https://www.legisver.gob.mx/": {
+"s": "unread"
+},
+"https://www.lincolnmyanmar.com/wp-content/uploads/2019/04/Tender-procedure-Presidents-Office-1-2017_NoCopy.pdf": {
+"h": "7b814f2a6783b34e",
+"s": "ok"
+},
+"https://www.lkpp.go.id/": {
+"s": "unread"
+},
+"https://www.llv.li/": {
+"s": "ok"
+},
+"https://www.logting.fo/": {
+"s": "ok"
+},
+"https://www.lp.gov.lb/": {
+"s": "ok"
+},
+"https://www.lrs.lt/": {
+"s": "unread"
+},
+"https://www.ly.gov.tw/": {
+"s": "ok"
+},
+"https://www.marches-publics.gouv.fr/entreprise": {
+"s": "ok"
+},
+"https://www.marchespublics.gov.ma/": {
+"s": "unread"
+},
+"https://www.marchespublics.gov.ma/pmmp/": {
+"s": "unread"
+},
+"https://www.marchespublics.ne/": {
+"s": "ok"
+},
+"https://www.marchespublics.sn/": {
+"s": "unread"
+},
+"https://www.martinique.gouv.fr": {
+"s": "ok"
+},
+"https://www.mayotte.gouv.fr": {
+"s": "ok"
+},
+"https://www.mef.gob.pa/": {
+"s": "ok"
+},
+"https://www.mef.gob.pe/": {
+"s": "ok"
+},
+"https://www.mef.gov.it/": {
+"s": "ok"
+},
+"https://www.mef.gov.py/": {
+"s": "ok"
+},
+"https://www.mefa.ir/": {
+"s": "ok"
+},
+"https://www.melilla.es": {
+"s": "ok"
+},
+"https://www.mercadopublico.cl/Home": {
+"s": "ok"
+},
+"https://www.meti.go.jp/english/": {
+"s": "ok"
+},
+"https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5": {
+"s": "ok"
+},
+"https://www.mfin.gov.rs/": {
+"s": "ok"
+},
+"https://www.mfp.gob.cu/": {
+"s": "ok"
+},
+"https://www.mfp.gob.cu/inicio/portada.php": {
+"s": "ok"
+},
+"https://www.mfsr.sk/sk/": {
+"s": "unread"
+},
+"https://www.microfinance-ess.gouv.sn/": {
+"s": "unread"
+},
+"https://www.min-financas.pt/": {
+"s": "unread"
+},
+"https://www.minecofin.gov.rw/": {
+"s": "ok"
+},
+"https://www.minfin.bg/en/2": {
+"s": "unread"
+},
+"https://www.minfin.gov.by/be/": {
+"s": "ok"
+},
+"https://www.minfin.ru/ru/": {
+"s": "ok"
+},
+"https://www.mingob.gob.pa/": {
+"s": "ok"
+},
+"https://www.minijust.gov.rw/": {
+"s": "ok"
+},
+"https://www.minjus.gob.cu/": {
+"s": "unread"
+},
+"https://www.minjus.gob.pe/": {
+"s": "unread"
+},
+"https://www.minjust.uz/": {
+"s": "unread"
+},
+"https://www.minjusticia.gov.co": {
+"s": "ok"
+},
+"https://www.minmap.cm/": {
+"s": "ok"
+},
+"https://www.mjp.go.cr": {
+"s": "ok"
+},
+"https://www.mjusticia.gob.es/": {
+"s": "ok"
+},
+"https://www.mmr.cz/cs/Uvod": {
+"s": "ok"
+},
+"https://www.mof.ge/en": {
+"s": "ok"
+},
+"https://www.mof.go.jp/english/": {
+"s": "ok"
+},
+"https://www.mof.gov.ae/en/mservices/corporate/isupplier/pages/advancedprocurement.aspx": {
+"s": "ok"
+},
+"https://www.mof.gov.bs/": {
+"s": "ok"
+},
+"https://www.mof.gov.bz/": {
+"s": "ok"
+},
+"https://www.mof.gov.cn": {
+"s": "ok"
+},
+"https://www.mof.gov.jm/": {
+"s": "ok"
+},
+"https://www.mof.gov.my/": {
+"s": "ok"
+},
+"https://www.mof.gov.om/": {
+"s": "ok"
+},
+"https://www.mof.gov.qa/": {
+"s": "unread"
+},
+"https://www.mof.gov.qa/en/": {
+"s": "unread"
+},
+"https://www.mof.gov.qa/en/Pages/Government-Procurement-Services.aspx": {
+"s": "unread"
+},
+"https://www.mof.gov.sa/en/Pages/default.aspx": {
+"s": "ok"
+},
+"https://www.mof.gov.sg": {
+"s": "ok"
+},
+"https://www.mof.gov.sg/Policies/Government-Procurement": {
+"s": "ok"
+},
+"https://www.mof.gov.sg/policies/government-procurement": {
+"s": "ok"
+},
+"https://www.mof.gov.so": {
+"s": "ok"
+},
+"https://www.mof.gov.tl/": {
+"s": "ok"
+},
+"https://www.mof.gov.tl/category/documents-and-forms/procurement-documents/procurement-law/?lang=en": {
+"s": "ok"
+},
+"https://www.mof.gov.tw/": {
+"s": "ok"
+},
+"https://www.mof.gov.ws/legislation/": {
+"s": "ok"
+},
+"https://www.mof.gov.ws/services/procurement/": {
+"s": "ok"
+},
+"https://www.mofe.gov.bn/": {
+"s": "ok"
+},
+"https://www.mofed.gov.et": {
+"s": "ok"
+},
+"https://www.mofep.gov.gh/": {
+"s": "ok"
+},
+"https://www.mofnp.gov.zm/": {
+"s": "unread"
+},
+"https://www.moj.go.jp/": {
+"s": "ok"
+},
+"https://www.moj.go.kr": {
+"s": "unread"
+},
+"https://www.moj.gov.bh": {
+"s": "ok"
+},
+"https://www.moj.gov.kw": {
+"s": "ok"
+},
+"https://www.moj.gov.sa": {
+"s": "unread"
+},
+"https://www.moj.gov.tw/": {
+"s": "ok"
+},
+"https://www.moj.pna.ps/": {
+"s": "unread"
+},
+"https://www.molaw.gov.pk": {
+"s": "unread"
+},
+"https://www.mop.gov.iq/": {
+"s": "ok"
+},
+"https://www.mppef.gob.ve/": {
+"s": "ok"
+},
+"https://www.mr.gov.il/Pages/HomePage.aspx": {
+"s": "ok"
+},
+"https://www.nationalassembly.sc/": {
+"s": "ok"
+},
+"https://www.ndrc.gov.cn": {
+"s": "ok"
+},
+"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36": {
+"s": "ok"
+},
+"https://www.northernireland.gov.uk": {
+"s": "ok"
+},
+"https://www.npolar.no": {
+"s": "unread"
+},
+"https://www.npta.gov.gy/": {
+"s": "ok"
+},
+"https://www.nrsr.sk": {
+"s": "ok"
+},
+"https://www.oag.gov.bs/": {
+"s": "ok"
+},
+"https://www.ocg.gov.jm/ocg/": {
+"s": "unread"
+},
+"https://www.oecs.org/": {
+"s": "ok"
+},
+"https://www.oeffentlichevergabe.de/ui/en/home": {
+"s": "ok"
+},
+"https://www.oireachtas.ie": {
+"s": "ok"
+},
+"https://www.opaguam.org/sites/default/files/5gcaarticle9.pdf": {
+"s": "unread"
+},
+"https://www.palaugov.pw/bpss": {
+"s": "unread"
+},
+"https://www.palemene.ws": {
+"s": "ok"
+},
+"https://www.panamacompra.gob.pa/Inicio/#/": {
+"s": "ok"
+},
+"https://www.parlament.ba/": {
+"s": "ok"
+},
+"https://www.parlament.ch": {
+"s": "unread"
+},
+"https://www.parlament.gov.rs": {
+"s": "ok"
+},
+"https://www.parlament.gv.at/": {
+"s": "ok"
+},
+"https://www.parlament.hu/": {
+"s": "ok"
+},
+"https://www.parlament.mt/": {
+"s": "unread"
+},
+"https://www.parlamento.aw/": {
+"s": "ok"
+},
+"https://www.parlamento.cv/": {
+"s": "unread"
+},
+"https://www.parlamento.cw/": {
+"s": "ok"
+},
+"https://www.parlamento.gw/": {
+"s": "ok"
+},
+"https://www.parlamento.it/": {
+"s": "ok"
+},
+"https://www.parlamento.mz/": {
+"s": "ok"
+},
+"https://www.parlamento.pt/": {
+"s": "unread"
+},
+"https://www.parlamento.tl/": {
+"s": "ok"
+},
+"https://www.parlement.fr": {
+"s": "ok"
+},
+"https://www.parlement.ma/": {
+"s": "unread"
+},
+"https://www.parliament.bg": {
+"s": "ok"
+},
+"https://www.parliament.bm/": {
+"s": "ok"
+},
+"https://www.parliament.cy/": {
+"s": "ok"
+},
+"https://www.parliament.gh": {
+"s": "ok"
+},
+"https://www.parliament.gi": {
+"s": "ok"
+},
+"https://www.parliament.go.ke/": {
+"s": "ok"
+},
+"https://www.parliament.go.tz/": {
+"s": "ok"
+},
+"https://www.parliament.go.ug/": {
+"s": "unread"
+},
+"https://www.parliament.gov.bd/": {
+"s": "unread"
+},
+"https://www.parliament.gov.bw/": {
+"s": "unread"
+},
+"https://www.parliament.gov.kn/": {
+"s": "ok"
+},
+"https://www.parliament.gov.np/": {
+"s": "unread"
+},
+"https://www.parliament.gov.rw/": {
+"s": "ok"
+},
+"https://www.parliament.gov.sg/": {
+"s": "unread"
+},
+"https://www.parliament.gov.sl/": {
+"s": "unread"
+},
+"https://www.parliament.gov.sz/": {
+"s": "unread"
+},
+"https://www.parliament.gov.za/": {
+"s": "ok"
+},
+"https://www.parliament.gov.zm/": {
+"s": "unread"
+},
+"https://www.parliament.iq/": {
+"s": "unread"
+},
+"https://www.parliament.ms/": {
+"s": "ok"
+},
+"https://www.parliament.na/": {
+"s": "unread"
+},
+"https://www.parliament.nz/": {
+"s": "ok"
+},
+"https://www.parliament.uk/": {
+"s": "unread"
+},
+"https://www.parlzim.gov.zw/": {
+"s": "unread"
+},
+"https://www.pelitabrunei.gov.bn/": {
+"s": "ok"
+},
+"https://www.philgeps.gov.ph/": {
+"s": "ok"
+},
+"https://www.pianoo.nl/en": {
+"s": "ok"
+},
+"https://www.pianoo.nl/en/public-procurement-law-netherlands": {
+"s": "ok"
+},
+"https://www.pianoo.nl/nl": {
+"s": "ok"
+},
+"https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm": {
+"s": "ok"
+},
+"https://www.portugal.gov.pt/pt/ministerios/mj.aspx": {
+"miss": 1,
+"s": "gone"
+},
+"https://www.ppa.gov.et/": {
+"s": "ok"
+},
+"https://www.ppa.gov.lb/": {
+"s": "ok"
+},
+"https://www.ppcc.gov.lr/": {
+"s": "ok"
+},
+"https://www.ppda.go.ug/": {
+"s": "ok"
+},
+"https://www.ppra.co.bw/": {
+"s": "unread"
+},
+"https://www.ppra.go.tz/": {
+"s": "ok"
+},
+"https://www.ppra.org.pk/": {
+"s": "ok"
+},
+"https://www.ppra.org.pk/rules.asp": {
+"miss": 1,
+"s": "gone"
+},
+"https://www.pps.go.kr/eng/index.do": {
+"s": "ok"
+},
+"https://www.pravo.by/document/?guid=3871&p0=H11200419": {
+"s": "ok"
+},
+"https://www.praz.org.zw/": {
+"s": "ok"
+},
+"https://www.prc.cm/fr/actualites/actes/decrets/2918-decret-n-2018-366-du-20-juin-2018-portant-code-des-marches-publics": {
+"s": "ok"
+},
+"https://www.presidence.pf": {
+"s": "ok"
+},
+"https://www.presidence.pf/les-institutions/": {
+"miss": 1,
+"s": "gone"
+},
+"https://www.procure.gov.ky/": {
+"s": "ok"
+},
+"https://www.procure.gov.ky/for-suppliers": {
+"s": "ok"
+},
+"https://www.procure.gov.ky/procurement-legislation-policy-amp-guidance": {
+"s": "ok"
+},
+"https://www.procurement.gd/": {
+"s": "ok"
+},
+"https://www.procurement.govt.nz/": {
+"s": "ok"
+},
+"https://www.procurement.govt.nz/government-procurement-framework/government-procurement-rules/": {
+"s": "ok"
+},
+"https://www.publiccontractsscotland.gov.uk/": {
+"s": "unread"
+},
+"https://www.publicprocurement.be/": {
+"s": "ok"
+},
+"https://www.publicprocurement.be/bda": {
+"s": "ok"
+},
+"https://www.publicprocurement.be/fr": {
+"s": "ok"
+},
+"https://www.publicprocurement.be/fr/documents/loi-du-17-juin-2016": {
+"s": "ok"
+},
+"https://www.regjeringen.no/no/dep/fin/id216/": {
+"s": "unread"
+},
+"https://www.regjeringen.no/se/dep/jd/id463/": {
+"s": "unread"
+},
+"https://www.reunion.gouv.fr": {
+"s": "ok"
+},
+"https://www.riigikogu.ee/": {
+"s": "ok"
+},
+"https://www.riigiteataja.ee/en/eli/525032019011": {
+"s": "ok"
+},
+"https://www.riigiteataja.ee/en/eli/525032019011/consolide": {
+"s": "ok"
+},
+"https://www.riksdagen.se": {
+"s": "ok"
+},
+"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/": {
+"s": "ok"
+},
+"https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295": {
+"s": "ok"
+},
+"https://www.rppa.gov.rw/": {
+"s": "ok"
+},
+"https://www.sabagov.nl": {
+"s": "ok"
+},
+"https://www.sabor.hr": {
+"s": "ok"
+},
+"https://www.saeima.lv/": {
+"s": "ok"
+},
+"https://www.saint-pierre-et-miquelon.gouv.fr": {
+"s": "ok"
+},
+"https://www.sainthelena.gov.sh": {
+"s": "ok"
+},
+"https://www.sangiin.go.jp/eng/index.htm": {
+"s": "ok"
+},
+"https://www.seguridad.gob.sv/": {
+"s": "ok"
+},
+"https://www.sell2wales.gov.wales/": {
+"s": "ok"
+},
+"https://www.sheria.go.tz/": {
+"s": "ok"
+},
+"https://www.shiraa.gov.ps": {
+"s": "unread"
+},
+"https://www.shiraa.gov.ps/": {
+"s": "unread"
+},
+"https://www.shura.gov.sa/": {
+"s": "unread"
+},
+"https://www.shura.qa/": {
+"s": "ok"
+},
+"https://www.sicoes.gob.bo": {
+"s": "ok"
+},
+"https://www.sicoes.gob.bo/": {
+"s": "ok"
+},
+"https://www.sicoes.gob.bo/portal/normativa/decretos.php": {
+"s": "ok"
+},
+"https://www.simap.ch/": {
+"s": "ok"
+},
+"https://www.sintmaartengov.org": {
+"s": "ok"
+},
+"https://www.skupstina.me/": {
+"s": "ok"
+},
+"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2015/343/": {
+"s": "ok"
+},
+"https://www.sobranie.mk/": {
+"s": "unread"
+},
+"https://www.staten-generaal.nl/": {
+"s": "ok"
+},
+"https://www.statiagovernment.com": {
+"s": "unread"
+},
+"https://www.stjornarradid.is/lisalib/getfile.aspx?itemid=ec4a126d-8818-11e7-9419-005056bc4d74": {
+"h": "36ccf05da906dcf1",
+"s": "ok"
+},
+"https://www.sysselmesteren.no": {
+"s": "ok"
+},
+"https://www.tender.gov.mn/": {
+"s": "unread"
+},
+"https://www.tenderboard.gov.bh/": {
+"s": "ok"
+},
+"https://www.tenderboard.gov.bh/Laws.aspx?cms=iQRpheuphYtJ6pyXUGiNqpncubnRdkps": {
+"s": "ok"
+},
+"https://www.tenderned.nl/cms/en/english/tenderned-dutch-governments-online-tendering-system": {
+"s": "ok"
+},
+"https://www.tenders.gov.au/": {
+"s": "unread"
+},
+"https://www.tid.gov.hk/en/aboutus/boards_and_committees/review_body_on_bid_challenges.html": {
+"f": [
+"10 working days"
+],
+"s": "ok"
+},
+"https://www.tm.gov.lv/": {
+"s": "ok"
+},
+"https://www.tokelau.org.nz": {
+"s": "unread"
+},
+"https://www.trade.gov/country-commercial-guides/albania-selling-public-sector": {
+"d": "2019-10-13",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/algeria-selling-public-sector": {
+"d": "2023-01-31",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/angola-selling-public-sector": {
+"d": "2024-02-01",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/argentina-selling-public-sector": {
+"d": "2025-08-01",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/armenia-selling-public-sector": {
+"d": "2025-12-16",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/azerbaijan-selling-public-sector": {
+"d": "2026-01-12",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/bahamas-selling-public-sector": {
+"d": "2026-04-06",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/bahrain-selling-public-sector": {
+"d": "2025-12-01",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/bangladesh-selling-public-sector": {
+"d": "2019-10-13",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/barbados-selling-public-sector": {
+"d": "2021-09-25",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/belize-selling-public-sector": {
+"d": "2024-02-28",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/benin-selling-public-sector": {
+"d": "2023-01-04",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/bolivia-selling-public-sector": {
+"d": "2026-03-25",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/bosnia-and-herzegovina-selling-public-sector": {
+"d": "2026-02-04",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/botswana-selling-public-sector": {
+"d": "2025-12-08",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/brazil-selling-public-sector": {
+"d": "2025-08-21",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/brunei-selling-public-sector": {
+"d": "2024-02-22",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/burkina-faso-selling-public-sector": {
+"d": "2025-11-13",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/burma-selling-public-sector": {
+"d": "2026-03-24",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/cabo-verde-selling-public-sector": {
+"d": "2022-07-31",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/cambodia-selling-public-sector": {
+"d": "2025-11-13",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/cameroon-selling-public-sector": {
+"d": "2026-04-13",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/chad-selling-public-sector": {
+"d": "2020-09-08",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/chile-selling-public-sector": {
+"d": "2025-11-24",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/china-selling-public-sector": {
+"d": "2025-09-25",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/colombia-selling-public-sector": {
+"d": "2026-03-17",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/costa-rica-selling-public-sector": {
+"d": "2026-06-30",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/cote-divoire-selling-public-sector": {
+"d": "2026-05-26",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/democratic-republic-congo-selling-public-sector": {
+"d": "2026-02-20",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/dominican-republic-selling-public-sector": {
+"d": "2026-03-17",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/ecuador-selling-public-sector": {
+"d": "2024-02-08",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/egypt-selling-public-sector": {
+"d": "2025-11-21",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/el-salvador-selling-public-sector": {
+"d": "2026-04-27",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/eswatini-selling-public-sector": {
+"d": "2026-02-09",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/ethiopia-selling-public-sector": {
+"d": "2024-01-22",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/fiji-selling-public-sector": {
+"d": "2026-05-15",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/gabon-selling-public-sector": {
+"d": "2024-03-07",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/gambia-selling-public-sector": {
+"d": "2022-08-30",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/georgia-selling-public-sector": {
+"d": "2025-12-03",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/ghana-selling-public-sector": {
+"d": "2025-08-06",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/guatemala-selling-public-sector": {
+"d": "2026-03-03",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/guinea-selling-public-sector": {
+"d": "2024-05-01",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/guyana-selling-public-sector": {
+"d": "2026-05-13",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/haiti-selling-public-sector": {
+"d": "2024-05-27",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/honduras-selling-public-sector": {
+"d": "2024-01-25",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/indonesia-selling-public-sector": {
+"d": "2025-11-17",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/iraq-selling-public-sector": {
+"d": "2021-11-03",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/israel-selling-public-sector": {
+"d": "2023-10-06",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/jamaica-selling-public-sector": {
+"d": "2026-01-16",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/japan-selling-public-sector": {
+"d": "2025-11-18",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/jordan-selling-public-sector": {
+"d": "2026-02-26",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/kazakhstan-selling-public-sector": {
+"d": "2026-03-10",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/kosovo-selling-public-sector": {
+"d": "2026-02-06",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/kuwait-selling-public-sector": {
+"d": "2026-04-23",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/laos-selling-public-sector": {
+"d": "2026-01-15",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/lebanon-selling-public-sector": {
+"d": "2026-02-23",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/lesotho-selling-public-sector": {
+"d": "2025-08-06",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/madagascar-selling-public-sector": {
+"d": "2024-02-20",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/malawi-selling-public-sector": {
+"d": "2026-06-08",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/maldives-selling-public-sector": {
+"d": "2026-03-04",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/mali-selling-public-sector": {
+"d": "2026-02-17",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/mauritania-selling-public-sector": {
+"d": "2026-02-10",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/mauritius-selling-public-sector": {
+"d": "2026-02-19",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/mexico-selling-public-sector": {
+"d": "2026-02-17",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/moldova-selling-public-sector": {
+"d": "2026-06-04",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/montenegro-selling-public-sector": {
+"d": "2026-01-12",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/morocco-selling-public-sector": {
+"d": "2025-07-31",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/mozambique-selling-public-sector": {
+"d": "2026-04-08",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/namibia-selling-public-sector": {
+"d": "2022-10-03",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/nepal-selling-public-sector": {
+"d": "2026-06-15",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/new-zealand-selling-public-sector": {
+"d": "2025-07-31",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/nicaragua-selling-public-sector": {
+"d": "2025-12-19",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/nigeria-selling-public-sector": {
+"d": "2025-09-05",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/north-macedonia-selling-public-sector": {
+"d": "2026-02-09",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/oman-selling-public-sector": {
+"d": "2025-12-18",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/panama-selling-public-sector": {
+"d": "2026-03-27",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/papua-new-guinea-selling-public-sector": {
+"d": "2024-01-11",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/paraguay-selling-public-sector": {
+"d": "2024-03-05",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/philippines-selling-public-sector": {
+"d": "2026-06-30",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/qatar-selling-public-sector": {
+"d": "2024-07-29",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/republic-congo-selling-public-sector": {
+"d": "2024-06-12",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/rwanda-selling-public-sector": {
+"d": "2026-03-18",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/sao-tome-and-principe-selling-public-sector": {
+"d": "2022-08-11",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/saudi-arabia-selling-public-sector": {
+"d": "2026-05-19",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/senegal-selling-public-sector": {
+"d": "2026-03-30",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/serbia-selling-public-sector": {
+"d": "2025-12-02",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/sierra-leone-selling-public-sector": {
+"d": "2026-01-23",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/singapore-selling-public-sector": {
+"d": "2025-08-22",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/somalia-selling-public-sector": {
+"d": "2024-01-22",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/south-korea-selling-public-sector": {
+"d": "2026-06-29",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/sri-lanka-selling-public-sector": {
+"d": "2026-06-12",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/sudan-selling-public-sector": {
+"d": "2022-07-30",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/suriname-selling-public-sector": {
+"d": "2024-03-19",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/switzerland-selling-public-sector": {
+"d": "2022-08-12",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/taiwan-selling-public-sector": {
+"d": "2025-12-10",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/tajikistan-selling-public-sector": {
+"d": "2026-01-21",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/tanzania-selling-public-sector": {
+"d": "2022-12-14",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/thailand-selling-public-sector": {
+"d": "2026-04-10",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/togo-selling-public-sector": {
+"d": "2026-06-17",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/trinidad-and-tobago-selling-public-sector": {
+"d": "2024-03-26",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/tunisia-selling-public-sector": {
+"d": "2026-02-26",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/turkey-selling-public-sector": {
+"d": "2026-01-29",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/turkmenistan-selling-public-sector": {
+"d": "2026-01-20",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/uganda-selling-public-sector": {
+"d": "2025-12-18",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/ukraine-selling-public-sector": {
+"d": "2026-05-11",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/united-arab-emirates-selling-public-sector": {
+"d": "2025-08-26",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/uruguay-selling-public-sector": {
+"d": "2024-01-04",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/uzbekistan-selling-public-sector": {
+"d": "2025-12-15",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/vietnam-selling-public-sector": {
+"d": "2024-01-30",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/zambia-selling-public-sector": {
+"d": "2026-03-23",
+"s": "ok"
+},
+"https://www.trade.gov/country-commercial-guides/zimbabwe-selling-public-sector": {
+"d": "2026-03-26",
+"s": "ok"
+},
+"https://www.treasury.go.ke/": {
+"s": "ok"
+},
+"https://www.treasury.gov.au/": {
+"s": "ok"
+},
+"https://www.treasury.gov.lk/": {
+"s": "ok"
+},
+"https://www.treasury.gov.lk/web/procurement-guidelines-and-manuals": {
+"s": "ok"
+},
+"https://www.treasury.gov.za/": {
+"s": "ok"
+},
+"https://www.tristandc.com": {
+"s": "ok"
+},
+"https://www.tsc.gob.hn/web/leyes/Reglamento%20de%20la%20Ley%20de%20Contrataci%C3%B3n%20del%20Estado.pdf": {
+"h": "42ce545558c1f690",
+"s": "ok"
+},
+"https://www.tuneps.tn/portail": {
+"s": "unread"
+},
+"https://www.udbud.dk/": {
+"s": "ok"
+},
+"https://www.ufsa.gov.mz/": {
+"s": "ok"
+},
+"https://www.ujn.gov.rs/": {
+"s": "ok"
+},
+"https://www.ujn.gov.rs/en/": {
+"s": "ok"
+},
+"https://www.umucyo.gov.rw/": {
+"miss": 1,
+"s": "name"
+},
+"https://www.un.int/uzbekistan/news/law-republic-uzbekistan-public-procurement": {
+"s": "ok"
+},
+"https://www.upphandlingsmyndigheten.se/en": {
+"s": "ok"
+},
+"https://www.upphandlingsmyndigheten.se/en/": {
+"s": "ok"
+},
+"https://www.uscourts.gov/rules-policies/judiciary-policies/procurement-policies": {
+"s": "ok"
+},
+"https://www.uvo.gov.sk/": {
+"s": "ok"
+},
+"https://www.uvo.gov.sk/en": {
+"s": "ok"
+},
+"https://www.uvo.gov.sk/o-urade/institut-verejneho-obstaravania/-zakon-3432015-z-z-s-mu-do-31122018--5f0.html": {
+"s": "ok"
+},
+"https://www.uzp.gov.pl/": {
+"s": "ok"
+},
+"https://www.vi.gov": {
+"s": "ok"
+},
+"https://www.vpt.lt/": {
+"s": "unread"
+},
+"https://www.wallis-et-futuna.gouv.fr": {
+"s": "ok"
+},
+"https://www.worldbank.org/en/programs/project-procurement/framework": {
+"s": "ok"
+},
+"https://www.wto.org/english/docs_e/legal_e/rev-gpr-94_01_e.htm": {
+"f": [
+"40 days",
+"10 days"
+],
+"s": "ok"
+},
+"https://www.wto.org/english/thewto_e/acc_e/lao_e/WTACCLAO3A1_LEG_24.pdf": {
+"h": "dd61b7f1a96945a1",
+"s": "ok"
+},
+"https://www.wto.org/english/tratop_e/gproc_e/gproc_e.htm": {
+"s": "ok"
+},
+"https://www.xunta.gal": {
+"s": "ok"
+},
+"https://www.zppa.org.zm": {
+"s": "ok"
+},
+"https://www.zppa.org.zm/": {
+"s": "ok"
+},
+"https://www2.aop.bg/": {
+"s": "ok"
+},
+"https://www2.aop.bg/en/": {
+"s": "ok"
+},
+"https://www2.aop.bg/en/home/": {
+"s": "ok"
+},
+"https://www2.aop.bg/wp-content/uploads/2019/08/ppa_26022019.pdf": {
+"h": "102e971c2321d073",
+"s": "ok"
+},
+"https://www2.aop.bg/wp-content/uploads/2020/01/ZOP_31122019.pdf": {
+"h": "f1829a5b110a4a00",
+"s": "ok"
+},
+"https://www2.aop.bg/zakonodatelstvo/nacionalno-zakonodatelstvo/": {
+"s": "ok"
+},
+"https://xarid.uzex.uz/home": {
+"s": "ok"
+},
+"https://zakon.rada.gov.ua/laws/show/922-19": {
+"s": "unread"
+},
+"https://zakupki.gov.kg/popp/": {
+"s": "ok"
+},
+"https://zimtreasury.co.zw/": {
+"s": "ok"
+}
+},
+"open": [
+{
+"u": "http://www.djn.mju.gov.si/resources/files/Predpisi/ZJN-3_ang_prevod.pdf",
+"t": "gone",
+"x": "The link now leads to the start page.",
+"day": "2026-12-29"
+},
+{
+"u": "http://www.na.gov.la/",
+"t": "gone",
+"x": "The page does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "https://bvi.gov.vg/house-of-assembly",
+"t": "gone",
+"x": "The page does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "https://mof.gov.vn/webcenter/portal/btcvn",
+"t": "gone",
+"x": "The link now leads to the start page.",
+"day": "2026-12-29"
+},
+{
+"u": "https://ppmo.gov.np/home",
+"t": "gone",
+"x": "The page does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "https://www.gov.nu/parliament/",
+"t": "gone",
+"x": "The page does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "https://www.portugal.gov.pt/pt/ministerios/mj.aspx",
+"t": "gone",
+"x": "The page does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "https://www.ppra.org.pk/rules.asp",
+"t": "gone",
+"x": "The link now leads to the start page.",
+"day": "2026-12-29"
+},
+{
+"u": "https://www.presidence.pf/les-institutions/",
+"t": "gone",
+"x": "The link now leads to the start page.",
+"day": "2026-12-29"
+}
+],
+"quiet": []
+}
