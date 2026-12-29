@@ -32,8 +32,10 @@ jobs:
         run: |
           n=$(gh issue list --state open --search "in:title $TITLE" --json number --jq '.[0].number // empty')
           if [ -s guide-report.md ]; then
-            if [ -z "$n" ]; then gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file guide-report.md || gh issue create --title "$TITLE" --body-file guide-report.md
+            if [ -z "$n" ]; then gh issue create --title "$TITLE" --body-file guide-report.md && sleep 5 && n=$(gh issue list --state open --search "in:title $TITLE" --json number --jq '.[0].number // empty')
             else gh issue edit "$n" --body-file guide-report.md; fi
+            # The assigned person gets an email. This is the account that saved this workflow last.
+            if [ -n "$n" ]; then gh issue edit "$n" --add-assignee "$GITHUB_ACTOR" || echo "::warning::Nobody could be assigned"; fi
           elif [ -n "$n" ]; then gh issue close "$n" --comment "All sources are in order again."; fi
       - name: Save
         run: |
