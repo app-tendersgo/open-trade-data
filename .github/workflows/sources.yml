@@ -1,6 +1,6 @@
 name: Guide sources
 # Once a week: opens every official source of the bidding guides on www.tendersgo.com and reports what changed.
-# The Wednesday run does nothing when the Monday run was successful. No guide is changed automatically.
+# The run on Wednesday does nothing when the Monday run was successful. No guide is changed automatically.
 on:
   schedule:
     - cron: '27 4 * * 1'
