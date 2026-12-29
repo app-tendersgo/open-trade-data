@@ -44,7 +44,7 @@
 "s": "ok"
 },
 "http://naurugov.nr/parliament-of-nauru.aspx": {
-"miss": 1,
+"miss": 2,
 "s": "name"
 },
 "http://pgr.gob.do/": {
@@ -99,7 +99,7 @@
 "s": "ok"
 },
 "http://www.djn.mju.gov.si/resources/files/Predpisi/ZJN-3_ang_prevod.pdf": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "http://www.dz-rs.si/": {
@@ -289,11 +289,11 @@
 "s": "unread"
 },
 "http://www.na.gov.la/": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "http://www.npa.gov.af/en/home": {
-"miss": 1,
+"miss": 2,
 "s": "name"
 },
 "http://www.npc.gov.cn/wxzl/gongbao/2000-12/05/content_5004749.htm": {
@@ -309,7 +309,7 @@
 "s": "ok"
 },
 "http://www.parlamento.st": {
-"miss": 1,
+"miss": 2,
 "s": "name"
 },
 "http://www.parlamentocubano.gob.cu/": {
@@ -379,7 +379,7 @@
 "s": "unread"
 },
 "http://www.ujn.gov.me/": {
-"miss": 1,
+"miss": 2,
 "s": "name"
 },
 "http://yemenparliament.gov.ye/": {
@@ -437,7 +437,7 @@
 "s": "ok"
 },
 "https://bvi.gov.vg/house-of-assembly": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/73-2019.pdf": {
@@ -450,7 +450,7 @@
 "s": "ok"
 },
 "https://canadabuys.canada.ca/en/tender-opportunities": {
-"s": "unread"
+"s": "ok"
 },
 "https://capt.gov.kw/en/": {
 "s": "unread"
@@ -499,11 +499,11 @@
 "s": "ok"
 },
 "https://cptu.gov.bd": {
-"miss": 1,
+"miss": 2,
 "s": "name"
 },
 "https://csc.gov.ly/en/portfolio/ministry-of-justice/": {
-"s": "ok"
+"s": "unread"
 },
 "https://ctb.gov.vu/": {
 "s": "ok"
@@ -592,10 +592,10 @@
 "s": "unread"
 },
 "https://etendering.tenderboard.gov.om/": {
-"s": "unread"
+"s": "ok"
 },
 "https://etendering.tenderboard.gov.om/product/publicDash": {
-"s": "unread"
+"s": "ok"
 },
 "https://etenders.gov.eg/": {
 "s": "unread"
@@ -831,7 +831,7 @@
 "s": "ok"
 },
 "https://mineconomy.gov.uz/": {
-"miss": 1,
+"miss": 2,
 "s": "name"
 },
 "https://minfin.am": {
@@ -859,7 +859,7 @@
 "s": "ok"
 },
 "https://mof.gov.ae/en/public-finance/government-procurement/": {
-"s": "ok"
+"s": "unread"
 },
 "https://mof.gov.ae/en/public-finance/government-procurement/digital-procurement-platform/": {
 "s": "ok"
@@ -890,7 +890,7 @@
 "s": "ok"
 },
 "https://mof.gov.vn/webcenter/portal/btcvn": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "https://mofea.gov.gm": {
@@ -1056,7 +1056,7 @@
 "s": "ok"
 },
 "https://ppmo.gov.np/home": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "https://ppo.govmu.org": {
@@ -1093,7 +1093,7 @@
 "s": "ok"
 },
 "https://procurement.gov.gi/": {
-"s": "ok"
+"s": "unread"
 },
 "https://prod2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml": {
 "s": "unread"
@@ -1715,7 +1715,7 @@
 "s": "ok"
 },
 "https://www.gov.nu/parliament/": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "https://www.gov.pl/web/finanse": {
@@ -2217,7 +2217,7 @@
 "s": "unread"
 },
 "https://www.npta.gov.gy/": {
-"s": "ok"
+"s": "unread"
 },
 "https://www.nrsr.sk": {
 "s": "ok"
@@ -2310,7 +2310,7 @@
 "s": "ok"
 },
 "https://www.parliament.gi": {
-"s": "ok"
+"s": "unread"
 },
 "https://www.parliament.go.ke/": {
 "s": "ok"
@@ -2388,11 +2388,11 @@
 "s": "ok"
 },
 "https://www.portugal.gov.pt/pt/ministerios/mj.aspx": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "https://www.ppa.gov.et/": {
-"s": "ok"
+"s": "unread"
 },
 "https://www.ppa.gov.lb/": {
 "s": "ok"
@@ -2413,7 +2413,7 @@
 "s": "ok"
 },
 "https://www.ppra.org.pk/rules.asp": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "https://www.pps.go.kr/eng/index.do": {
@@ -2432,7 +2432,7 @@
 "s": "ok"
 },
 "https://www.presidence.pf/les-institutions/": {
-"miss": 1,
+"miss": 2,
 "s": "gone"
 },
 "https://www.procure.gov.ky/": {
@@ -3083,8 +3083,7 @@
 "s": "ok"
 },
 "https://www.umucyo.gov.rw/": {
-"miss": 1,
-"s": "name"
+"s": "ok"
 },
 "https://www.un.int/uzbekistan/news/law-republic-uzbekistan-public-procurement": {
 "s": "ok"
@@ -3102,7 +3101,7 @@
 "s": "ok"
 },
 "https://www.uvo.gov.sk/en": {
-"s": "ok"
+"s": "unread"
 },
 "https://www.uvo.gov.sk/o-urade/institut-verejneho-obstaravania/-zakon-3432015-z-z-s-mu-do-31122018--5f0.html": {
 "s": "ok"
@@ -3149,7 +3148,7 @@
 "s": "ok"
 },
 "https://www2.aop.bg/en/": {
-"s": "ok"
+"s": "unread"
 },
 "https://www2.aop.bg/en/home/": {
 "s": "ok"
@@ -3160,7 +3159,7 @@
 },
 "https://www2.aop.bg/wp-content/uploads/2020/01/ZOP_31122019.pdf": {
 "h": "f1829a5b110a4a00",
-"s": "ok"
+"s": "unread"
 },
 "https://www2.aop.bg/zakonodatelstvo/nacionalno-zakonodatelstvo/": {
 "s": "ok"
@@ -3180,6 +3179,12 @@
 },
 "open": [
 {
+"u": "http://naurugov.nr/parliament-of-nauru.aspx",
+"t": "gone",
+"x": "The website does not exist any more.",
+"day": "2026-12-29"
+},
+{
 "u": "http://www.djn.mju.gov.si/resources/files/Predpisi/ZJN-3_ang_prevod.pdf",
 "t": "gone",
 "x": "The link now leads to the start page.",
@@ -3192,9 +3197,39 @@
 "day": "2026-12-29"
 },
 {
+"u": "http://www.npa.gov.af/en/home",
+"t": "gone",
+"x": "The website does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "http://www.parlamento.st",
+"t": "gone",
+"x": "The website does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "http://www.ujn.gov.me/",
+"t": "gone",
+"x": "The website does not exist any more.",
+"day": "2026-12-29"
+},
+{
 "u": "https://bvi.gov.vg/house-of-assembly",
 "t": "gone",
 "x": "The page does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "https://cptu.gov.bd",
+"t": "gone",
+"x": "The website does not exist any more.",
+"day": "2026-12-29"
+},
+{
+"u": "https://mineconomy.gov.uz/",
+"t": "gone",
+"x": "The website does not exist any more.",
 "day": "2026-12-29"
 },
 {
