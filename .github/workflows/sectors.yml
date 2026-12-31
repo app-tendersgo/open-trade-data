@@ -1,18 +1,43 @@
 name: Sector data
+# Public buying by sector and country: TED, World Bank, USAspending.gov and Eurostat, once a day.
 on:
+  schedule:
+    - cron: '53 0 * * *'
   workflow_dispatch: {}
-  push: {branches: [main], paths: [scripts/sectors_probe.py]}
-permissions: {contents: write}
+  push: {branches: [main], paths: [scripts/sectors.py, scripts/sector-map.json]}
+permissions: {contents: write, issues: write}
 concurrency: sectors
 jobs:
-  probe:
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
-      - run: python3 -u scripts/sectors_probe.py
-      - run: |
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: python -u scripts/sectors.py quick
+      - name: Save the first part
+        run: |
           git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
-          git add sector-probe.txt; git commit -m "Look at the sources of the sector pages"
-          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1
+          for f in sectors/*.json; do python -m json.tool "$f" > /dev/null; done
+          git add sectors; git diff --cached --quiet && exit 0
+          git commit -q -m "Sector data of $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 10; done; exit 1
+      - run: python -u scripts/sectors.py ted
+      - name: Save the second part
+        if: always()
+        run: |
+          git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
+          for f in sectors/*.json; do python -m json.tool "$f" > /dev/null; done
+          git add sectors; git diff --cached --quiet && exit 0
+          git commit -q -m "Sector data of $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 10; done; exit 1
+      - name: Open or close the issue about late sources
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          n=$(gh issue list --state open --search "in:title Late sector sources" --json number --jq '.[0].number // empty')
+          if [ -s late-sectors.txt ]; then
+            if [ -z "$n" ]; then gh issue create --title "Late sector sources" --body-file late-sectors.txt; else gh issue edit "$n" --body-file late-sectors.txt; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "All sources answer again."; fi

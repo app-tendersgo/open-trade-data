@@ -1,0 +1,2075 @@
+{
+"sectors": {
+"1": {
+"cpv": [
+"24"
+],
+"psc": [
+"68"
+],
+"hs": [
+"28",
+"29",
+"38",
+"3105"
+],
+"re": "chemical|reagent|chlorine|alumin(i)?um sul|coagulant|fertili[sz]er|produits chimiques|productos qu[ií]micos|disinfectant",
+"wdi": [
+"NV.IND.MANF.CD",
+"AG.CON.FERT.ZS",
+"SH.H2O.BASW.ZS"
+]
+},
+"2": {
+"cpv": [
+"4511",
+"4522",
+"4523",
+"4524"
+],
+"psc": [
+"Y1K",
+"Y1P",
+"Z1K",
+"Z2K",
+"Z2P",
+"S2"
+],
+"hs": [
+"8429",
+"8430",
+"87",
+"7308"
+],
+"re": "civil works?|earthwork|drainage|retaining wall|canal|embankment|culvert|obras civiles|g[ée]nie civil|irrigation",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.GROW",
+"SP.POP.TOTL"
+]
+},
+"3": {
+"cpv": [
+"45231",
+"4416",
+"766",
+"44163"
+],
+"psc": [
+"47",
+"Y1N",
+"Y1PZ"
+],
+"hs": [
+"7304",
+"7305",
+"7306",
+"3917",
+"8481"
+],
+"re": "pipeline|pipe ?laying|water main|transmission main|gas line|tuber[ií]a|conduite|canalisation",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SH.H2O.BASW.ZS",
+"EG.USE.COMM.FO.ZS"
+]
+},
+"4": {
+"cpv": [
+"85",
+"336",
+"331"
+],
+"psc": [
+"Q"
+],
+"hs": [
+"30",
+"9018",
+"9402"
+],
+"re": "health|hospital|medic|clinic|vaccin|sant[ée]|salud|sa[uú]de|ambulance|immuni[sz]ation",
+"wdi": [
+"SH.XPD.CHEX.GD.ZS",
+"SH.MED.BEDS.ZS",
+"SH.MED.PHYS.ZS",
+"SP.POP.65UP.TO.ZS",
+"SH.DYN.MORT"
+]
+},
+"5": {
+"cpv": [
+"4521",
+"453",
+"454",
+"4526"
+],
+"psc": [
+"Y1A",
+"Y1C",
+"Y1D",
+"Y1E",
+"Y1F",
+"Y1J",
+"Z1A",
+"Z1C",
+"Z1D",
+"Z1E",
+"Z1F",
+"Z1J",
+"Z2A",
+"Z2C",
+"Z2D",
+"Z2E",
+"Z2F",
+"Z2J"
+],
+"hs": [
+"68",
+"69",
+"7308",
+"7610",
+"9406"
+],
+"re": "building|office block|classroom|refurbish|renovation|b[aâ]timent|edificio|edif[ií]cio|housing|dormitor",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.GROW",
+"SP.POP.TOTL"
+]
+},
+"6": {
+"cpv": [
+"905",
+"906",
+"907"
+],
+"psc": [
+"F",
+"S205",
+"S222"
+],
+"hs": [
+"8417",
+"8421",
+"8704",
+"3915"
+],
+"re": "waste|recycl|landfill|pollution|garbage|dump ?site|d[ée]chets|residuos|res[ií]duos|sanitary cell|hazardous",
+"wdi": [
+"EN.ATM.PM25.MC.M3",
+"SP.URB.GROW",
+"SP.POP.TOTL"
+]
+},
+"7": {
+"cpv": [
+"391"
+],
+"psc": [
+"71"
+],
+"hs": [
+"9401",
+"9403",
+"9402"
+],
+"re": "furniture|desks|chairs|mobilier|mobiliario|mobili[aá]rio|shelving|cabinets",
+"wdi": [
+"SP.POP.TOTL",
+"SE.PRM.ENRL",
+"NV.SRV.TOTL.CD"
+]
+},
+"8": {
+"cpv": [
+"341",
+"343",
+"501"
+],
+"psc": [
+"23",
+"25",
+"26",
+"J023",
+"W023"
+],
+"hs": [
+"87",
+"4011"
+],
+"re": "vehicle|pick-?up|minibus|motorcycle|spare parts|tyres|v[ée]hicule|veh[ií]culo|ve[ií]culo|ambulances|truck",
+"wdi": [
+"NV.IND.MANF.CD",
+"SP.POP.TOTL",
+"NE.IMP.GNFS.CD"
+]
+},
+"9": {
+"cpv": [
+"0911",
+"0912",
+"0913",
+"0921"
+],
+"psc": [
+"91",
+"96"
+],
+"hs": [
+"2701",
+"2710",
+"2711"
+],
+"re": "diesel|fuel|\\bgas\\b|\\bcoal\\b|petrol|carburant|combustible",
+"wdi": [
+"EG.USE.COMM.FO.ZS",
+"NY.GDP.PETR.RT.ZS",
+"EG.IMP.CONS.ZS"
+]
+},
+"10": {
+"cpv": [
+"30192",
+"39",
+"445",
+"1814"
+],
+"psc": [
+"75",
+"73",
+"79",
+"51",
+"53",
+"72"
+],
+"hs": [
+"94",
+"48",
+"82",
+"63"
+],
+"re": "supply of|supply and delivery|provision of|suministro|fourniture|fornecimento|stationery|goods for|kits",
+"wdi": [
+"SP.POP.TOTL",
+"NE.IMP.GNFS.CD",
+"NV.SRV.TOTL.CD"
+]
+},
+"11": {
+"cpv": [
+"0933"
+],
+"psc": [
+"6117"
+],
+"hs": [
+"854143",
+"8507",
+"850440"
+],
+"re": "solar|photovoltaic|mini-?grid|off-?grid|panneaux solaires",
+"wdi": [
+"EG.ELC.RNEW.ZS",
+"EG.ELC.ACCS.ZS",
+"EG.USE.ELEC.KH.PC"
+]
+},
+"12": {
+"cpv": [
+"4433",
+"44163",
+"146"
+],
+"psc": [
+"95"
+],
+"hs": [
+"7219",
+"7210",
+"7306",
+"7307"
+],
+"re": "stainless|gal[v]ani[sz]ed|steel pipes?|steel tank|steel sheet",
+"wdi": [
+"NV.IND.MANF.CD",
+"NV.IND.TOTL.ZS",
+"NE.GDI.FTOT.CD"
+]
+},
+"13": {
+"cpv": [
+"0933",
+"0934",
+"31121",
+"4211"
+],
+"psc": [
+"6117",
+"S1",
+"6116"
+],
+"hs": [
+"850231",
+"854143",
+"8410",
+"8406"
+],
+"re": "renewable|solar|wind (farm|power|turbine)|hydropower|hydroelectric|biogas|biomass|geothermal|[ée]olien",
+"wdi": [
+"EG.ELC.RNEW.ZS",
+"EG.ELC.ACCS.ZS",
+"EG.USE.ELEC.KH.PC"
+]
+},
+"14": {
+"cpv": [
+"429",
+"3882",
+"3512510",
+"38421"
+],
+"psc": [
+"66",
+"58",
+"59"
+],
+"hs": [
+"8537",
+"9032",
+"9026",
+"8428"
+],
+"re": "automation|scada|control system|instrumentation|telemetry|\\bplc\\b|monitoring and control",
+"wdi": [
+"NV.IND.MANF.CD",
+"NV.IND.TOTL.ZS",
+"GB.XPD.RSDV.GD.ZS"
+]
+},
+"15": {
+"cpv": [
+"796",
+"7941400"
+],
+"psc": [
+"R4",
+"R497",
+"R431"
+],
+"hs": [],
+"re": "recruitment|human resource|staffing|payroll|personnel|recursos humanos|ressources humaines|job evaluation",
+"wdi": [
+"SL.TLF.TOTL.IN",
+"NV.SRV.TOTL.CD",
+"SP.POP.TOTL"
+]
+},
+"16": {
+"cpv": [
+"797"
+],
+"psc": [
+"S206",
+"S211",
+"R430"
+],
+"hs": [
+"8531",
+"852589"
+],
+"re": "security service|guard(ing)? service|security guard|surveillance|vigilancia|gardiennage|\\bcctv\\b",
+"wdi": [
+"SP.POP.TOTL",
+"SP.URB.GROW",
+"NV.SRV.TOTL.CD"
+]
+},
+"17": {
+"cpv": [
+"315",
+"349285",
+"3499"
+],
+"psc": [
+"62"
+],
+"hs": [
+"9405",
+"8539"
+],
+"re": "lighting|street ?light|luminaire|\\bled\\b|[ée]clairage|alumbrado|ilumina[cç]|floodlight",
+"wdi": [
+"EG.ELC.ACCS.ZS",
+"SP.URB.GROW",
+"EG.USE.ELEC.KH.PC"
+]
+},
+"18": {
+"cpv": [
+"14",
+"431",
+"7135"
+],
+"psc": [
+"38",
+"Y1L",
+"56"
+],
+"hs": [
+"25",
+"26",
+"8474",
+"8430"
+],
+"re": "mining|mineral|quarry|geolog|drilling|miner[ií]a|minier|crusher",
+"wdi": [
+"NY.GDP.MINR.RT.ZS",
+"NY.GDP.TOTL.RT.ZS",
+"NV.IND.TOTL.ZS"
+]
+},
+"19": {
+"cpv": [
+"712",
+"714"
+],
+"psc": [
+"C1",
+"C2"
+],
+"hs": [
+"4906",
+"9017"
+],
+"re": "architect|building design|design of (the )?(building|school|hospital|office)|master ?plan|landscape|urban design|dise[nñ]o arquitect",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.GROW",
+"NV.SRV.TOTL.CD"
+]
+},
+"20": {
+"cpv": [
+"45221",
+"71631"
+],
+"psc": [
+"Y1LB",
+"Z2LB",
+"Z1LB",
+"54"
+],
+"hs": [
+"7308",
+"8905",
+"4016"
+],
+"re": "bridge|tunnel|viaduct|\\bponts?\\b|puentes?|overpass|flyover|footbridge",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"NY.GDP.MKTP.CD",
+"SP.POP.TOTL"
+]
+},
+"21": {
+"cpv": [
+"45235",
+"3496",
+"6373"
+],
+"psc": [
+"Y1B",
+"Z1B",
+"Z2B",
+"17"
+],
+"hs": [
+"8803",
+"8805",
+"8426",
+"8530"
+],
+"re": "airport|runway|aerodrome|a[ée]roport|aeropuerto|aeroporto|airside|air ?strip|airfield",
+"wdi": [
+"IS.AIR.PSGR",
+"ST.INT.ARVL",
+"LP.LPI.INFR.XQ"
+]
+},
+"22": {
+"cpv": [
+"713",
+"715",
+"716"
+],
+"psc": [
+"C",
+"R425"
+],
+"hs": [
+"9015",
+"9031",
+"4906"
+],
+"re": "engineering|construction supervision|supervision of|feasibility study|geotechnical|supervisi[oó]n|topograph|detailed design|technical audit",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"GB.XPD.RSDV.GD.ZS",
+"NV.SRV.TOTL.CD"
+]
+},
+"23": {
+"cpv": [
+"66",
+"792"
+],
+"psc": [
+"R7",
+"R703",
+"R704"
+],
+"hs": [
+"847290",
+"4907"
+],
+"re": "financial audit|external audit|insurance|banking|actuar|payment service|auditor[ií]a|audit externe|microfinance|financial service|\\bbanks?\\b",
+"wdi": [
+"FS.AST.PRVT.GD.ZS",
+"NV.SRV.TOTL.CD",
+"NY.GDP.MKTP.CD"
+]
+},
+"24": {
+"cpv": [
+"09",
+"653",
+"713142",
+"713143"
+],
+"psc": [
+"S1",
+"61",
+"91",
+"N061"
+],
+"hs": [
+"27",
+"8501",
+"8504",
+"8502"
+],
+"re": "energy|electric|power (supply|line|plant|station)|energ[ií]a|[ée]nergie|substation|heating",
+"wdi": [
+"EG.USE.ELEC.KH.PC",
+"EG.ELC.ACCS.ZS",
+"EG.ELC.RNEW.ZS",
+"EG.IMP.CONS.ZS"
+]
+},
+"25": {
+"cpv": [
+"559",
+"42933",
+"5551"
+],
+"psc": [
+"89",
+"S203",
+"G004"
+],
+"hs": [
+"21",
+"22",
+"9403",
+"8476"
+],
+"re": "retail|market (stall|building|hall)|commercial cent|kiosk|shops?\\b|mercado|canteen|cafeteria|vending",
+"wdi": [
+"NV.SRV.TOTL.CD",
+"ST.INT.ARVL",
+"SP.POP.TOTL"
+]
+},
+"26": {
+"cpv": [
+"641"
+],
+"psc": [
+"R604",
+"V112",
+"V119"
+],
+"hs": [
+"4817",
+"8472",
+"4907"
+],
+"re": "courier|postal|post office|mail service|parcel|express delivery|messenger",
+"wdi": [
+"NV.SRV.TOTL.CD",
+"SP.POP.TOTL",
+"IT.NET.USER.ZS"
+]
+},
+"27": {
+"cpv": [
+"45233",
+"4522111"
+],
+"psc": [
+"Y1LB",
+"Z2LB",
+"Z1LB"
+],
+"hs": [
+"2713",
+"8429",
+"7308",
+"8705"
+],
+"re": "road|highway|bridge|pavement|route|carretera|rodovia|asphalt|motorway|pont\\b",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.TOTL.IN.ZS",
+"SP.POP.TOTL"
+]
+},
+"28": {
+"cpv": [
+"0912",
+"0913",
+"763",
+"764"
+],
+"psc": [
+"91",
+"AR"
+],
+"hs": [
+"2709",
+"2710",
+"2711",
+"8430"
+],
+"re": "oil and gas|petroleum|\\bgas\\b|refinery|hydrocarbon|p[ée]trol|petr[oó]leo|\\blpg\\b|gasoduct",
+"wdi": [
+"NY.GDP.PETR.RT.ZS",
+"NY.GDP.TOTL.RT.ZS",
+"EG.USE.COMM.FO.ZS"
+]
+},
+"29": {
+"cpv": [
+"4522",
+"4523",
+"7154"
+],
+"psc": [
+"Y1",
+"Z2"
+],
+"hs": [
+"7308",
+"8429",
+"87",
+"8504"
+],
+"re": "infrastructure|rehabilitation of|road|water supply|sewer|public works|infraestructura|travaux",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"NY.GDP.MKTP.CD",
+"SP.URB.GROW"
+]
+},
+"30": {
+"cpv": [
+"32",
+"642",
+"724"
+],
+"psc": [
+"58",
+"S1",
+"D304",
+"DG"
+],
+"hs": [
+"8517",
+"8544",
+"8525"
+],
+"re": "telecom|fib(er|re) optic|broadband|internet (service|connect)|mobile network|\\bvsat\\b|radio (communication|equipment)|bandwidth|connectivity",
+"wdi": [
+"IT.CEL.SETS.P2",
+"IT.NET.BBND.P2",
+"IT.NET.USER.ZS"
+]
+},
+"31": {
+"cpv": [
+"92",
+"7934",
+"7995"
+],
+"psc": [
+"T",
+"R701",
+"78"
+],
+"hs": [
+"8525",
+"8528",
+"9405",
+"3706"
+],
+"re": "media|advertis|video|film|broadcast|cultur|museum|theat(re|er)|campaign|publicity|radio programme|exhibition",
+"wdi": [
+"ST.INT.ARVL",
+"IT.NET.USER.ZS",
+"NV.SRV.TOTL.CD"
+]
+},
+"32": {
+"cpv": [
+"4525212",
+"4523240",
+"45231300",
+"651",
+"90400",
+"4212",
+"905"
+],
+"psc": [
+"46",
+"Y1N",
+"Y1K",
+"S114",
+"S1"
+],
+"hs": [
+"8413",
+"8421",
+"3917",
+"90262"
+],
+"re": "water|sanitation|sewer|wastewater|borehole|latrine|assainissement|\\beau\\b|\\bagua\\b|[aá]gua|saneamiento|pump(ing)? station",
+"wdi": [
+"SH.H2O.BASW.ZS",
+"SH.STA.BASS.ZS",
+"SP.URB.GROW",
+"SP.POP.TOTL"
+]
+},
+"33": {
+"cpv": [
+"791"
+],
+"psc": [
+"R418",
+"R424"
+],
+"hs": [
+"4907",
+"4901"
+],
+"re": "legal|law firm|lawyer|juridi|jur[ií]dic|arbitration|legislat|regulatory framework",
+"wdi": [
+"NY.GDP.MKTP.CD",
+"NV.SRV.TOTL.CD",
+"SP.POP.TOTL"
+]
+},
+"34": {
+"cpv": [
+"60",
+"63"
+],
+"psc": [
+"V",
+"W023",
+"R706"
+],
+"hs": [
+"87",
+"8609",
+"8606"
+],
+"re": "transport|logistic|freight|warehous|\\bbus(es)?\\b|port\\b|shipping|trade corridor|traffic",
+"wdi": [
+"IS.AIR.PSGR",
+"IS.SHP.GOOD.TU",
+"LP.LPI.INFR.XQ",
+"SP.POP.TOTL"
+]
+},
+"35": {
+"cpv": [
+"9072",
+"9071",
+"772"
+],
+"psc": [
+"F",
+"B5"
+],
+"hs": [
+"0602",
+"3101",
+"9027"
+],
+"re": "environment|forest|biodiversity|climate|watershed|erosion|reforest|ecosystem|ambiental|flood|conservation",
+"wdi": [
+"AG.LND.FRST.ZS",
+"EN.ATM.PM25.MC.M3",
+"AG.LND.AGRI.ZS"
+]
+},
+"36": {
+"cpv": [
+"22",
+"798"
+],
+"psc": [
+"76",
+"T0",
+"36"
+],
+"hs": [
+"4901",
+"4811",
+"8443"
+],
+"re": "printing|printed|textbook|publish|ballot|impresi[oó]n|impression|books?\\b|brochure",
+"wdi": [
+"SE.PRM.ENRL",
+"SP.POP.TOTL",
+"SE.XPD.TOTL.GD.ZS"
+]
+},
+"37": {
+"cpv": [
+"909",
+"98",
+"555",
+"7999"
+],
+"psc": [
+"S2",
+"S20"
+],
+"hs": [
+"3402",
+"8450",
+"9603"
+],
+"re": "cleaning|janitor|catering|laundry|facility management|limpieza|nettoyage|maintenance service|gardening|fumigation",
+"wdi": [
+"NV.SRV.TOTL.CD",
+"SP.POP.TOTL",
+"SL.TLF.TOTL.IN"
+]
+},
+"38": {
+"cpv": [
+"452331",
+"452332"
+],
+"psc": [
+"Y1LB",
+"Z2LB",
+"Z1LB"
+],
+"hs": [
+"2713",
+"6801",
+"2517",
+"8429"
+],
+"re": "rural road|feeder road|resurfac|road (rehab|maint|improv|works|constr|section)|gravel|asphalt|street|camino|piste|carretera",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.TOTL.IN.ZS",
+"SP.POP.TOTL"
+]
+},
+"39": {
+"cpv": [
+"793",
+"794",
+"795",
+"7995"
+],
+"psc": [
+"R7",
+"R4"
+],
+"hs": [
+"4820",
+"8472"
+],
+"re": "management|administrative|strategy|coordination|organi[sz]ation of|event|secretariat|gesti[oó]n|communication service|call cent",
+"wdi": [
+"NV.SRV.TOTL.CD",
+"SL.TLF.TOTL.IN",
+"NY.GDP.MKTP.CD"
+]
+},
+"40": {
+"cpv": [
+"635",
+"551",
+"552"
+],
+"psc": [
+"V2",
+"X1A"
+],
+"hs": [
+"9401",
+"6302"
+],
+"re": "travel|touris|hotel|accommodation|air ticket|conference (venue|facilit)|workshop venue|turismo|vuelos",
+"wdi": [
+"ST.INT.ARVL",
+"IS.AIR.PSGR",
+"NV.SRV.TOTL.CD"
+]
+},
+"41": {
+"cpv": [
+"441112",
+"44114",
+"4411180",
+"9065"
+],
+"psc": [
+"F108",
+"56"
+],
+"hs": [
+"2523",
+"6810",
+"6811"
+],
+"re": "cement|asbestos|concrete|fib(re|er) cement|b[ée]ton|concreto|hormig[oó]n|amiante",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.GROW",
+"NV.IND.TOTL.ZS"
+]
+},
+"42": {
+"cpv": [
+"346",
+"349",
+"45234",
+"6021"
+],
+"psc": [
+"22",
+"Y1LC",
+"Z2LC"
+],
+"hs": [
+"86",
+"7302",
+"8530"
+],
+"re": "rail|railway|locomotive|\\bmetro\\b|tram|ferroviar|ferrocarril|rolling stock|sleepers",
+"wdi": [
+"IS.RRS.TOTL.KM",
+"SP.URB.TOTL.IN.ZS",
+"NE.GDI.FTOT.CD"
+]
+},
+"43": {
+"cpv": [
+"72",
+"48"
+],
+"psc": [
+"D3",
+"DA",
+"DB",
+"DC",
+"DD",
+"DE",
+"DF",
+"DG",
+"DH",
+"DJ",
+"7A",
+"R408"
+],
+"hs": [
+"8471",
+"8517",
+"8523"
+],
+"re": "software|information (system|technology)|\\bict\\b|\\bit (equipment|system|support|infra)|\\bmis\\b|data cent|digital|licen[cs]e|logiciel|cyber|website|database|cloud",
+"wdi": [
+"IT.NET.USER.ZS",
+"IT.NET.BBND.P2",
+"BX.GSR.CCIS.CD",
+"TM.VAL.ICTG.ZS.UN"
+]
+},
+"44": {
+"cpv": [
+"3016",
+"42961100",
+"35125",
+"3512"
+],
+"psc": [
+"6350",
+"63"
+],
+"hs": [
+"852352",
+"8543",
+"8531"
+],
+"re": "smart ?card|access control|biometric|\\bid cards?|identification|passport|civil registr|rfid|identity",
+"wdi": [
+"IT.NET.USER.ZS",
+"IT.CEL.SETS.P2",
+"SP.POP.TOTL"
+]
+},
+"45": {
+"cpv": [
+"195",
+"1964",
+"3435",
+"44163"
+],
+"psc": [
+"93",
+"26"
+],
+"hs": [
+"39",
+"40"
+],
+"re": "plastic|rubber|\\bpvc\\b|\\bhdpe\\b|polyethylene|tyres|geomembrane|gaskets?",
+"wdi": [
+"NV.IND.MANF.CD",
+"NV.IND.TOTL.ZS",
+"NE.IMP.GNFS.CD"
+]
+},
+"46": {
+"cpv": [
+"147",
+"4433"
+],
+"psc": [
+"95",
+"96"
+],
+"hs": [
+"74",
+"76",
+"79",
+"7801"
+],
+"re": "copper|alumin(i)?um|\\bzinc\\b|metal|brass|scrap|conductor",
+"wdi": [
+"NV.IND.MANF.CD",
+"NY.GDP.MINR.RT.ZS",
+"NV.IND.TOTL.ZS"
+]
+},
+"47": {
+"cpv": [
+"80",
+"3916"
+],
+"psc": [
+"U",
+"69"
+],
+"hs": [
+"4901",
+"9023",
+"9403"
+],
+"re": "training|education|school|universit|teacher|curricul|formation|capacitaci[oó]n|educaci|classroom|e-?learning|textbook",
+"wdi": [
+"SE.XPD.TOTL.GD.ZS",
+"SE.PRM.ENRL",
+"SP.POP.TOTL"
+]
+},
+"48": {
+"cpv": [
+"42",
+"43",
+"16"
+],
+"psc": [
+"38",
+"37",
+"39",
+"34",
+"43"
+],
+"hs": [
+"84",
+"8701",
+"8429"
+],
+"re": "machinery|machine|equipment|excavator|tractor|crane|compressor|generator|maquinaria|[ée]quipement|workshop tools",
+"wdi": [
+"NV.IND.MANF.CD",
+"NE.GDI.FTOT.CD",
+"AG.LND.AGRI.ZS"
+]
+},
+"49": {
+"cpv": [
+"35"
+],
+"psc": [
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16",
+"19",
+"23",
+"58",
+"84"
+],
+"hs": [
+"9306",
+"6211",
+"9005",
+"8710"
+],
+"re": "security equipment|protective equipment|police|border|radar|patrol|civil protection|demining|defen[cs]e",
+"wdi": [
+"MS.MIL.XPND.CD",
+"NY.GDP.MKTP.CD",
+"SP.POP.TOTL"
+]
+},
+"50": {
+"cpv": [
+"0931",
+"3132",
+"6531",
+"3121",
+"45231400"
+],
+"psc": [
+"S112",
+"61",
+"62"
+],
+"hs": [
+"8544",
+"9028",
+"8535",
+"8504"
+],
+"re": "electricity|electrification|smart meter|prepaid meter|distribution line|low voltage|medium voltage|grid|transmission line|poles\\b|electrificaci",
+"wdi": [
+"EG.ELC.ACCS.ZS",
+"EG.USE.ELEC.KH.PC",
+"EG.ELC.RNEW.ZS"
+]
+},
+"51": {
+"cpv": [
+"452212",
+"45234125",
+"4252"
+],
+"psc": [
+"Y1LB",
+"Y1P",
+"38"
+],
+"hs": [
+"8430",
+"7308",
+"8414"
+],
+"re": "tunnel|underground|\\bmetro\\b|shaft|subway|deep excavation|t[uú]nel",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.TOTL.IN.ZS",
+"NY.GDP.MKTP.CD"
+]
+},
+"52": {
+"cpv": [
+"302",
+"324",
+"488"
+],
+"psc": [
+"70",
+"7B",
+"7G",
+"7E"
+],
+"hs": [
+"8471",
+"8517",
+"8504"
+],
+"re": "servers?|storage|network equipment|switches|router|data cent|hardware|\\bups\\b|computer equipment|ict equipment",
+"wdi": [
+"IT.NET.USER.ZS",
+"TM.VAL.ICTG.ZS.UN",
+"IT.NET.BBND.P2"
+]
+},
+"53": {
+"cpv": [
+"45"
+],
+"psc": [
+"Y",
+"Z"
+],
+"hs": [
+"68",
+"7308",
+"7213",
+"8429"
+],
+"re": "construct|building|civil works?|rehabilit|renovation|construcci|travaux|obras?\\b|constru[cç]|erection of",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.GROW",
+"NY.GDP.MKTP.CD"
+]
+},
+"54": {
+"cpv": [
+"35111",
+"45343",
+"45312"
+],
+"psc": [
+"42",
+"H342",
+"N042"
+],
+"hs": [
+"8424",
+"8705",
+"8531"
+],
+"re": "fire (fight|alarm|truck|engine|safety|protect|extinguish|station)|firefight|sprinkler|hydrant|incendi",
+"wdi": [
+"SP.URB.TOTL.IN.ZS",
+"SP.POP.TOTL",
+"NE.GDI.FTOT.CD"
+]
+},
+"55": {
+"cpv": [
+"03",
+"15"
+],
+"psc": [
+"89",
+"87",
+"88",
+"AA",
+"AN"
+],
+"hs": [
+"10",
+"02",
+"04",
+"07",
+"08",
+"1201",
+"23"
+],
+"re": "food|agricultur|seed|livestock|\\brice\\b|wheat|dairy|fisher|irrigation|crop|farm|fertili[sz]er|agr[ií]col|aliment|poultry|veterinar",
+"wdi": [
+"AG.LND.AGRI.ZS",
+"NV.AGR.TOTL.CD",
+"TM.VAL.FOOD.ZS.UN",
+"AG.CON.FERT.ZS"
+]
+},
+"56": {
+"cpv": [
+"794",
+"7131",
+"7135",
+"73"
+],
+"psc": [
+"R4",
+"R7",
+"B5",
+"B"
+],
+"hs": [
+"4901",
+"4906"
+],
+"re": "consult|technical assistance|study|advis|assessment|evaluation|survey|[ée]tude|estudio|asesor|baseline|terms of reference",
+"wdi": [
+"NV.SRV.TOTL.CD",
+"NY.GDP.MKTP.CD",
+"GB.XPD.RSDV.GD.ZS"
+]
+},
+"57": {
+"cpv": [
+"31",
+"4531"
+],
+"psc": [
+"59",
+"61",
+"S112"
+],
+"hs": [
+"8504",
+"8535",
+"8537",
+"8544"
+],
+"re": "transformer|switchgear|substation|generator|electrical|\\bkv\\b|cable|high voltage|subestaci|poste [ée]lectrique",
+"wdi": [
+"EG.USE.ELEC.KH.PC",
+"EG.ELC.ACCS.ZS",
+"EG.ELC.RNEW.ZS"
+]
+},
+"58": {
+"cpv": [
+"0911"
+],
+"psc": [
+"9110",
+"68",
+"S1"
+],
+"hs": [
+"2701",
+"2702",
+"2704"
+],
+"re": "\\bcoal\\b|lignite|charbon|carb[oó]n|coke\\b",
+"wdi": [
+"EG.USE.COMM.FO.ZS",
+"NY.GDP.TOTL.RT.ZS",
+"EG.USE.ELEC.KH.PC"
+]
+},
+"59": {
+"cpv": [
+"374",
+"375",
+"4521220",
+"926"
+],
+"psc": [
+"78",
+"Y1FA",
+"Z2FA"
+],
+"hs": [
+"9506",
+"9504",
+"9503"
+],
+"re": "sport|stadium|playground|gym|swimming pool|recreation|football|parks?\\b|deport",
+"wdi": [
+"SP.POP.TOTL",
+"SP.URB.TOTL.IN.ZS",
+"NV.SRV.TOTL.CD"
+]
+},
+"60": {
+"cpv": [
+"302",
+"3012"
+],
+"psc": [
+"70",
+"7E",
+"7B",
+"75"
+],
+"hs": [
+"8471",
+"8443",
+"8473"
+],
+"re": "computer|laptop|printer|toner|tablet|desktop|ordinateur|computador|\\bit equipment",
+"wdi": [
+"IT.NET.USER.ZS",
+"TM.VAL.ICTG.ZS.UN",
+"SE.PRM.ENRL"
+]
+},
+"61": {
+"cpv": [
+"14622",
+"4445",
+"4433",
+"45223210",
+"44212"
+],
+"psc": [
+"95"
+],
+"hs": [
+"72",
+"7306",
+"7308",
+"7214"
+],
+"re": "steel|\\biron\\b|rebar|acero|\\bacier|metal structure|steel structure",
+"wdi": [
+"NV.IND.MANF.CD",
+"NE.GDI.FTOT.CD",
+"NV.IND.TOTL.ZS"
+]
+},
+"62": {
+"cpv": [
+"301976",
+"337",
+"3019",
+"446"
+],
+"psc": [
+"81",
+"75",
+"80"
+],
+"hs": [
+"4802",
+"4819",
+"4818"
+],
+"re": "paper|packag|carton|\\bbags\\b|papel|papier|labels?|cardboard",
+"wdi": [
+"NV.IND.MANF.CD",
+"SE.PRM.ENRL",
+"SP.POP.TOTL"
+]
+},
+"63": {
+"cpv": [
+"76"
+],
+"psc": [
+"AR",
+"AH",
+"99"
+],
+"hs": [
+"8430",
+"9015",
+"8431"
+],
+"re": "well (drilling|intervention)|seismic|drilling service|exploration|offshore|geophysical",
+"wdi": [
+"NY.GDP.PETR.RT.ZS",
+"NY.GDP.TOTL.RT.ZS",
+"EG.IMP.CONS.ZS"
+]
+},
+"64": {
+"cpv": [
+"42",
+"45250",
+"505"
+],
+"psc": [
+"34",
+"49",
+"41",
+"J034",
+"J041"
+],
+"hs": [
+"8422",
+"8438",
+"8462",
+"8414"
+],
+"re": "industr|factory|processing (plant|equipment|facility)|production line|workshop|industrial park|economic zone|cold storage",
+"wdi": [
+"NV.IND.TOTL.ZS",
+"NV.IND.MANF.CD",
+"TX.VAL.TECH.CD"
+]
+},
+"65": {
+"cpv": [
+"336"
+],
+"psc": [
+"6505",
+"65"
+],
+"hs": [
+"3004",
+"3002",
+"3003"
+],
+"re": "pharmaceutical|medicines?|drugs|vaccin|insulin|m[ée]dicament|medicament|antibiotic|contracepti|\\barv|malaria",
+"wdi": [
+"SH.XPD.CHEX.GD.ZS",
+"SP.POP.65UP.TO.ZS",
+"SH.DYN.MORT",
+"SH.MED.PHYS.ZS"
+]
+},
+"66": {
+"cpv": [
+"719",
+"38",
+"3315"
+],
+"psc": [
+"66",
+"6640",
+"6630",
+"Q301"
+],
+"hs": [
+"9027",
+"3822",
+"9011",
+"8419"
+],
+"re": "laborator|microscope|testing equipment|diagnostic|reagent|test kits?|laboratoire|scientific equipment|calibration",
+"wdi": [
+"GB.XPD.RSDV.GD.ZS",
+"SH.XPD.CHEX.GD.ZS",
+"IP.PAT.RESD"
+]
+},
+"67": {
+"cpv": [
+"4313",
+"421312",
+"44615"
+],
+"psc": [
+"38",
+"4820",
+"48"
+],
+"hs": [
+"7304",
+"8481",
+"8430",
+"8413"
+],
+"re": "valves?|wellhead|drill(ing)? rig|pressure vessel|line ?pipe|storage tank|flow meter",
+"wdi": [
+"NY.GDP.PETR.RT.ZS",
+"NY.GDP.TOTL.RT.ZS",
+"NV.IND.TOTL.ZS"
+]
+},
+"68": {
+"cpv": [
+"331"
+],
+"psc": [
+"65",
+"J065",
+"W065"
+],
+"hs": [
+"9018",
+"9022",
+"9019",
+"9402"
+],
+"re": "medical equipment|hospital equipment|biomedical|x-?ray|ultrasound|ventilator|oxygen|medical device|[ée]quipements? m[ée]dica|equipos? m[ée]dico|medical furniture|imaging",
+"wdi": [
+"SH.XPD.CHEX.GD.ZS",
+"SH.MED.BEDS.ZS",
+"SP.POP.65UP.TO.ZS",
+"SH.MED.PHYS.ZS"
+]
+},
+"69": {
+"cpv": [
+"347",
+"5021",
+"6044",
+"6373"
+],
+"psc": [
+"15",
+"16",
+"17",
+"28",
+"J015",
+"V1"
+],
+"hs": [
+"8802",
+"8807",
+"8806",
+"88"
+],
+"re": "aircraft|aviation|air traffic|helicopter|drones?\\b|navigation aid|\\bvor\\b|a[ée]ronauti|flight",
+"wdi": [
+"IS.AIR.PSGR",
+"ST.INT.ARVL",
+"MS.MIL.XPND.CD"
+]
+},
+"70": {
+"cpv": [
+"45251",
+"4211",
+"312",
+"4462"
+],
+"psc": [
+"61",
+"28",
+"44",
+"S112",
+"Y1NA"
+],
+"hs": [
+"8406",
+"8411",
+"8502",
+"8402"
+],
+"re": "power (plant|station)|turbine|boiler|gas engine|combined cycle|hydroelectric|generating|gener(ation|ating) (set|unit|plant)|centrale",
+"wdi": [
+"EG.USE.ELEC.KH.PC",
+"EG.ELC.ACCS.ZS",
+"EG.USE.COMM.FO.ZS"
+]
+},
+"71": {
+"cpv": [
+"18",
+"395",
+"191"
+],
+"psc": [
+"84",
+"83",
+"72"
+],
+"hs": [
+"61",
+"62",
+"63",
+"64"
+],
+"re": "uniform|clothing|textile|garment|footwear|\\bboots\\b|mosquito nets?|bed ?nets|blanket|tents?\\b|tarpaulin|fabric",
+"wdi": [
+"NV.IND.MANF.CD",
+"SP.POP.TOTL",
+"NE.IMP.GNFS.CD"
+]
+},
+"72": {
+"cpv": [
+"0913",
+"0921",
+"0913"
+],
+"psc": [
+"91"
+],
+"hs": [
+"2710",
+"271019",
+"271012"
+],
+"re": "diesel|petrol|lubricant|fuel|gasoline|kerosene|carburant|combustible|bitumen",
+"wdi": [
+"EG.USE.COMM.FO.ZS",
+"EG.IMP.CONS.ZS",
+"NY.GDP.PETR.RT.ZS"
+]
+},
+"73": {
+"cpv": [
+"32",
+"31711",
+"38652"
+],
+"psc": [
+"58",
+"59",
+"60",
+"61",
+"67"
+],
+"hs": [
+"85",
+"9031"
+],
+"re": "electronic|audio|\\bvideo|display|projector|camera|\\btv\\b|television|sensor|microphone",
+"wdi": [
+"TM.VAL.ICTG.ZS.UN",
+"TX.VAL.TECH.CD",
+"IT.NET.USER.ZS"
+]
+},
+"74": {
+"cpv": [
+"441",
+"442",
+"034"
+],
+"psc": [
+"56",
+"55"
+],
+"hs": [
+"44",
+"69",
+"7003",
+"7610"
+],
+"re": "building materials?|timber|tiles|bricks|roofing|doors|windows|\\bwood\\b|materiales de construc|mat[ée]riaux|insulation",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.GROW",
+"AG.LND.FRST.ZS"
+]
+},
+"75": {
+"cpv": [
+"70"
+],
+"psc": [
+"X",
+"E"
+],
+"hs": [
+"9406",
+"9403"
+],
+"re": "office (space|rent)|\\blease\\b|rental of|real estate|property|land acquisition|valuation|cadastr|land (admin|registr|titl)",
+"wdi": [
+"SP.URB.TOTL.IN.ZS",
+"SP.URB.GROW",
+"FS.AST.PRVT.GD.ZS"
+]
+},
+"76": {
+"cpv": [
+"44",
+"142"
+],
+"psc": [
+"56",
+"55",
+"54"
+],
+"hs": [
+"2517",
+"2713",
+"6810",
+"7214"
+],
+"re": "cement|gravel|\\bsand\\b|aggregates?|bitumen|rebar|geotextile|pre-?cast|construction materials?|prefabricat",
+"wdi": [
+"NE.GDI.FTOT.CD",
+"SP.URB.GROW",
+"NV.IND.TOTL.ZS"
+]
+},
+"77": {
+"cpv": [
+"345",
+"4524",
+"5024",
+"606"
+],
+"psc": [
+"19",
+"20",
+"J019",
+"Y1K",
+"Y1BD"
+],
+"hs": [
+"89",
+"8408",
+"8426"
+],
+"re": "marine|\\bships?\\b|\\bboats?\\b|harbou?r|\\bport\\b|dredg|vessel|quay|jetty|maritime|coastal|ferry|wharf",
+"wdi": [
+"IS.SHP.GOOD.TU",
+"NE.IMP.GNFS.CD",
+"LP.LPI.INFR.XQ"
+]
+}
+},
+"iso3": {
+"AD": "AND",
+"AE": "ARE",
+"AF": "AFG",
+"AG": "ATG",
+"AI": "AIA",
+"AL": "ALB",
+"AM": "ARM",
+"AO": "AGO",
+"AQ": "ATA",
+"AR": "ARG",
+"AS": "ASM",
+"AT": "AUT",
+"AU": "AUS",
+"AW": "ABW",
+"AX": "ALA",
+"AZ": "AZE",
+"BA": "BIH",
+"BB": "BRB",
+"BD": "BGD",
+"BE": "BEL",
+"BF": "BFA",
+"BG": "BGR",
+"BH": "BHR",
+"BI": "BDI",
+"BJ": "BEN",
+"BL": "BLM",
+"BM": "BMU",
+"BN": "BRN",
+"BO": "BOL",
+"BQ": "BES",
+"BR": "BRA",
+"BS": "BHS",
+"BT": "BTN",
+"BV": "BVT",
+"BW": "BWA",
+"BY": "BLR",
+"BZ": "BLZ",
+"CA": "CAN",
+"CC": "CCK",
+"CD": "COD",
+"CF": "CAF",
+"CG": "COG",
+"CH": "CHE",
+"CI": "CIV",
+"CK": "COK",
+"CL": "CHL",
+"CM": "CMR",
+"CN": "CHN",
+"CO": "COL",
+"CR": "CRI",
+"CU": "CUB",
+"CV": "CPV",
+"CW": "CUW",
+"CX": "CXR",
+"CY": "CYP",
+"CZ": "CZE",
+"DE": "DEU",
+"DJ": "DJI",
+"DK": "DNK",
+"DM": "DMA",
+"DO": "DOM",
+"DZ": "DZA",
+"EC": "ECU",
+"EE": "EST",
+"EG": "EGY",
+"EH": "ESH",
+"ER": "ERI",
+"ES": "ESP",
+"ET": "ETH",
+"FI": "FIN",
+"FJ": "FJI",
+"FK": "FLK",
+"FM": "FSM",
+"FO": "FRO",
+"FR": "FRA",
+"GA": "GAB",
+"GD": "GRD",
+"GE": "GEO",
+"GF": "GUF",
+"GH": "GHA",
+"GI": "GIB",
+"GL": "GRL",
+"GM": "GMB",
+"GN": "GIN",
+"GP": "GLP",
+"GQ": "GNQ",
+"GR": "GRC",
+"GS": "SGS",
+"GT": "GTM",
+"GU": "GUM",
+"GW": "GNB",
+"GY": "GUY",
+"HK": "HKG",
+"HM": "HMD",
+"HN": "HND",
+"HR": "HRV",
+"HT": "HTI",
+"HU": "HUN",
+"ID": "IDN",
+"IE": "IRL",
+"IL": "ISR",
+"IM": "IMN",
+"IN": "IND",
+"IO": "IOT",
+"IQ": "IRQ",
+"IR": "IRN",
+"IS": "ISL",
+"IT": "ITA",
+"JM": "JAM",
+"JO": "JOR",
+"JP": "JPN",
+"KE": "KEN",
+"KG": "KGZ",
+"KH": "KHM",
+"KI": "KIR",
+"KM": "COM",
+"KN": "KNA",
+"KP": "PRK",
+"KR": "KOR",
+"KW": "KWT",
+"KY": "CYM",
+"KZ": "KAZ",
+"LA": "LAO",
+"LB": "LBN",
+"LC": "LCA",
+"LI": "LIE",
+"LK": "LKA",
+"LR": "LBR",
+"LS": "LSO",
+"LT": "LTU",
+"LU": "LUX",
+"LV": "LVA",
+"LY": "LBY",
+"MA": "MAR",
+"MC": "MCO",
+"MD": "MDA",
+"ME": "MNE",
+"MF": "MAF",
+"MG": "MDG",
+"MH": "MHL",
+"MK": "MKD",
+"ML": "MLI",
+"MM": "MMR",
+"MN": "MNG",
+"MO": "MAC",
+"MP": "MNP",
+"MQ": "MTQ",
+"MR": "MRT",
+"MS": "MSR",
+"MT": "MLT",
+"MU": "MUS",
+"MV": "MDV",
+"MW": "MWI",
+"MX": "MEX",
+"MY": "MYS",
+"MZ": "MOZ",
+"NA": "NAM",
+"NC": "NCL",
+"NE": "NER",
+"NF": "NFK",
+"NG": "NGA",
+"NI": "NIC",
+"NL": "NLD",
+"NO": "NOR",
+"NP": "NPL",
+"NR": "NRU",
+"NU": "NIU",
+"NZ": "NZL",
+"OM": "OMN",
+"PA": "PAN",
+"PE": "PER",
+"PF": "PYF",
+"PG": "PNG",
+"PH": "PHL",
+"PK": "PAK",
+"PL": "POL",
+"PM": "SPM",
+"PN": "PCN",
+"PR": "PRI",
+"PS": "PSE",
+"PT": "PRT",
+"PW": "PLW",
+"PY": "PRY",
+"QA": "QAT",
+"RE": "REU",
+"RO": "ROU",
+"RU": "RUS",
+"RW": "RWA",
+"SA": "SAU",
+"SB": "SLB",
+"SC": "SYC",
+"SD": "SDN",
+"SE": "SWE",
+"SG": "SGP",
+"SH": "SHN",
+"SI": "SVN",
+"SJ": "SJM",
+"SK": "SVK",
+"SL": "SLE",
+"SM": "SMR",
+"SN": "SEN",
+"SO": "SOM",
+"SR": "SUR",
+"SS": "SSD",
+"ST": "STP",
+"SV": "SLV",
+"SX": "SXM",
+"SY": "SYR",
+"SZ": "SWZ",
+"TC": "TCA",
+"TD": "TCD",
+"TF": "ATF",
+"TG": "TGO",
+"TH": "THA",
+"TJ": "TJK",
+"TK": "TKL",
+"TL": "TLS",
+"TM": "TKM",
+"TN": "TUN",
+"TO": "TON",
+"TR": "TUR",
+"TT": "TTO",
+"TV": "TUV",
+"TW": "TWN",
+"TZ": "TZA",
+"UA": "UKR",
+"UG": "UGA",
+"UM": "UMI",
+"US": "USA",
+"UY": "URY",
+"UZ": "UZB",
+"VA": "VAT",
+"VC": "VCT",
+"VE": "VEN",
+"VG": "VGB",
+"VI": "VIR",
+"VN": "VNM",
+"VU": "VUT",
+"WF": "WLF",
+"WS": "WSM",
+"YE": "YEM",
+"YT": "MYT",
+"ZA": "ZAF",
+"ZM": "ZMB",
+"ZW": "ZWE",
+"RS": "SRB",
+"XK": "XKX"
+}
+}
