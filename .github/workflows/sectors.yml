@@ -1,0 +1,18 @@
+name: Sector data
+on:
+  workflow_dispatch: {}
+  push: {branches: [main], paths: [scripts/sectors_probe.py]}
+permissions: {contents: write}
+concurrency: sectors
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 -u scripts/sectors_probe.py
+      - run: |
+          git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
+          git add sector-probe.txt; git commit -m "Look at the sources of the sector pages"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1
