@@ -1,0 +1,148 @@
+## TED classification-cpv=33* AND buyer-country=DEU AND publication-date>=20260101 | 200 | 0.53s | 4315 | {}
+{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+
+## TED classification-cpv IN (33000000) AND buyer-country IN (DEU) AND publication-date>=20260101 | 200 | 1.96s | 4315 | {}
+{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+
+## TED classification-cpv IN (33* 85*) AND buyer-country IN (DEU) AND publication-date>=20260101 | 200 | 0.22s | 4315 | {}
+{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+
+## TED classification-cpv=33* AND place-of-performance=GUF AND publication-date>=20260101 | 200 | 1.79s | 78 | {}
+{"notices":[],"totalNoticeCount":0,"iterationNextToken":null,"timedOut":false}
+
+## TED classification-cpv=33* AND buyer-country=DEU AND form-type=result AND publication-date>=20260101 | 200 | 2.01s | 4315 | {}
+{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+
+## TED classification-cpv=33* AND buyer-country=KEN AND publication-date>=20250101 | 200 | 1.99s | 78 | {}
+{"notices":[],"totalNoticeCount":0,"iterationNextToken":null,"timedOut":false}
+
+## TED buyer-country=ALB AND publication-date>=20260101 | 200 | 2.00s | 4388 | {}
+{"notices":[{"publication-number":"28864-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/28864-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/28864-2026/pdf","SPA":"https://ted.europa.eu/es/notice/28864-2026/pdf","CES":"https://ted.europ
+
+## TED fields | 200 | 0.18s | 14244 | {}
+{"notices":[{"publication-number":"912416-2026","classification-cpv":["33111721","33111721"],"buyer-name":{"deu":["medius KLINIKEN"]},"publication-date":"2026-12-31+01:00","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/912416-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/912416-2026/pdf","SPA":"https://ted.europa.eu/es/notice/912416-2026/pdf","CES":"https://ted.europa.eu/cs/notice/912416-2026/pdf","DAN":"https://ted.europa.eu/da/notice/912416-2026/pdf","DEU":"https://ted.europa.eu/de/notice/912416-2026/pdf","EST":"https://ted.europa.eu/et/notice/912416-2026/pdf","ELL":"https://ted.europa.eu/el/notice/912416-2026/pdf","ENG":"https://ted.europa.eu/en/notice/912416-2026/pdf","FRA":"https://ted.europa.eu/fr/notice/912416-2026/pdf","GLE":"https://ted.europa.eu/ga/notice/912416-2026/pdf","HRV":"https://ted.europa.eu/hr/notice/912416-2026/pdf","ITA":"https://ted.europa.eu/it/notice/912416-2026/pdf","LAV":"https://ted.europa.eu/lv/notice/912416-2026/pdf","LIT":"https://ted.europa.eu/lt/notice/912416-2026/pdf","HUN":"https://ted.europa.eu/hu/notice/912416-2026/pdf","MLT":"https://ted.europa.eu/mt/notice/912416-2026/pdf","NLD":"https://ted.europa.eu/nl/notice/912416-2026/pdf","POL":"https://ted.europa.eu/pl/notice/912416-2026/pdf","POR":"https://ted.europa.eu/pt/notice/912416-2026/pdf","RON":"https://ted.europa.eu/ro/notice/912416-2026/pdf","SLK":"https://ted.europa.eu/sk/notice/912416-2026/pdf","SLV":"https://ted.europa.eu/sl/notice/912416-2026/pdf","FIN":"https://ted.europa.eu/fi/notice/912416-2026/pdf","SWE":"https://ted.europa.eu/sv/notice/912416-2026/pdf"},"pdfs":{"DEU":"https://ted.europa.eu/de/notice/912416-2026/pdfs"},"html":{"BUL":"https://ted.europa.eu/bg/notice/-/detail/912416-2026","SPA":"https://ted.europa.eu/es/notice/-/detail/912416-2026","CES":"https://ted.europa.eu/cs/notice/-/detail/912416-2026","DAN":"https://ted.europa.eu/da/notice/-/detail/912416-2026","DEU":"https://ted.europa.eu/de/notice/-/detail/912416-2026","EST":"https://ted.europa.eu/et/notice/-/detail/912416-2026","ELL":"https://ted.europa.eu/el/notice/-/detail/912416-2026","ENG":"https://ted.europa.eu/en/notice/-/detail/912416-2026","FRA":"https://ted.europa.eu/fr/notice/-/detail/912416-2026","GLE":"https://ted.europa.eu/ga/notice/-/detail/912416-2026","HRV":"https://ted.europa.eu/hr/notice/-/detail/912416-2026","ITA":"https://ted.europa.eu/it/notice/-/detail/912416-2026","LAV":"https://ted.europa.eu/lv/notice/-/detail/912416-2026","LIT":"https://ted.europa.eu/lt/noti
+
+## US {'country': 'KEN'} | 200 | 6.48s | 13088 | {}
+{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":2,"previous":null,"hasNext":true,"hasPrevious":false},"results":[{"id":null,"code":"R408","name":"SUPPORT- PROFESSIONAL: PROGRAM MANAGEMENT/SUPPORT","amount":36311117.2,"total_outlays":null},{"id":null,"code":"R706","name":"SUPPORT- MANAGEMENT: LOGISTICS SUPPORT","amount":35872229.35,"total_outlays":null},{"id":null,"code":"R497","name":"SUPPORT- PROFESSIONAL: PERSONAL SERVICES CONTRACTS","amount":6734900.01,"total_outlays":null},{"id":null,"code":"S206","name":"HOUSEKEEPING- GUARD","amount":5770000.0,"total_outlays":null},{"id":null,"code":"R425","name":"SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICA
+
+## US {'country': 'TUV'} | 200 | 3.32s | 626 | {}
+{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":null,"previous":null,"hasNext":false,"hasPrevious":false},"results":[],"messages":["For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. ","'subawards' will be deprecated in the future. Set ‘spending_level’ to ‘subawards’ instead. See documentation for more information. "]}
+
+## US {'country': 'USA'} | 200 | 9.88s | 13418 | {}
+{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":2,"previous":null,"hasNext":true,"hasPrevious":false},"results":[{"id":null,"code":"Q201","name":"MEDICAL- MANAGED HEALTHCARE","amount":44582096103.72,"total_outlays":null},{"id":null,"code":"1905","name":"COMBAT SHIPS AND LANDING VESSELS","amount":41824771664.01,"total_outlays":null},{"id":null,"code":"1510","name":"AIRCRAFT, FIXED WING","amount":36774669358.65,"total_outlays":null},{"id":null,"code":"R425","name":"SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICAL","amount":31118521603.65,"total_outlays":null},{"id":null,"code":"R499","name":"SUPPORT- PROFESSIONAL: OTHER","amount":28844023822.69,"total
+
+## US {'country': 'USA', 'state': 'PR'} | 200 | 4.71s | 13331 | {}
+{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":2,"previous":null,"hasNext":true,"hasPrevious":false},"results":[{"id":null,"code":"Y1KB","name":"CONSTRUCTION OF CANALS","amount":1080130861.4,"total_outlays":null},{"id":null,"code":"8415","name":"CLOTHING, SPECIAL PURPOSE","amount":280029267.13,"total_outlays":null},{"id":null,"code":"Y1LB","name":"CONSTRUCTION OF HIGHWAYS, ROADS, STREETS, BRIDGES, AND RAILWAYS","amount":94475242.69,"total_outlays":null},{"id":null,"code":"Z2JZ","name":"REPAIR OR ALTERATION OF MISCELLANEOUS BUILDINGS","amount":93594758.92,"total_outlays":null},{"id":null,"code":"8405","name":"OUTERWEAR, MEN'S","amount":71286857.
+
+## US {'country': 'GLP'} | 200 | 4.60s | 626 | {}
+{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":null,"previous":null,"hasNext":false,"hasPrevious":false},"results":[],"messages":["For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. ","'subawards' will be deprecated in the future. Set ‘spending_level’ to ‘subawards’ instead. See documentation for more information. "]}
+
+## WB contracts | 200 | 0.37s | 2148 | {}
+{
+  "count": 303884,
+  "data": [
+    {
+      "as_of_date": "31-Dec-2026",
+      "borrower_contract_reference_number": "UDP PPG-QCBS-2016-4-12",
+      "borrower_country": "Kyrgyz Republic",
+      "borrower_country_code": "KG",
+      "contract_description": "Technical Supervision of construction in pilot Schools and Kindergartens",
+      "contract_signing_date": "19-May-2022",
+      "fiscal_year": 2022,
+      "contract_signed___calendar_year": 2022,
+      "procurement_category": "Consultant Services",
+      "procurement_method": "Quality And Cost-Based Selection",
+      "project_global_practice": "Public Admin;Energy & Extractives;Transportation;Water/Sanit/Waste",
+      "project_id": "P151416",
+      "project_name": "Urban Development Project",
+      "region": "Europe and Central Asia",
+      "review_type": "Prior",
+      "supplier": "M/S. AIRES INGEGNERIA",
+      "supplier_contract_amount_usd": 161538.89,
+      "supplier_country": "Italy",
+      "supplier_country_code": "IT",
+      "supplier_id": "316882",
+      "wb_contract_number": "1543858"
+    },
+    {
+      "as_of_date": "31-Dec-2026",
+      "borrower_contract_reference_number": "UDP PPG-QCBS-2016-4-12",
+      "borrower_country": "Kyrgyz Republic",
+      "borrower_country_code": "KG",
+      "contract_description": "Technical Supervision of construction in pilot Schools and Kindergartens",
+      "contract_signing_date": "19-May-2022",
+      "fiscal_year": 2022,
+      "contract_signed___calendar_year": 2022,
+      "procurement_category": "Consultant Services",
+      "procurement_method": "Quality And Cost-Based Selection",
+      "project_global_practice": "Public Admin;Energy & Extractives;Transportation;Water/Sanit/Waste",
+      "project_id": "P151416",
+      "project_name": "Urban Development Project",
+      "region": "Europe and Central Asia",
+      "review_type": "Prior",
+      "supplier": "ALL INGEGNERIA",
+      "supplier_contract_amount_usd": 161538.89,
+      "supplier_country": "Italy",
+      "supplier_country_code": "IT",
+      "supplier_id": "325453",
+      "wb_contract_number": "1543858"
+    }
+  ]
+}
+
+## WB contracts 1000 | 200 | 0.29s | 1045093 | {}
+{
+  "count": 303884,
+  "data": [
+    {
+      "as_of_date
+
+## WB contracts Kenya | 200 | 3.22s | 2060 | {}
+{
+  "count": 4893,
+  "data": [
+    {
+      "as_of_date": "31-Dec-2026",
+      "borrower_contract_reference_number": "KE-MOWASCO-16771-CW-RFB",
+      "borrower_country": "Kenya",
+      "borrower_country_code": "KE",
+      "contract_description": "REHABILITATION OF THE KIPEVU WASTEWATER TREATMENT PLANT \n(WWTP and Pumping Stations)\n",
+      "contract_signing_date": "09-Sep-2019",
+      "fiscal_year": 2020,
+      "contract_signed___calendar_year": 2019,
+      "procurement_category": "Works",
+      "procurement_method": "Request for Bids",
+      "project_global_practice": "Water/Sanit/Waste",
+      "project_id": "P156634",
+      "project_name": "Water and Sanitation Development Project",
+      "region": "Eastern and Southern Africa",
+      "review_type": "Post",
+      "supplier": "WARDY COMMUNICATIONS LIMITED",
+      "supplier_contract_amount_usd": 3114490.9,
+      "supplier_country": "Kenya",
+      "supplier_country_code": "KE",
+      "supplier_id": "398554",
+      "wb_contract_number": "1588770"
+    },
+    {
+      "as_of_date": "31-Dec-2026",
+      "borrower_contract_reference_number": "KE-MOWASCO-16772-CW-RFB",
+      "borrower_country": "Kenya",
+      "borrower_country_code": "KE",
+      "contract_description": "IMPROVEMENT OF STORMWATER OUTLETS & COMBINED SEWER OVERFLOWS IN MOMBASA ISLAND",
+      "contract_signing_date": "09-Dec-2019",
+      "fiscal_year": 2020,
+      "contract_signed___calendar_year": 2019,
+      "procurement_category": "W
+
+## WB projects | 200 | 0.69s | 2404 | {}
+{"rows":2,"os":"0","page":"1","total":"2666","projects":{"P505244":{"id":"P505244","project_name":"Boosting Green Finance, Investment and Trade in Rwanda","totalamt":"200,000,000","countrycode":["RW"],"countryshortname":"Rwanda","sector1":{"Name":"","Percent":0},"theme1":"!$!0","totalcommamt":"200,000,000","boardapprovaldate":"2024-12-20T00:00:00Z","closingdate":"12/20/2025 12:00:00 AM","url":"https://projects.worldbank.org/en/projects-operations/project-detail/P505244","project_abstract":{"cdata!":"The development objective of the Boosting Green Finance, Investment and Trade in Rwanda Project is to support reforms aimed at creating a level playing field and mobilizing investment, particularly green. The is aligned with the GoR’s vision for transformative growth, targeting the advancement of private sector-led and eco-conscious development as encapsulated in Rwanda’s Vision 2050. This programmatic DPF series is structured around a comprehensive reform agenda that addresses key barriers impeding private sector investment and green growth. entral to this operation is its alignment with the World Bank Group’s Country Partnership Framework (CPF) for Rwanda for FY2021–2026, focusing on mobilizing private capital, enlarging the private sector’s economic footprint, and promoting green growth. This operation is aligned with the goals of the Paris Agreement. This DPF aims to stimulate green, private sector-led growth that is aligned with Rwanda’s priorities for climate mitigation, adaptation, and resilience.  The design of this operation gives continuity to the reforms initiated in the first year of the series. It embodies lessons learned from implementing previous DPF operations in Rwanda, particularly from the Human Capital for Inclusive Growth programmatic DPF series. It has the following two pillars: (i) Creating a level playing field; and (ii) Mobilizing investment, particularly green."}},"P176429":{"id":"P176429","project_name":"Chattogram Water Supply Improvement Project","totalamt":"280,000,000","impagency":"Chattogram Water Supply and Sewerage Authority","countrycode":["BD"],"countryshortname":"Bangladesh","sector1":{"Name":"","Percent":0},"theme1":"!$!0","totalcommamt":"280,000,000","boardapprovaldate":"2024-12-19T00:00:00Z","closingdate":"12/31/2030 12:00:00 AM","url":"https://projects.worldbank.org/en/projects-operations/project-detail/P176429"}},"facets":{}}
+
+## WDI | 200 | 0.19s | 53272 | {}
+[{"page":1,"pages":1,"per_page":400,"total":241,"sourceid":null,"lastupdated":"2026-12-16"},[{"indicator":{"id":"SH.XPD.CHEX.GD.ZS","value":"Current health expenditure (% of GDP)"},"country":{"id":"ZH","value":"Africa Eastern and Southern"},"countryiso3code":"AFE","date":"2023","value":5.58186957247649,"obs_status":"","decimal":2},{"indicator":{"id":"SH.XPD.CHEX.GD.ZS","value":"Current health expenditure (% of GDP)"},"country":{"id":"ZI","value":"Africa Western and Central"},"countryiso3code":"AFW","date":"2023","value":4.14154431779288,"obs_status":"","decimal":2},{"indicator":{"id":"SH.XPD.CHEX.GD.ZS","value":"Current health expenditure (% of GDP)"},"country":{"id":"1A","value":"Arab World
+
+## UNGM | 403 | 0.29s | 1233 | {'Content-Type': 'text/html', 'Strict-Transport-Security': 'max-age=15552000; includeSubDomains', 'X-Frame-Options': 'SAMEORIGIN', 'Date': 'Thu, 31 Dec 2026 09:56:45 GMT', 'Content-Length': '1233', 'Via': '1.1 google', 'Vary': 'Accept-Encoding', 'Set-Cookie': 'GCLB=COvklPapqoTYTxAD; path=/; HttpOnly; expires=Thu, 31-Dec-2026 10:11:45 GMT', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000', 'Connection': 'close'}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" cont
