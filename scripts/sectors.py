@@ -11,7 +11,7 @@ import collections, concurrent.futures as cf, csv, datetime, io, json, os, re, s
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.join(ROOT, 'scripts'); OUT = os.path.join(ROOT, 'sectors')
 AGENT = 'TendersGo-Data/1.0 (contact@tendersgo.com)'
 MAP = json.load(open(os.path.join(HERE, 'sector-map.json'), encoding='utf-8')); S, ISO3 = MAP['sectors'], MAP['iso3']
-NAMES = json.load(open(os.path.join(HERE, 'countries.json'), encoding='utf-8'))
+NAMES = sorted(ISO3)
 WORDS = {k: re.compile(s['re'], re.I) for k, s in S.items()}
 today = datetime.datetime.now(datetime.timezone.utc).date(); start = time.time(); late = []
 os.makedirs(OUT, exist_ok=True)
@@ -260,7 +260,7 @@ def ted_place(c):
 def ted_all():
     jobs = [(f'ted:{c}:{k}', c, k) for c in BIG for k in S] + [(f'place:{c}', c, None) for c in NAMES if c not in BIG and (c in ISO3 or c in NUTS)]
     order = {j[0]: i for i, j in enumerate(sorted(jobs, key=lambda j: (j[2] is not None, int(j[2] or 0), j[1])))}
-    jobs = sorted((j for j in jobs if age(j[0]) >= 1), key=lambda j: (-age(j[0]), order[j[0]])); budget = 60 * 40; done = bad = 0
+    jobs = sorted((j for j in jobs if age(j[0]) >= 1), key=lambda j: (-age(j[0]), order[j[0]])); budget = 60 * 25; done = bad = 0
     for key, c, k in jobs:
         if time.time() - start > budget: break
         try: ted_pair(c, k) if k else ted_place(c); STATE[key] = today.isoformat(); done += 1
@@ -284,7 +284,7 @@ def index():
     write(os.path.join(OUT, 'index.json'), {'d': today.isoformat(), 's': out})
 
 part = sys.argv[1] if len(sys.argv) > 1 else 'quick'
-JOBS = {'quick': [('contracts', contracts, 6), ('projects', projects, 1), ('indicators', indicators, 6), ('trade', trade, 6), ('usa', usa, 0)], 'ted': [('ted', ted_all, 0)]}
+JOBS = {'quick': [('contracts', contracts, 6), ('projects', projects, 1), ('indicators', indicators, 6), ('goods', trade, 6), ('usa', usa, 0)], 'ted': [('ted', ted_all, 0)]}
 for name, work, days in JOBS[part]:
     if age(name) < days: print(name, 'is recent'); continue
     t = time.time()
