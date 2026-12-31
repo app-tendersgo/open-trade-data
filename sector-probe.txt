@@ -1,148 +1,308 @@
-## TED classification-cpv=33* AND buyer-country=DEU AND publication-date>=20260101 | 200 | 0.53s | 4315 | {}
-{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+## TED bad field | 400 | 0.84s | 48087 | {'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'close', 'Date': 'Thu, 31 Dec 2026 09:58:48 GMT', 'Content-Security-Policy': "default-src 'self' ted.europa.eu tedweb.api.ted.europa.eu api.ted.europa.eu europa.eu webtools.europa.eu jackson.webtools.europa.eu gisco-services.ec.europa.eu analytics.webanalytics.op.europa.eu dashboard.tech.ec.europa.eu *.token.awswaf.com *.captcha.awswaf.com *.captcha-sdk.awswaf.com blob: data: 'unsafe-inline' 'unsafe-eval'; frame-src 'self' ted.europa.eu tedweb.api.ted.europa.eu api.ted.europa.eu europa.eu webtools.europa.eu jackson.webtools.europa.eu gisco-services.ec.europa.eu analytics.webanalytics.op.europa.eu dashboard.tech.ec.europa.eu *.token.awswaf.com *.captcha.awswaf.com *.captcha-sdk.awswaf.com blob: data: https://helpdesk.op.europa.eu", 'Vary': 'Origin', 'Expires': '0', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '0', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 e61454622aeab2c2cc542a48e76017c6.cloudfront.net (CloudFront), 1.1 38ee5718746cc97ac8d334cadbdf695c.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'DUB2-P1', 'X-Cache': 'Error from cloudfront', 'X-Amz-Cf-Id': 'w03rbkpQ3_nkoUO1jvhPM42hJmh1t7PrtTL8K2JoD-wK-KQtiixlFg=='}
+{"message":"Parameter 'fields' contains unsupported value (supported values are: sme-part,touchpoint
 
-## TED classification-cpv IN (33000000) AND buyer-country IN (DEU) AND publication-date>=20260101 | 200 | 1.96s | 4315 | {}
-{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+FIELDS additional-information additional-information-lot award-criteria-complicated-glo award-criteria-order-justification award-criterion-complicated-lot award-criterion-description-glo award-criterion-description-lot award-criterion-name-glo award-criterion-name-lot award-criterion-number-fixed-glo award-criterion-number-fixed-lot award-criterion-number-lot award-criterion-number-threshold-glo award-criterion-number-threshold-lot award-criterion-number-weight-glo award-criterion-number-weight-lot award-criterion-order-justification-lot award-criterion-type-glo award-criterion-type-lot awarding-cpb-org business-country business-country-sub buyer-city buyer-country buyer-country-sub buyer-legal-type buyer-name buyer-touchpoint-country buyer-touchpoint-country-sub classification-cpv concession-value-description contract-nature contract-nature-add-lot contract-nature-add-part contract-nature-add-proc contract-nature-main-lot contract-nature-main-proc contract-nature-subtype country-origin deadline deadline-date-lot deadline-date-part deadline-receipt-answers-date-lot deadline-receipt-answers-time-lot deadline-receipt-expressions-date-lot deadline-receipt-expressions-time-lot deadline-receipt-request deadline-receipt-request-date-lot deadline-receipt-request-time-lot deadline-receipt-tender-date-lot deadline-receipt-tender-time-lot deadline-time-lot deadline-time-part direct-award-justification-previous-procedure-identifier-proct direct-award-justification-proc direct-award-justification-text-proc duration-additional-information-lot duration-period-value-lot duration-period-value-part electronic-submission-lot estimated-value-cur-glo estimated-value-cur-lot estimated-value-cur-part estimated-value-cur-proc estimated-value-glo estimated-value-lot estimated-value-part estimated-value-proc form-type framework-approximate-value-cur-notice framework-approximate-value-notice framework-estimated-value framework-estimated-value-cur framework-estimated-value-cur-glo framework-estimated-value-glo framework-maximum-value-cur-glo framework-maximum-value-cur-lot framework-maximum-value-glo framework-maximum-value-lot framework-value-cur-notice framework-value-notice funding group-framework-re-estimated-value-cur-res group-framework-re-estimated-value-res group-framework-value-cur-notice group-framework-value-lot-id-res group-framework-value-notice lots-max-awarded-proc missing-info-submission-description-lot missing-info-submission-lot non-award-justification notice-type organisation-country-addinfo-lot organisation-country-addinfo-part organisation-country-buyer organisation-country-docprovider-lot organisation-country-docprovider-part organisation-country-employ-legis-lot organisation-country-employ-legis-part organisation-country-environ-legis-lot organisation-country-environ-legis-part organisation-country-financing organisation-country-fiscal-legis-lot organisation-country-fiscal-legis-part organisation-country-mediator-lot organisation-country-mediator-part organisation-country-paying organisation-country-reviewinfo-lot organisation-country-reviewinfo-part organisation-country-revieworg-lot organisation-country-revieworg-part organisation-country-serv-prov organisation-country-signatory organisation-country-sub-addinfo-lot organisation-country-sub-addinfo-part organisation-country-sub-buyer organisation-country-sub-docprovider-lot organisation-country-sub-docprovider-part organisation-country-sub-employ-legis-lot organisation-country-sub-employ-legis-part organisation-country-sub-environ-legis-lot organisation-country-sub-environ-legis-part organisation-country-sub-financing organisation-country-sub-fiscal-legis-lot organisation-country-sub-fiscal-legis-part organisation-country-sub-mediator-lot organisation-country-sub-mediator-part organisation-country-sub-paying organisation-country-sub-reviewinfo-lot organisation-country-sub-reviewinfo-part organisation-country-sub-revieworg-lot organisation-country-sub-revieworg-part organisation-country-sub-serv-prov organisation-country-sub-signatory organisation-country-sub-subcontractor organisation-country-sub-ted-esen organisation-country-sub-tender-eval-lot organisation-country-sub-tender-eval-part organisation-country-sub-tender-receip-lot organisation-country-sub-tender-receip-part organisation-country-sub-tenderer organisation-country-subcontractor organisation-country-ted-esen organisation-country-tender-eval-lot organisation-country-tender-eval-part organisation-country-tender-receip-lot organisation-country-tender-receip-part organisation-country-tenderer place-of-performance place-of-performance-add-proc place-of-performance-additional-part place-of-performance-addtional-lot place-of-performance-city-lot place-of-performance-city-part place-of-performance-city-proc place-of-performance-country-lot place-of-performance-country-part place-of-performance-country-proc place-of-performance-other-lot place-of-performance-other-part place-of-performance-other-proc place-of-performance-post-code-lot place-of-performance-post-code-part place-of-performance-post-code-proc place-of-performance-subdiv-lot place-of-performance-subdiv-part place-of-performance-subdiv-proc place-performance-street-lot place-performance-street-part place-performance-street-proc place-performance-streetline1-lot place-performance-streetline1-part place-performance-streetline1-proc place-performance-streetline2-lot place-performance-streetline2-part place-performance-streetline2-proc procedure-type received-submissions-type-code received-submissions-type-val registration-place-country result-framework-maximum-value-cur-notice result-framework-maximum-value-notice result-value-cur-lot result-value-cur-notice result-value-lot result-value-notice review-deadline-description-lot review-remedy-value review-remedy-value-cur security-clearence-deadline-lot sme-glo sme-lot sme-part subcontracting-value subcontracting-value-cur subcontracting-value-known-res submission-language submission-nonelectronic-description-lot submission-nonelectronic-lot submission-url-lot tender-payment-value-info-res tender-payment-value-res tender-validity-deadline-lot tender-validity-deadline-unit-lot tender-validity-deadline-value-lot tender-value tender-value-cur tender-value-cur-highest tender-value-cur-lowest tender-value-highest tender-value-lowest tenderer-legal-form-description-lot tenderer-legal-form-lot term-performance-lot total-value total-value-cur touchpoint-country-addinfo-lot touchpoint-country-addinfo-part touchpoint-country-buyer touchpoint-country-docprovider-lot touchpoint-country-docprovider-part touchpoint-country-employ-legis-lot touchpoint-country-employ-legis-part touchpoint-country-environ-legis-lot touchpoint-country-environ-legis-part touchpoint-country-financing touchpoint-country-fiscal-legis-lot touchpoint-country-fiscal-legis-part touchpoint-country-mediator-lot touchpoint-country-mediator-part touchpoint-country-paying touchpoint-country-reviewinfo-lot touchpoint-country-reviewinfo-part touchpoint-country-revieworg-lot touchpoint-country-revieworg-part touchpoint-country-serv-prov touchpoint-country-signatory touchpoint-country-sub-addinfo-lot touchpoint-country-sub-addinfo-part touchpoint-country-sub-buyer touchpoint-country-sub-docprovider-lot touchpoint-country-sub-docprovider-part touchpoint-country-sub-employ-legis-lot touchpoint-country-sub-employ-legis-part touchpoint-country-sub-environ-legis-lot touchpoint-country-sub-environ-legis-part touchpoint-country-sub-financing touchpoint-country-sub-fiscal-legis-lot touchpoint-country-sub-fiscal-legis-part touchpoint-country-sub-mediator-lot touchpoint-country-sub-mediator-part touchpoint-country-sub-paying touchpoint-country-sub-reviewinfo-lot touchpoint-country-sub-reviewinfo-part touchpoint-country-sub-revieworg-lot touchpoint-country-sub-revieworg-part touchpoint-country-sub-serv-prov touchpoint-country-sub-signatory touchpoint-country-sub-subcontractor touchpoint-country-sub-ted-esen touchpoint-country-sub-tender-eval-lot touchpoint-country-sub-tender-eval-part touchpoint-country-sub-tender-receip-lot touchpoint-country-sub-tender-receip-part touchpoint-country-sub-tenderer touchpoint-country-subcontractor touchpoint-country-ted-esen touchpoint-country-tender-eval-lot touchpoint-country-tender-eval-part touchpoint-country-tender-receip-lot touchpoint-country-tender-receip-part touchpoint-country-tenderer ubo-country ubo-country-sub value value-prize-cur-lot value-prize-lot values winner-city winner-contact-point winner-country winner-country-sub winner-decision-date winner-email winner-gateway winner-identifier winner-internet-address winner-listed winner-name winner-owner-nationality winner-partname winner-person winner-post-code winner-selection-status winner-size winner-touchpoint-city winner-touchpoint-contact-point winner-touchpoint-country winner-touchpoint-country-sub winner-touchpoint-email winner-touchpoint-gateway winner-touchpoint-internet-address winner-touchpoint-name winner-touchpoint-partname winner-touchpoint-post-code
 
-## TED classification-cpv IN (33* 85*) AND buyer-country IN (DEU) AND publication-date>=20260101 | 200 | 0.22s | 4315 | {}
-{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+## TED2 classification-cpv=33* AND buyer-country=DEU AND form-type=result AND publication-date>=20260101 SORT BY publication-date DESC | 200 | 0.62s | 30167 | {}
 
-## TED classification-cpv=33* AND place-of-performance=GUF AND publication-date>=20260101 | 200 | 1.79s | 78 | {}
-{"notices":[],"totalNoticeCount":0,"iterationNextToken":null,"timedOut":false}
 
-## TED classification-cpv=33* AND buyer-country=DEU AND form-type=result AND publication-date>=20260101 | 200 | 2.01s | 4315 | {}
-{"notices":[{"publication-number":"1003-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/1003-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/1003-2026/pdf","SPA":"https://ted.europa.eu/es/notice/1003-2026/pdf","CES":"https://ted.europa.eu
+{"total": 1742, "n": [{"place-of-performance": ["DE113", "DEU", "DE113", "DEU"], "notice-type": "can-standard", "publication-number": "912416-2026", "winner-country": ["DEU"], "total-value-cur": ["EUR"], "buyer-legal-type": ["pub-undert-ra"], "buyer-country": ["DEU"], "total-value": 617647.06, "received-submissions-type-val": ["2", "2", "0", "0", "0"], "procedure-type": "open", "classification-cpv": ["33111721", "33111721"], "contract-nature": ["supplies", "supplies"], "publication-date": "2026-12-31+01:00", "buyer-name": {"deu": ["medius KLINIKEN"]}, "received-submissions-type-code": ["tenders", "t-esubm", "t-oth-eea", "t-no-eea", "t-sme"]}, {"place-of-performance": ["DEZZZ", "DEZZZ", "DEU", "DEU", "DEZZZ", "DEU"], "notice-type": "can-standard", "publication-number": "912956-2026", "winner-country": ["DEU"], "total-value-cur": ["EUR"], "buyer-legal-type": ["pub-undert"], "buyer-country": ["DEU"], "total-value": 5162428.82, "received-submissions-type-val": ["1", "0", "1", "0", "0", "1"], "procedure-type": "neg-wo-call", "classification-cpv": ["33696500", "33696500"], "contract-nature": ["supplies", "supplies"], "publication-date": "2026-12-31+01:00", "buyer-name": {"deu": ["Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V., Berlin; Generalverwaltung: Hofgartenstraße 8, 80539 München; Administrativ verantwortlich: Max-Planck-Institut für molekulare Biomedizin vertreten durch die Warengruppenverantwortliche Martina Wieland"]}, "received-submissions-type-code": ["tenders", "t-sme", "t-large", "t-oth-eea", "t-no-eea", "t-esubm"]}, {"place-of-performance": ["DEU", "DEU", "DEU"], "notice-type": "can-standard", "publication-number": "911533-2026", "winner-country": ["DEU"], "total-value-cur": ["EUR"], "buyer-legal-type": ["body-pl"], "buyer-country": ["DEU"], "total-value": 0, "received-submissions-type-val": ["2", "2", "0", "0", "0", "0", "6", "6", "0", "1"], "procedure-type": "neg-w-call", "classification-cpv": ["33600000", "33600000", "33600000"], "contract-nature": ["supplies", "supplies", "supplies"], "publication-date": "2026-12-31+01:00", "buyer-name": {"deu": ["PBMG eG"]}, "received-submissions-type-code": ["t-esubm", "tenders", "t-no-eea", "t-oth-eea", "t-sme", "t-sme", "t-esubm", "tenders", "t-no-eea", "t-oth-eea"]}, {"place-of-performance": ["DE113", "DEU", "DE113", "DEU"], "notice-type": "can-standard", "publication-number": "911063-2026", "winner-country": ["DEU"], "total-value-cur": ["EUR"], "buyer-legal-type": ["body-pl-la"], "buyer-country": ["DEU"], "total-value": 374789.92, "received-submissions-type-val": ["2", "2", "0", "0", "0"], "procedure-type": "neg-w-call", "classification-cpv": ["33111721", "33111721"], "contract-nature": ["supplies", "supplies"], "publication-date": "2026-12-31+01:00", "buyer-name": {"deu": ["medius KLINIKEN"]}, "received-submissions-type-code": ["tenders", "t-esubm", "t-oth-eea", "t-no-eea", "t-sme"]}, {"place-of-performance": ["DE212", "DEU", "DE212", "DEU"], "notice-type": "can-standard", "publication-number": "912881-2026", "winner-country": ["DEU"], "total-value-cur": ["EUR"], "buyer-legal-type": ["org-sub"], "buyer-country": ["DEU"], "total-value": 5537700, "received-submissions-type-val": ["1", "0", "1", "0", "0", "0"], "procedure-type": "neg-wo-call", "classification-cpv": ["33113000", "33113100"], "contract-nature": ["supplies", "supplies"], "publication-date": "2026-12-31+01:00", "buyer-name": {"deu": ["Max-Planck_institut für Psychiatrie"]}, "received-submissions-type-code": ["tenders", "t-sme", "t-large", "t-oth-eea", "t-no-eea", "t-esubm"]}, {"place-of-performance": ["DE719", "DEU", "DE719", "DEU"], "notice-type": "can-standard", "publication-number": "907693-2026", "winner-country": ["DEU"], "total-value-cur": ["EUR"], "buyer-legal-type": ["pub-undert-ra"], "buyer-country": ["DEU"], "received-submissions-type-val": ["2", "2", "0", "0", "0", "0", "0", "0", "0"], "procedure-type": "open", "classification-cpv": ["33000000", "33100000", "33111720", "33000000", "33100000", "33111720"], "contract-nature": ["supplies", "supplies"], "publication-date": "2026-12-30+01:00", "buyer-name": {"deu": ["Main-Kinzig-Kliniken gGmbH"]}, "received-submissions-type-code": ["tenders", "t-esubm", "part-req", "t-sme", "t-oth-eea", "t-no-eea", "t-verif-inad", "t-no-verif", "t-verif-inad-low"]}]}
 
-## TED classification-cpv=33* AND buyer-country=KEN AND publication-date>=20250101 | 200 | 1.99s | 78 | {}
-{"notices":[],"totalNoticeCount":0,"iterationNextToken":null,"timedOut":false}
+## TED2 classification-cpv=33* AND buyer-country=POL AND form-type=competition AND publication-date>=20260101 SORT BY publication-date DESC | 200 | 1.92s | 17790 | {}
 
-## TED buyer-country=ALB AND publication-date>=20260101 | 200 | 2.00s | 4388 | {}
-{"notices":[{"publication-number":"28864-2026","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/28864-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/28864-2026/pdf","SPA":"https://ted.europa.eu/es/notice/28864-2026/pdf","CES":"https://ted.europ
 
-## TED fields | 200 | 0.18s | 14244 | {}
-{"notices":[{"publication-number":"912416-2026","classification-cpv":["33111721","33111721"],"buyer-name":{"deu":["medius KLINIKEN"]},"publication-date":"2026-12-31+01:00","links":{"xml":{"MUL":"https://ted.europa.eu/en/notice/912416-2026/xml"},"pdf":{"BUL":"https://ted.europa.eu/bg/notice/912416-2026/pdf","SPA":"https://ted.europa.eu/es/notice/912416-2026/pdf","CES":"https://ted.europa.eu/cs/notice/912416-2026/pdf","DAN":"https://ted.europa.eu/da/notice/912416-2026/pdf","DEU":"https://ted.europa.eu/de/notice/912416-2026/pdf","EST":"https://ted.europa.eu/et/notice/912416-2026/pdf","ELL":"https://ted.europa.eu/el/notice/912416-2026/pdf","ENG":"https://ted.europa.eu/en/notice/912416-2026/pdf","FRA":"https://ted.europa.eu/fr/notice/912416-2026/pdf","GLE":"https://ted.europa.eu/ga/notice/912416-2026/pdf","HRV":"https://ted.europa.eu/hr/notice/912416-2026/pdf","ITA":"https://ted.europa.eu/it/notice/912416-2026/pdf","LAV":"https://ted.europa.eu/lv/notice/912416-2026/pdf","LIT":"https://ted.europa.eu/lt/notice/912416-2026/pdf","HUN":"https://ted.europa.eu/hu/notice/912416-2026/pdf","MLT":"https://ted.europa.eu/mt/notice/912416-2026/pdf","NLD":"https://ted.europa.eu/nl/notice/912416-2026/pdf","POL":"https://ted.europa.eu/pl/notice/912416-2026/pdf","POR":"https://ted.europa.eu/pt/notice/912416-2026/pdf","RON":"https://ted.europa.eu/ro/notice/912416-2026/pdf","SLK":"https://ted.europa.eu/sk/notice/912416-2026/pdf","SLV":"https://ted.europa.eu/sl/notice/912416-2026/pdf","FIN":"https://ted.europa.eu/fi/notice/912416-2026/pdf","SWE":"https://ted.europa.eu/sv/notice/912416-2026/pdf"},"pdfs":{"DEU":"https://ted.europa.eu/de/notice/912416-2026/pdfs"},"html":{"BUL":"https://ted.europa.eu/bg/notice/-/detail/912416-2026","SPA":"https://ted.europa.eu/es/notice/-/detail/912416-2026","CES":"https://ted.europa.eu/cs/notice/-/detail/912416-2026","DAN":"https://ted.europa.eu/da/notice/-/detail/912416-2026","DEU":"https://ted.europa.eu/de/notice/-/detail/912416-2026","EST":"https://ted.europa.eu/et/notice/-/detail/912416-2026","ELL":"https://ted.europa.eu/el/notice/-/detail/912416-2026","ENG":"https://ted.europa.eu/en/notice/-/detail/912416-2026","FRA":"https://ted.europa.eu/fr/notice/-/detail/912416-2026","GLE":"https://ted.europa.eu/ga/notice/-/detail/912416-2026","HRV":"https://ted.europa.eu/hr/notice/-/detail/912416-2026","ITA":"https://ted.europa.eu/it/notice/-/detail/912416-2026","LAV":"https://ted.europa.eu/lv/notice/-/detail/912416-2026","LIT":"https://ted.europa.eu/lt/noti
+{"total": 17555, "n": [{"place-of-performance": ["PL911", "POL", "PL911", "POL"], "notice-type": "cn-standard", "procedure-type": "open", "publication-number": "911507-2026", "classification-cpv": ["38434000", "33124110", "33696500", "50421000", "38434000", "33696500", "33124110", "50421000"], "contract-nature": ["supplies", "supplies"], "buyer-legal-type": ["body-pl"], "publication-date": "2026-12-31+01:00", "buyer-name": {"pol": ["Samodzielny Publiczny Zakład Opieki Zdrowotnej Warszawa Wola –Śródmieście"]}, "buyer-country": ["POL"]}, {"place-of-performance": ["PL911", "POL", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "PL911", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL"], "notice-type": "cn-standard", "procedure-type": "open", "publication-number": "911615-2026", "classification-cpv": ["33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000", "33141000"], "contract-nature": ["supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies"], "buyer-legal-type": ["body-pl"], "publication-date": "2026-12-31+01:00", "buyer-name": {"pol": ["Szpital Bielański im. ks. Jerzego Popiełuszki Samodzielny Publiczny Zakład Opieki Zdrowotnej"]}, "buyer-country": ["POL"]}, {"place-of-performance": ["PL22A", "POL", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "PL22A", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL", "POL"], "notice-type": "cn-standard", "procedure-type": "open", "publication-number": "911358-2026", "classification-cpv": ["33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000"], "contract-nature": ["supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies"], "buyer-legal-type": ["body-pl"], "publication-date": "2026-12-31+01:00", "buyer-name": {"pol": ["GÓRNOŚLĄSKIE CENTRUM ZDROWIA DZIECKA im. św. JANA PAWŁA II Samodzielny Publiczny Szpital Kliniczny Nr 6 Śląskiego Uniwersytetu Medycznego w Katowicach"]}, "buyer-country": ["POL"]}]}
 
-## US {'country': 'KEN'} | 200 | 6.48s | 13088 | {}
-{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":2,"previous":null,"hasNext":true,"hasPrevious":false},"results":[{"id":null,"code":"R408","name":"SUPPORT- PROFESSIONAL: PROGRAM MANAGEMENT/SUPPORT","amount":36311117.2,"total_outlays":null},{"id":null,"code":"R706","name":"SUPPORT- MANAGEMENT: LOGISTICS SUPPORT","amount":35872229.35,"total_outlays":null},{"id":null,"code":"R497","name":"SUPPORT- PROFESSIONAL: PERSONAL SERVICES CONTRACTS","amount":6734900.01,"total_outlays":null},{"id":null,"code":"S206","name":"HOUSEKEEPING- GUARD","amount":5770000.0,"total_outlays":null},{"id":null,"code":"R425","name":"SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICA
+## TED2 place-of-performance=KEN AND publication-date>=20250101 SORT BY publication-date DESC | 200 | 0.25s | 14929 | {}
 
-## US {'country': 'TUV'} | 200 | 3.32s | 626 | {}
-{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":null,"previous":null,"hasNext":false,"hasPrevious":false},"results":[],"messages":["For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. ","'subawards' will be deprecated in the future. Set ‘spending_level’ to ‘subawards’ instead. See documentation for more information. "]}
 
-## US {'country': 'USA'} | 200 | 9.88s | 13418 | {}
-{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":2,"previous":null,"hasNext":true,"hasPrevious":false},"results":[{"id":null,"code":"Q201","name":"MEDICAL- MANAGED HEALTHCARE","amount":44582096103.72,"total_outlays":null},{"id":null,"code":"1905","name":"COMBAT SHIPS AND LANDING VESSELS","amount":41824771664.01,"total_outlays":null},{"id":null,"code":"1510","name":"AIRCRAFT, FIXED WING","amount":36774669358.65,"total_outlays":null},{"id":null,"code":"R425","name":"SUPPORT- PROFESSIONAL: ENGINEERING/TECHNICAL","amount":31118521603.65,"total_outlays":null},{"id":null,"code":"R499","name":"SUPPORT- PROFESSIONAL: OTHER","amount":28844023822.69,"total
+{"total": 69, "n": [{"place-of-performance": ["KEN", "KEN"], "notice-type": "can-standard", "publication-number": "903526-2026", "winner-country": ["KEN"], "total-value-cur": ["EUR"], "buyer-legal-type": ["pub-undert-cga"], "buyer-country": ["DEU"], "received-submissions-type-val": ["1", "1", "0", "1", "0", "0"], "procedure-type": "open", "classification-cpv": ["42513000", "42513100", "42513210", "42513220", "42513290", "42513000", "42513100", "42513210", "42513220", "42513290"], "contract-nature": ["supplies", "supplies"], "publication-date": "2026-12-28+01:00", "buyer-name": {"deu": ["Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH"]}, "received-submissions-type-code": ["tenders", "t-esubm", "t-oth-eea", "t-no-eea", "t-verif-inad", "t-verif-inad-low"]}, {"place-of-performance": ["KEN", "KEN"], "notice-type": "can-standard", "publication-number": "877463-2026", "winner-country": ["DNK"], "total-value-cur": ["DKK"], "buyer-legal-type": ["cga"], "buyer-country": ["DNK"], "total-value": 14929800, "received-submissions-type-val": ["3"], "procedure-type": "restricted", "classification-cpv": ["75211200", "71621000", "71800000", "72200000", "72230000", "72240000", "72246000", "75211200", "71621000", "71800000", "72200000", "72230000", "72240000", "72246000"], "contract-nature": ["services", "services"], "publication-date": "2026-12-17+01:00", "buyer-name": {"eng": ["Ministry of Foreign Affairs of Denmark"]}, "received-submissions-type-code": ["tenders"]}, {"place-of-performance": ["KEN", "KEN"], "notice-type": "cn-standard", "publication-number": "869833-2026", "total-value-cur": ["EUR"], "buyer-legal-type": ["eu-ins-bod-ag"], "buyer-country": ["KEN"], "total-value": 460000, "procedure-type": "restricted", "classification-cpv": ["90910000", "90910000"], "contract-nature": ["services", "services"], "publication-date": "2026-12-15+01:00", "buyer-name": {"eng": ["European External Action Service (EEAS)"]}}]}
 
-## US {'country': 'USA', 'state': 'PR'} | 200 | 4.71s | 13331 | {}
-{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":2,"previous":null,"hasNext":true,"hasPrevious":false},"results":[{"id":null,"code":"Y1KB","name":"CONSTRUCTION OF CANALS","amount":1080130861.4,"total_outlays":null},{"id":null,"code":"8415","name":"CLOTHING, SPECIAL PURPOSE","amount":280029267.13,"total_outlays":null},{"id":null,"code":"Y1LB","name":"CONSTRUCTION OF HIGHWAYS, ROADS, STREETS, BRIDGES, AND RAILWAYS","amount":94475242.69,"total_outlays":null},{"id":null,"code":"Z2JZ","name":"REPAIR OR ALTERATION OF MISCELLANEOUS BUILDINGS","amount":93594758.92,"total_outlays":null},{"id":null,"code":"8405","name":"OUTERWEAR, MEN'S","amount":71286857.
+## TED2 place-of-performance=FRY1* AND publication-date>=20260101 | 200 | 1.67s | 9492 | {}
 
-## US {'country': 'GLP'} | 200 | 4.60s | 626 | {}
-{"category":"psc","spending_level":"transactions","limit":100,"page_metadata":{"page":1,"next":null,"previous":null,"hasNext":false,"hasPrevious":false},"results":[],"messages":["For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. ","'subawards' will be deprecated in the future. Set ‘spending_level’ to ‘subawards’ instead. See documentation for more information. "]}
 
-## WB contracts | 200 | 0.37s | 2148 | {}
+{"total": 777, "n": [{"place-of-performance": ["FRY10", "FRA", "FRY10", "FRY10", "FRY10", "FRA", "FRA", "FRA"], "notice-type": "can-standard", "publication-number": "188-2026", "winner-country": ["FRA", "FRA", "FRA", "FRA"], "total-value-cur": ["EUR"], "buyer-country": ["FRA"], "total-value": 4300000, "received-submissions-type-val": ["6", "6", "6"], "procedure-type": "neg-w-call", "classification-cpv": ["79311000", "79311000", "79310000", "79311000"], "contract-nature": ["services", "services", "services", "services"], "publication-date": "2026-01-02+01:00", "buyer-name": {"fra": ["Syndicat Mixte d'Electricité de la Guadeloupe"]}, "received-submissions-type-code": ["t-esubm", "t-esubm", "t-esubm"]}, {"place-of-performance": ["FRY10", "FRA", "anyw"], "notice-type": "pin-cfc-standard", "publication-number": "5677-2026", "total-value-cur": ["EUR"], "buyer-legal-type": ["body-pl"], "buyer-country": ["FRA"], "total-value": 0, "procedure-type": "oth-mult", "classification-cpv": ["79713000", "79713000"], "contract-nature": ["services", "services"], "publication-date": "2026-01-07+01:00", "buyer-name": {"fra": ["Institut d'émission des départements d'outre-mer (IEDOM),"]}}]}
+
+## TED2 place-of-performance=FRY4* AND publication-date>=20260101 | 200 | 0.33s | 5427 | {}
+
+
+{"total": 1307, "n": [{"place-of-performance": ["FRY40", "FRA", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRY40", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA"], "notice-type": "can-standard", "publication-number": "1031-2026", "winner-country": ["FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA", "FRA"], "total-value-cur": ["EUR"], "buyer-legal-type": ["pub-undert"], "buyer-country": ["FRA"], "total-value": 6002925.75, "received-submissions-type-val": ["2", "2", "7", "3", "12", "6", "4", "3", "6", "4", "3", "4", "7"], "procedure-type": "open", "classification-cpv": ["45000000", "45223220", "45261100", "45421000", "45421000", "45432111", "45311200", "45315600", "45232460", "45421141", "45421000", "45313100", "45261215", "45112700"], "contract-nature": ["works", "works", "works", "works", "works", "works", "works", "works", "works", "works", "works", "works", "works", "works"], "publication-date": "2026-01-02+01:00", "buyer-name": {"fra": ["SEMADER"]}, "received-submissions-type-code": ["t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm", "t-esubm"]}]}
+
+## TED2 place-of-performance=FI200 AND publication-date>=20260101 | 200 | 1.98s | 4723 | {}
+
+
+{"total": 119, "n": [{"place-of-performance": ["FI200", "FIN", "FI200", "FIN"], "notice-type": "cn-social", "publication-number": "9656-2026", "total-value-cur": ["EUR"], "buyer-legal-type": ["ra"], "buyer-country": ["FIN"], "total-value": 3600000, "procedure-type": "open", "classification-cpv": ["80580000", "80580000", "80500000", "80510000", "80521000"], "contract-nature": ["services", "services"], "publication-date": "2026-01-08+01:00", "buyer-name": {"swe": ["Ålands landskapsregering"]}}]}
+
+## TED2 place-of-performance=GRL AND publication-date>=20240101 | 200 | 0.76s | 4789 | {}
+
+
+{"total": 54, "n": [{"place-of-performance": ["DNK", "GRL", "DNK", "GRL"], "notice-type": "cn-standard", "publication-number": "22956-2024", "total-value-cur": ["DKK"], "buyer-legal-type": ["body-pl"], "buyer-country": ["DNK"], "total-value": 0, "procedure-type": "restricted", "classification-cpv": ["71300000", "71200000", "71310000", "71300000", "71200000", "71310000"], "contract-nature": ["services", "services"], "publication-date": "2024-01-12Z", "buyer-name": {"dan": ["Naviair"]}}]}
+
+## TED2 buyer-country IN (GRL FRO) AND publication-date>=20240101 | 200 | 1.47s | 4896 | {}
+
+
+{"total": 10, "n": [{"place-of-performance": ["DNK", "DNK", "DNK"], "notice-type": "cn-social", "procedure-type": "oth-single", "publication-number": "475725-2024", "classification-cpv": ["85100000", "85121270", "85142100", "85172000", "85100000", "85100000", "85142100", "85172000", "85121270"], "contract-nature": ["services", "services", "services"], "publication-date": "2024-08-07+02:00", "buyer-name": {"dan": ["Direktoratet for Kriminalforsorgen", "Kriminalforsorgen i Grønland"]}, "buyer-country": ["DNK", "GRL"]}]}
+
+## TED2 buyer-country=GBR AND publication-date>=20260101 | 200 | 0.69s | 4693 | {}
+
+
+{"total": 152, "n": [{"place-of-performance": ["GBR", "GBR"], "notice-type": "cn-standard", "publication-number": "5836-2026", "total-value-cur": ["GBP"], "buyer-legal-type": ["la"], "buyer-country": ["GBR"], "total-value": 20000000, "procedure-type": "open", "classification-cpv": ["79600000", "79600000"], "contract-nature": ["services", "services"], "publication-date": "2026-01-07+01:00", "buyer-name": {"eng": ["Causeway Coast and Glens Borough Council"]}}]}
+
+## TED2 buyer-country=TUR AND publication-date>=20260101 | 429 | 0.18s | 169 | {'Content-Type': 'text/html', 'Content-Length': '169', 'Connection': 'close', 'Date': 'Thu, 31 Dec 2026 09:58:58 GMT', 'Content-Security-Policy': "default-src 'self' ted.europa.eu tedweb.api.ted.europa.eu api.ted.europa.eu europa.eu webtools.europa.eu jackson.webtools.europa.eu gisco-services.ec.europa.eu analytics.webanalytics.op.europa.eu dashboard.tech.ec.europa.eu *.token.awswaf.com *.captcha.awswaf.com *.captcha-sdk.awswaf.com blob: data: 'unsafe-inline' 'unsafe-eval'; frame-src 'self' ted.europa.eu tedweb.api.ted.europa.eu api.ted.europa.eu europa.eu webtools.europa.eu jackson.webtools.europa.eu gisco-services.ec.europa.eu analytics.webanalytics.op.europa.eu dashboard.tech.ec.europa.eu *.token.awswaf.com *.captcha.awswaf.com *.captcha-sdk.awswaf.com blob: data: https://helpdesk.op.europa.eu", 'Vary': 'Origin', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Via': '1.1 2927b85ce4a84f13b084e27bd2ce3950.cloudfront.net (CloudFront), 1.1 327f096e9672227dba0db315044c3d8c.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'DUB2-P1', 'X-Frame-Options': 'SAMEORIGIN', 'X-Cache': 'Error from cloudfront', 'X-Amz-Cf-Id': 'Zt2JnQ1AGj_Lyyo9yqiA5UgAbssbbhayc0LRCNpPdXB5_Y1eys0yFw=='}
+
+
+<html>
+<head><title>429 Too Many Requests</title></head>
+<body>
+<center><h1>429 Too Many Requests</h1></center>
+<hr><center>nginx/1.31.9</center>
+</body>
+</html>
+JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+## TED2 buyer-country=GEO AND publication-date>=20260101 | 200 | 1.13s | 5014 | {}
+
+
+{"total": 17, "n": [{"place-of-performance": ["GEO", "GEO", "GEO", "GEO", "GEO", "GEO", "GEO"], "notice-type": "cn-standard", "procedure-type": "open", "publication-number": "111189-2026", "classification-cpv": ["33100000", "33100000", "33100000", "33100000", "33100000", "33100000", "33100000"], "contract-nature": ["supplies", "supplies", "supplies", "supplies", "supplies", "supplies", "supplies"], "buyer-legal-type": ["body-pl"], "publication-date": "2026-02-17+01:00", "buyer-name": {"eng": ["Ministry of Internally Displaced Persons from the Occupied Territories, Labour, Health and Social Affairs of Georgia"]}, "buyer-country": ["GEO"]}]}
+
+## TED2 buyer-country=UKR AND publication-date>=20260101 | 200 | 0.69s | 4640 | {}
+
+
+{"total": 119, "n": [{"place-of-performance": ["UKR", "UKR"], "notice-type": "cn-standard", "publication-number": "81-2026", "total-value-cur": ["UAH"], "buyer-legal-type": ["body-pl-ra"], "buyer-country": ["UKR"], "total-value": 22410082.33, "procedure-type": "open", "classification-cpv": ["42910000", "42912330", "42910000", "42912330"], "contract-nature": ["supplies", "supplies"], "publication-date": "2026-01-02+01:00", "buyer-name": {"eng": ["Department for International Cooperation and European Integration of Rivne Regional State Administration"]}}]}
+
+## TED2 buyer-country=MKD AND publication-date>=20260101 | 200 | 1.31s | 4539 | {}
+
+
+{"total": 1351, "n": [{"place-of-performance": ["MK008", "MKD", "MK008", "MK008", "MK008", "MK008", "MKD", "MKD", "MKD", "MKD"], "notice-type": "cn-standard", "procedure-type": "open", "publication-number": "9-2026", "classification-cpv": ["34330000", "34330000", "34330000", "34330000", "34330000"], "contract-nature": ["supplies", "supplies", "supplies", "supplies", "supplies"], "buyer-legal-type": ["body-pl-cga"], "publication-date": "2026-01-02+01:00", "buyer-name": {"eng": ["JP Ulici i patishta-Skopje"]}, "buyer-country": ["MKD"]}]}
+
+## TED2 place-of-performance=PYF AND publication-date>=20240101 | 200 | 0.69s | 4829 | {}
+
+
+{"total": 48, "n": [{"place-of-performance": ["FRA", "PYF"], "notice-type": "cn-standard", "procedure-type": "open", "publication-number": "133110-2024", "classification-cpv": ["79713000", "79713000", "79713000", "79713000"], "contract-nature": ["services", "services", "services", "services"], "buyer-legal-type": ["pub-undert-cga"], "publication-date": "2024-03-05Z", "buyer-name": {"fra": ["Groupe France Télévisions"]}, "buyer-country": ["FRA"]}]}
+
+## TED2 place-of-performance=TUV AND publication-date>=20240101 | 200 | 1.32s | 4945 | {}
+
+
+{"total": 3, "n": [{"place-of-performance": ["COK", "FJI", "FSM", "KIR", "MHL", "NIU", "NRU", "PLW", "SLB", "TON", "TUV", "VUT", "WSM"], "notice-type": "can-standard", "publication-number": "112390-2024", "total-value-cur": ["EUR"], "buyer-legal-type": ["8"], "buyer-country": ["FJI"], "total-value": 600000, "procedure-type": "restricted", "classification-cpv": ["79416200"], "contract-nature": ["services"], "publication-date": "2024-02-23+01:00", "buyer-name": {"eng": ["European Union, represented by the European Commission, on behalf of and for the account of Fiji"]}}]}
+
+## Comext | 200 | 1.36s | 86369 | {}
+DATAFLOW,LAST UPDATE,freq,reporter,partner,product,flow,indicators,TIME_PERIOD,OBS_VALUE
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,EU27_2020,AD,30,2,VALUE_IN_EUROS,2025,53842498
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,EU27_2020,AD,8471,2,VALUE_IN_EUROS,2025,14833093
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,EU27_2020,AD,9018,2,VALUE_IN_EUROS,2025,11356673
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,
+
+partners 30
+
+## Comext members | 200 | 1.43s | 644 | {}
+DATAFLOW,LAST UPDATE,freq,reporter,partner,product,flow,indicators,TIME_PERIOD,OBS_VALUE
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,DE,EXT_EU27_2020,30,1,VALUE_IN_EUROS,2025,20877212850
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,DE,INT_EU27_2020,30,1,VALUE_IN_EUROS,2025,52451357635
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,DE,WORLD,30,1,VALUE_IN_EUROS,2025,73328570485
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,MT,EXT_EU27_2020,30,1,VALUE_IN_EUROS,2025,401807798
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,MT,INT_EU27_2020,30,1,VALUE_IN_EUROS,2025,192688150
+ESTAT:DS-045409(1.0),16/12/26 11:00:00,A,MT,WORLD,30,1,VALUE_IN_EUROS,2025,594495948
+
+
+## US agency | 200 | 2.76s | 3209 | {}
+{"category":"awarding_subagency","spending_level":"transactions","limit":10,"page_metadata":{"page":1,"next":2,"previous":null,"hasNext":true,"hasPrevious":false},"results":[{"id":315,"code":"DOS","name":"Department of State","agency_id":21,"agency_abbreviation":"DOS","agency_name":"Department of State","agency_slug":"department-of-state","subagency_slug":"department-of-state","amount":58226115.23,"total_outlays":null},{"id":1188,"code":"USA","name":"Department of the Army","agency_id":126,"agency_abbreviation":"DOD","agency_name":"Department of Defense","agency_slug":"department-of-defense","subagency_slug":"department-of-the-army","amount":37965417.86,"total_outlays":null},{"id":1196,"code":"USAF","name":"Department of the Air Force","agency_id":126,"agency_abbreviation":"DOD","agency_name":"Department of Defense","agency_slug":"department-of-defense","subagency_slug":"department-of-th
+
+## US countries | 422 | 0.38s | 93 | {'Content-Type': 'application/json', 'Content-Length': '93', 'Vary': 'Accept, Cookie, origin', 'Allow': 'POST, OPTIONS', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin', 'Access-Control-Allow-Credentials': 'true', 'Date': 'Thu, 31 Dec 2026 09:59:09 GMT', 'Connection': 'close', 'Set-Cookie': 'AWSALB=B0YR7YY9W+P1cPLjmZ6TxVr+rscfRxEclaudFszrw9gfTchE9KlcRrzLkRA9k/ypVE7q7ZH6n5MgsbRrWB6Ej0OgcOkeRMzKwEjCoUEHItXPqEqNLUWBggacK9pN; Expires=Thu, 07 Jan 2027 09:59:09 GMT; Path=/', 'Alt-Svc': 'h3=":443"; ma=93600', 'Strict-Transport-Security': 'max-age=31536000'}
+{"detail":"Field 'filters|place_of_performance_locations' value '[]' is below min '1' items"}
+
+## US foreign countries | 422 | 0.13s | 93 | {'Content-Type': 'application/json', 'Content-Length': '93', 'Vary': 'Accept, Cookie, origin', 'Allow': 'POST, OPTIONS', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin', 'Access-Control-Allow-Credentials': 'true', 'Date': 'Thu, 31 Dec 2026 09:59:09 GMT', 'Connection': 'close', 'Set-Cookie': 'AWSALB=coImZIZ9ompulj6RJZvT0NNQT3vT5sQOlMgDl4/46USFqIcOtQvGYyitF11dz+azwQPjVn0UxPMyNq74Lm9py/+qaGwyx8kftB6aTQj/qUwkDRB9jHg1+2J9TY1i; Expires=Thu, 07 Jan 2027 09:59:09 GMT; Path=/', 'Alt-Svc': 'h3=":443"; ma=93600', 'Strict-Transport-Security': 'max-age=31536000'}
+{"detail":"Field 'filters|place_of_performance_locations' value '[]' is below min '1' items"}
+
+## WB 2025 | 200 | 0.43s | 1138 | {}
 {
-  "count": 303884,
+  "count": 46378,
   "data": [
     {
-      "as_of_date": "31-Dec-2026",
-      "borrower_contract_reference_number": "UDP PPG-QCBS-2016-4-12",
-      "borrower_country": "Kyrgyz Republic",
-      "borrower_country_code": "KG",
-      "contract_description": "Technical Supervision of construction in pilot Schools and Kindergartens",
-      "contract_signing_date": "19-May-2022",
-      "fiscal_year": 2022,
-      "contract_signed___calendar_year": 2022,
-      "procurement_category": "Consultant Services",
-      "procurement_method": "Quality And Cost-Based Selection",
-      "project_global_practice": "Public Admin;Energy & Extractives;Transportation;Water/Sanit/Waste",
-      "project_id": "P151416",
-      "project_name": "Urban Development Project",
-      "region": "Europe and Central Asia",
-      "review_type": "Prior",
-      "supplier": "M/S. AIRES INGEGNERIA",
-      "supplier_contract_amount_usd": 161538.89,
-      "supplier_country": "Italy",
-      "supplier_country_code": "IT",
-      "supplier_id": "316882",
-      "wb_contract_number": "1543858"
-    },
-    {
-      "as_of_date": "31-Dec-2026",
-      "borrower_contract_reference_number": "UDP PPG-QCBS-2016-4-12",
-      "borrower_country": "Kyrgyz Republic",
-      "borrower_country_code": "KG",
-      "contract_description": "Technical Supervision of construction in pilot Schools and Kindergartens",
-      "contract_signing_date": "19-May-2022",
-      "fiscal_year": 2022,
-      "contract_signed___calendar_year": 2022,
-      "procurement_category": "Consultant Services",
-      "procurement_method": "Quality And Cost-Based Selection",
-      "project_global_practice": "Public Admin;Energy & Extractives;Transportation;Water/Sanit/Waste",
-      "project_id": "P151416",
-      "project_name": "Urban Development Project",
-      "region": "Europe and Central Asia",
-      "review_type": "Prior",
-      "supplier": "ALL INGEGNERIA",
-      "supplier_contract_amount_usd": 161538.89,
-      "supplier_country": "Italy",
-      "supplier_country_code": "IT",
-      "supplier_id": "325453",
-      "wb_contract_number": "1543858"
-    }
-  ]
-}
 
-## WB contracts 1000 | 200 | 0.29s | 1045093 | {}
+## WB 2026 | 200 | 0.28s | 1024 | {}
 {
-  "count": 303884,
+  "count": 36663,
   "data": [
     {
-      "as_of_date
 
-## WB contracts Kenya | 200 | 3.22s | 2060 | {}
+## WB 2027 | 200 | 0.30s | 1012 | {}
 {
-  "count": 4893,
+  "count": 9633,
   "data": [
     {
-      "as_of_date": "31-Dec-2026",
-      "borrower_contract_reference_number": "KE-MOWASCO-16771-CW-RFB",
-      "borrower_country": "Kenya",
-      "borrower_country_code": "KE",
-      "contract_description": "REHABILITATION OF THE KIPEVU WASTEWATER TREATMENT PLANT \n(WWTP and Pumping Stations)\n",
-      "contract_signing_date": "09-Sep-2019",
-      "fiscal_year": 2020,
-      "contract_signed___calendar_year": 2019,
-      "procurement_category": "Works",
-      "procurement_method": "Request for Bids",
-      "project_global_practice": "Water/Sanit/Waste",
-      "project_id": "P156634",
-      "project_name": "Water and Sanitation Development Project",
-      "region": "Eastern and Southern Africa",
-      "review_type": "Post",
-      "supplier": "WARDY COMMUNICATIONS LIMITED",
-      "supplier_contract_amount_usd": 3114490.9,
-      "supplier_country": "Kenya",
-      "supplier_country_code": "KE",
-      "supplier_id": "398554",
-      "wb_contract_number": "1588770"
-    },
-    {
-      "as_of_date": "31-Dec-2026",
-      "borrower_contract_reference_number": "KE-MOWASCO-16772-CW-RFB",
-      "borrower_country": "Kenya",
-      "borrower_country_code": "KE",
-      "contract_description": "IMPROVEMENT OF STORMWATER OUTLETS & COMBINED SEWER OVERFLOWS IN MOMBASA ISLAND",
-      "contract_signing_date": "09-Dec-2019",
-      "fiscal_year": 2020,
-      "contract_signed___calendar_year": 2019,
-      "procurement_category": "W
 
-## WB projects | 200 | 0.69s | 2404 | {}
-{"rows":2,"os":"0","page":"1","total":"2666","projects":{"P505244":{"id":"P505244","project_name":"Boosting Green Finance, Investment and Trade in Rwanda","totalamt":"200,000,000","countrycode":["RW"],"countryshortname":"Rwanda","sector1":{"Name":"","Percent":0},"theme1":"!$!0","totalcommamt":"200,000,000","boardapprovaldate":"2024-12-20T00:00:00Z","closingdate":"12/20/2025 12:00:00 AM","url":"https://projects.worldbank.org/en/projects-operations/project-detail/P505244","project_abstract":{"cdata!":"The development objective of the Boosting Green Finance, Investment and Trade in Rwanda Project is to support reforms aimed at creating a level playing field and mobilizing investment, particularly green. The is aligned with the GoR’s vision for transformative growth, targeting the advancement of private sector-led and eco-conscious development as encapsulated in Rwanda’s Vision 2050. This programmatic DPF series is structured around a comprehensive reform agenda that addresses key barriers impeding private sector investment and green growth. entral to this operation is its alignment with the World Bank Group’s Country Partnership Framework (CPF) for Rwanda for FY2021–2026, focusing on mobilizing private capital, enlarging the private sector’s economic footprint, and promoting green growth. This operation is aligned with the goals of the Paris Agreement. This DPF aims to stimulate green, private sector-led growth that is aligned with Rwanda’s priorities for climate mitigation, adaptation, and resilience.  The design of this operation gives continuity to the reforms initiated in the first year of the series. It embodies lessons learned from implementing previous DPF operations in Rwanda, particularly from the Human Capital for Inclusive Growth programmatic DPF series. It has the following two pillars: (i) Creating a level playing field; and (ii) Mobilizing investment, particularly green."}},"P176429":{"id":"P176429","project_name":"Chattogram Water Supply Improvement Project","totalamt":"280,000,000","impagency":"Chattogram Water Supply and Sewerage Authority","countrycode":["BD"],"countryshortname":"Bangladesh","sector1":{"Name":"","Percent":0},"theme1":"!$!0","totalcommamt":"280,000,000","boardapprovaldate":"2024-12-19T00:00:00Z","closingdate":"12/31/2030 12:00:00 AM","url":"https://projects.worldbank.org/en/projects-operations/project-detail/P176429"}},"facets":{}}
+## WB projects 500 | 200 | 2.23s | 746074 | {}
+{"rows":500,"os":"0","page":"1","total":"2666","projects":{"P505244":{"id":"P505244","project_name":"Boosting Green Finance, Investment and Trade in Rwanda","countrycode":["RW"],"countryshortname":"Rwanda","totalcommamt":"200,000,000","closingdate":"12/20/2025 12:00:00 AM","url":"https://projects.worldbank.org/en/projects-operations/project-detail/P505244","project_abstract":{"cdata!":"The development objective of the Boosting Green Finance, Investment and Trade in Rwanda Project is to support reforms aimed at creating a level playing field and mobilizing investment, particularly green. The is aligned with the GoR’s vision for transformative growth, targeting the advancement of private sector-led and eco-conscious development as encapsulated in Rwanda’s Vision 2050. This programmatic DPF series is structured around a comprehensive reform agenda that addresses key barriers impeding private sector investment and green growth. entral to this operation is its alignment with the World Bank Group’s Country Partnership Framework (CPF) for Rwanda for FY2021–2026, focusing on mobilizing private capital, enlarging the private sector’s economic footprint, and promoting green growth. This operation is aligned with the goals of the Paris Agreement. This DPF aims to stimulate green, private sector-led growth that is aligned with Rwanda’s priorities for climate mitigation, adaptation, and resilience.  The design of this operation gives continuity to the reforms initiated in the first year o
 
-## WDI | 200 | 0.19s | 53272 | {}
-[{"page":1,"pages":1,"per_page":400,"total":241,"sourceid":null,"lastupdated":"2026-12-16"},[{"indicator":{"id":"SH.XPD.CHEX.GD.ZS","value":"Current health expenditure (% of GDP)"},"country":{"id":"ZH","value":"Africa Eastern and Southern"},"countryiso3code":"AFE","date":"2023","value":5.58186957247649,"obs_status":"","decimal":2},{"indicator":{"id":"SH.XPD.CHEX.GD.ZS","value":"Current health expenditure (% of GDP)"},"country":{"id":"ZI","value":"Africa Western and Central"},"countryiso3code":"AFW","date":"2023","value":4.14154431779288,"obs_status":"","decimal":2},{"indicator":{"id":"SH.XPD.CHEX.GD.ZS","value":"Current health expenditure (% of GDP)"},"country":{"id":"1A","value":"Arab World
+KEYS {'id', 'sectorcode', 'url', 'sector_namecode', 'mjsector', 'mjsector_namecode', 'countrycode', 'project_name', 'impagency', 'totalcommamt', 'closingdate', 'sector', 'countryshortname', 'project_abstract'}362
+## WDI SH.XPD.CHEX.CD | 200 | 0.42s | 102 | {}
 
-## UNGM | 403 | 0.29s | 1233 | {'Content-Type': 'text/html', 'Strict-Transport-Security': 'max-age=15552000; includeSubDomains', 'X-Frame-Options': 'SAMEORIGIN', 'Date': 'Thu, 31 Dec 2026 09:56:45 GMT', 'Content-Length': '1233', 'Via': '1.1 google', 'Vary': 'Accept-Encoding', 'Set-Cookie': 'GCLB=COvklPapqoTYTxAD; path=/; HttpOnly; expires=Thu, 31-Dec-2026 10:11:45 GMT', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000', 'Connection': 'close'}
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta http-equiv="Content-Type" cont
+
+[{"message":[{"id":"120","key":"Invalid value","value":"The provided parameter value is not valid"}]}]
+## WDI SH.MED.BEDS.ZS | 200 | 0.12s | 51907 | {}
+
+
+Hospital beds (per 1,000 people) | 249 | 2023
+## WDI SE.XPD.TOTL.GD.ZS | 200 | 0.06s | 59597 | {}
+
+
+Government expenditure on education, total (% of GDP) | 249 | 2025
+## WDI IS.RRS.TOTL.KM | 200 | 0.11s | 22985 | {}
+
+
+Rail lines (total route-km) | 116 | 2021
+## WDI IS.AIR.PSGR | 200 | 0.29s | 48618 | {}
+
+
+Air transport, passengers carried | 233 | 2023
+## WDI IS.SHP.GOOD.TU | 200 | 0.16s | 48556 | {}
+
+
+Container port traffic (TEU: 20 foot equivalent units) | 210 | 2024
+## WDI EG.ELC.RNEW.ZS | 200 | 0.11s | 63147 | {}
+
+
+Renewable electricity output (% of total electricity output) | 257 | 2021
+## WDI EG.USE.ELEC.KH.PC | 200 | 0.12s | 45038 | {}
+
+
+Electric power consumption (kWh per capita) | 194 | 2025
+## WDI AG.LND.AGRI.ZS | 200 | 0.08s | 56670 | {}
+
+
+Agricultural land (% of land area) | 258 | 2024
+## WDI SH.H2O.BASW.ZS | 200 | 0.08s | 66389 | {}
+
+
+People using at least basic drinking water services (% of population) | 262 | 2024
+## WDI SH.STA.BASS.ZS | 200 | 0.15s | 65490 | {}
+
+
+People using at least basic sanitation services (% of population) | 262 | 2024
+## WDI IT.NET.BBND.P2 | 200 | 0.10s | 58742 | {}
+
+
+Fixed broadband subscriptions (per 100 people) | 256 | 2025
+## WDI IT.CEL.SETS.P2 | 200 | 0.06s | 60193 | {}
+
+
+Mobile cellular subscriptions (per 100 people) | 262 | 2025
+## WDI MS.MIL.XPND.CD | 200 | 0.06s | 46738 | {}
+
+
+Military expenditure (current USD) | 213 | 2025
+## WDI NV.IND.TOTL.ZS | 200 | 0.15s | 62140 | {}
+
+
+Industry (including construction), value added (% of GDP) | 256 | 2025
+## WDI NY.GDP.TOTL.RT.ZS | 200 | 0.11s | 59703 | {}
+
+
+Total natural resources rents (% of GDP) | 262 | 2021
+## WDI NY.GDP.MINR.RT.ZS | 200 | 0.14s | 54061 | {}
+
+
+Mineral rents (% of GDP) | 262 | 2021
+## WDI NY.GDP.PETR.RT.ZS | 200 | 0.16s | 50746 | {}
+
+
+Oil rents (% of GDP) | 248 | 2021
+## WDI ST.INT.ARVL | 200 | 0.07s | 54333 | {}
+
+
+International tourism, number of arrivals | 250 | 2020
+## WDI AG.LND.FRST.ZS | 200 | 0.08s | 55946 | {}
+
+
+Forest area (% of land area) | 262 | 2024
+## WDI SE.PRM.ENRL | 200 | 0.10s | 51460 | {}
+
+
+Primary education, pupils | 259 | 2025
+## WDI SL.TLF.TOTL.IN | 200 | 0.07s | 45954 | {}
+
+
+Labor force, total | 235 | 2025
+## WDI FS.AST.PRVT.GD.ZS | 200 | 0.06s | 54501 | {}
+
+
+Domestic credit to private sector (% of GDP) | 234 | 2025
+## WDI BX.GSR.CCIS.CD | 200 | 0.42s | 53001 | {}
+
+
+ICT service exports (BoP, current US$) | 238 | 2025
+## WDI TM.VAL.ICTG.ZS.UN | 200 | 0.15s | 53305 | {}
+
+
+ICT goods imports (% total goods imports) | 242 | 2024
+## WDI TX.VAL.TECH.CD | 200 | 0.12s | 50454 | {}
+
+
+High-technology exports (current US$) | 234 | 2025
+## WDI EG.IMP.CONS.ZS | 200 | 0.11s | 42943 | {}
+
+
+Energy imports, net (% of energy use) | 192 | 2024
+## WDI EG.USE.COMM.FO.ZS | 200 | 0.14s | 50542 | {}
+
+
+Fossil fuel energy consumption (% of total) | 227 | 2024
+## WDI SP.URB.GROW | 200 | 0.07s | 57621 | {}
+
+
+Urban population growth (annual %) | 265 | 2025
+## WDI IS.SHP.GCNW.XQ | 200 | 0.16s | 41024 | {}
+
+
+Liner shipping connectivity index (maximum value in 2004 = 100) | 169 | 2021
+## WDI IP.PAT.RESD | 200 | 0.19s | 33815 | {}
+
+
+Patent applications, residents | 172 | 2024
+## WDI NE.GDI.FTOT.CD | 200 | 0.10s | 50398 | {}
+
+
+Gross fixed capital formation (current US$) | 221 | 2025
+## WDI TM.VAL.FOOD.ZS.UN | 200 | 0.06s | 56044 | {}
+
+
+Food imports (% of merchandise imports) | 246 | 2025
+## WDI SH.DYN.MORT | 200 | 0.06s | 53488 | {}
+
+
+Mortality rate, under-5 (per 1,000 live births) | 244 | 2024
+## WDI SP.POP.65UP.TO.ZS | 200 | 0.11s | 63833 | {}
+
+
+Population ages 65 and above (% of total population) | 265 | 2025
+## WDI EN.ATM.PM25.MC.M3 | 200 | 0.06s | 64171 | {}
+
+
+PM2.5 air pollution, mean annual exposure (micrograms per cubic meter) | 248 | 2023
+## WDI LP.LPI.INFR.XQ | 200 | 0.15s | 59751 | {}
+
+
+Logistics performance index: Quality of trade and transport-related infrastructure (1=low to 5=high) | 217 | 2022
+## WDI GB.XPD.RSDV.GD.ZS | 200 | 0.07s | 44866 | {}
+
+
+Research and development expenditure (% of GDP) | 196 | 2025
+## WDI NV.IND.MANF.CD | 200 | 1.47s | 56580 | {}
+
+
+Manufacturing, value added (current US$) | 251 | 2025
+## WDI NV.AGR.TOTL.CD | 200 | 0.19s | 62574 | {}
+
+
+Agriculture, forestry, and fishing, value added (current US$) | 254 | 2025
+## WDI NV.SRV.TOTL.CD | 200 | 0.15s | 55785 | {}
+
+
+Services, value added (current US$) | 253 | 2025
+## WDI AG.CON.FERT.ZS | 200 | 0.29s | 61038 | {}
+
+
+Fertilizer consumption (kilograms per hectare of arable land) | 248 | 2024
+## WDI SH.MED.PHYS.ZS | 200 | 0.08s | 52718 | {}
+
+
+Physicians (per 1,000 people) | 256 | 2023
