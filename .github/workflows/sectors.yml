@@ -24,15 +24,18 @@ jobs:
           git add sectors; git diff --cached --quiet && exit 0
           git commit -q -m "Sector data of $(date -u +%F)"
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 10; done; exit 1
-      - run: python -u scripts/sectors.py ted
-      - name: Save the second part
-        if: always()
+      - name: Read TED and save after every round
         run: |
-          git config user.name "TendersGo data"; git config user.email "contact@tendersgo.com"
-          for f in sectors/*.json; do python -m json.tool "$f" > /dev/null; done
-          git add sectors; git diff --cached --quiet && exit 0
-          git commit -q -m "Sector data of $(date -u +%F)"
-          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 10; done; exit 1
+          for round in 1 2 3 4 5 6 7; do
+            python -u scripts/sectors.py ted
+            for f in sectors/*.json; do python -m json.tool "$f" > /dev/null; done
+            git add sectors
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Sector data of $(date -u +%F)"
+              for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 10; done
+            fi
+            [ -f sectors-more.txt ] || break
+          done
       - name: Open or close the issue about late sources
         if: always()
         env: {GH_TOKEN: '${{ github.token }}'}

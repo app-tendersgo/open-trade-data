@@ -35,7 +35,7 @@ def get(url, data=None, limit=120, tries=4):
             r = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None, headers={'User-Agent': AGENT, 'Accept': '*/*', **({'Content-Type': 'application/json'} if data is not None else {})})
             with urllib.request.urlopen(r, timeout=limit) as f: return f.read()
         except urllib.error.HTTPError as e:
-            if e.code in (400, 404, 422) or n == tries - 1: raise
+            if e.code in (400, 404, 413, 422) or n == tries - 1: raise
         except Exception:
             if n == tries - 1: raise
         time.sleep(8 * (n + 1) ** 2)
@@ -134,7 +134,14 @@ MEMBERS = 'AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT 
 def trade():
     base = 'https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/'; codes = sorted({h for s in S.values() for h in s['hs']} | {'TOTAL'})
     packs = ['+'.join(codes[i:i + 25]) for i in range(0, len(codes), 25)]
-    def ask(key, y0, y1): return list(csv.DictReader(io.StringIO(get(f'{base}{key}.VALUE_IN_EUROS?startPeriod={y0}&endPeriod={y1}&format=SDMX-CSV', limit=400).decode())))
+    def ask(key, y0, y1):
+        try: return one(key, y0, y1)
+        except urllib.error.HTTPError as e:
+            a, b, c, d = key.split('.')[0], key.split('.')[1:-2], key.split('.')[-2].split('+'), key.split('.')[-1]
+            if e.code != 400: raise
+            if len(c) == 1: print('no product', key); return []
+            return [r for l in (c[:len(c) // 2], c[len(c) // 2:]) for r in ask('.'.join([a, *b, '+'.join(l), d]), y0, y1)]
+    def one(key, y0, y1): return list(csv.DictReader(io.StringIO(get(f'{base}{key}.VALUE_IN_EUROS?startPeriod={y0}&endPeriod={y1}&format=SDMX-CSV', limit=400).decode())))
     y = today.year - 1
     if not any(r['OBS_VALUE'] for r in ask('A.EU27_2020.EXT_EU27_2020.TOTAL.2', y, y)): y -= 1
     got = collections.defaultdict(dict)
@@ -249,7 +256,7 @@ def ted_place(c):
 def ted_all():
     jobs = [(f'ted:{c}:{k}', c, k) for c in BIG for k in S] + [(f'place:{c}', c, None) for c in NAMES if c not in BIG and (c in ISO3 or c in NUTS)]
     order = {j[0]: i for i, j in enumerate(sorted(jobs, key=lambda j: (j[2] is not None, int(j[2] or 0), j[1])))}
-    jobs = sorted((j for j in jobs if age(j[0]) >= 1), key=lambda j: (-age(j[0]), order[j[0]])); budget = 60 * (280 if any(age(j[0]) > 900 for j in jobs) else 40); done = bad = 0
+    jobs = sorted((j for j in jobs if age(j[0]) >= 1), key=lambda j: (-age(j[0]), order[j[0]])); budget = 60 * 40; done = bad = 0
     for key, c, k in jobs:
         if time.time() - start > budget: break
         try: ted_pair(c, k) if k else ted_place(c); STATE[key] = today.isoformat(); done += 1
@@ -257,6 +264,8 @@ def ted_all():
             bad += 1; print(key, repr(e)[:160], flush=True)
             if bad > 25: raise RuntimeError(f'{bad} readings failed')
         if done % 200 == 0: save(); print(done, 'of', len(jobs), f'{gap[0]:.1f}s', flush=True)
+    # The first filling needs several rounds. The workflow starts the next one while this file exists.
+    open(os.path.join(ROOT, 'sectors-more.txt'), 'w').write('1') if done and any(age(j[0]) > 900 for j in jobs) else os.path.exists(os.path.join(ROOT, 'sectors-more.txt')) and os.remove(os.path.join(ROOT, 'sectors-more.txt'))
     return done
 
 def index():
