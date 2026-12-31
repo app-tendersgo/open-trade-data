@@ -108,3 +108,17 @@ The workflow `Prices and ports` runs every day. `scripts/prices.py` reads the pr
 | `guides.json`, `f` | Railways, gauges, airports, fleets, borders and trade partners | The World Factbook, read from the open copy [factbook.json](https://github.com/factbook/factbook.json) | Public domain |
 
 BLS and Eurostat revise recent months. Port data is a planning aid and not for navigation.
+
+## Public buying by sector and country
+
+The folder `sectors` holds one small file for each country (`KE.json`), the indicators of all countries (`world.json`) and a short table by sector (`index.json`). It is read once a day by `scripts/sectors.py` and feeds the country and sector guides of [sectors.tendersgo.com](https://sectors.tendersgo.com/industry-tenders). It holds counts, sums and names of public buyers only.
+
+| Part | Content | Source | Terms |
+| --- | --- | --- | --- |
+| `ted`, `eu` | Calls for offers and results by sector, offers for each contract, share of foreign winners, frequent product codes and buyers | [TED, Tenders Electronic Daily](https://ted.europa.eu/en/), search API | Reuse with source |
+| `wb`, `pr` | Contracts and active projects | [World Bank](https://financesone.worldbank.org/contract-awards-in-investment-project-financing/DS00005) | CC BY 4.0 |
+| `us` | U.S. federal contracts carried out in a country | [USAspending.gov](https://www.usaspending.gov/) | Public domain |
+| `tr` | Exports of the EU to a country, imports of the member states | [Eurostat, DS-045409](https://ec.europa.eu/eurostat/web/international-trade-in-goods) | Reuse with source |
+| `world.json` | Indicators such as health spending or electricity use | [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) | CC BY 4.0 |
+
+Contracts of the World Bank are sorted into sectors by the words of their titles (`scripts/sector-map.json`), so one contract can belong to two sectors.
