@@ -134,12 +134,16 @@ MEMBERS = 'AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT 
 def trade():
     base = 'https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/'; codes = sorted({h for s in S.values() for h in s['hs']} | {'TOTAL'})
     packs = ['+'.join(codes[i:i + 25]) for i in range(0, len(codes), 25)]
+    misses = []
     def ask(key, y0, y1):
         try: return one(key, y0, y1)
         except urllib.error.HTTPError as e:
             a, b, c, d = key.split('.')[0], key.split('.')[1:-2], key.split('.')[-2].split('+'), key.split('.')[-1]
             if e.code != 400: raise
-            if len(c) == 1: print('no product', key); return []
+            if len(c) == 1:
+                misses.append(key)
+                if len(misses) > 12: raise RuntimeError(f'refused: {misses[:3]}')
+                return []
             return [r for l in (c[:len(c) // 2], c[len(c) // 2:]) for r in ask('.'.join([a, *b, '+'.join(l), d]), y0, y1)]
     def one(key, y0, y1): return list(csv.DictReader(io.StringIO(get(f'{base}{key}.VALUE_IN_EUROS?startPeriod={y0}&endPeriod={y1}&format=SDMX-CSV', limit=400).decode())))
     y = today.year - 1
@@ -149,9 +153,9 @@ def trade():
         for r in ask(f'A.EU27_2020..{p}.2', y - 1, y):
             c = {'XS': 'RS', 'XU': 'GB'}.get(r['partner'], r['partner'])
             if c in NAMES and c not in MEMBERS and r['OBS_VALUE']: got[c].setdefault(r['product'], [0, 0])[0 if int(r['TIME_PERIOD']) == y else 1] = r3(float(r['OBS_VALUE']))
-        for r in ask(f"A.{'+'.join('EL' if m == 'GR' else m for m in MEMBERS)}.WORLD.{p}.1", y - 1, y):
-            if r['OBS_VALUE']: got['GR' if r['reporter'] == 'EL' else r['reporter']].setdefault(r['product'], [0, 0])[0 if int(r['TIME_PERIOD']) == y else 1] = r3(float(r['OBS_VALUE']))
-    if len(got) < 200 or sum(len(v) for v in got.values()) < 15000: raise RuntimeError(f'only {len(got)} countries')
+        for r in ask(f"A.{'+'.join(MEMBERS)}.WORLD.{p}.1", y - 1, y):
+            if r['OBS_VALUE']: got[r['reporter']].setdefault(r['product'], [0, 0])[0 if int(r['TIME_PERIOD']) == y else 1] = r3(float(r['OBS_VALUE']))
+    if len(got) < 200 or set(MEMBERS) - set(got) or sum(len(v) for v in got.values()) < 15000: raise RuntimeError(f'only {len(got)} countries')
     for c, v in got.items(): C[c]['tr'] = {'y': y, 'm': int(c in MEMBERS), 'h': v}
     return len(got)
 
